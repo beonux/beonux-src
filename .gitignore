@@ -37,5 +37,3 @@ mkosi.extra/var/lib/pacman/sync/
 packages/beonux-shell/shell/
 packages/beonux-shell/icons/
 /proofs/.lake/
-||||||| Stash base
-proofs/.lake/

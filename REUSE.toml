@@ -1,7 +1,18 @@
 version = 1
 
 [[annotations]]
-path = ["**"]
-precedence = "aggregate"
+# D15 covers original Core code. Imported desktop code, artwork and other
+# third-party material have their own notices as described in LICENSE.
+path = [
+    "cli/beonux-ctl/src/**",
+    "cli/beonux-ctl/tests/**",
+    "cli/beonux-ctl/benches/**",
+    "fuzz/fuzz_targets/**",
+    "proofs/BeonuxProofs.lean",
+    "proofs/BeonuxProofs/**",
+    "scripts/observability.py",
+    "tests/test_observability_and_supply_chain.py",
+]
+precedence = "closest"
 SPDX-FileCopyrightText = "2026 Sebastien Rousseau"
 SPDX-License-Identifier = "MIT OR Apache-2.0"
