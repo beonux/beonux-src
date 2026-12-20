@@ -23,25 +23,19 @@ packages/dux-greeter/dux-greeter/
 packages/**/*.pkg.tar.zst
 packages/**/*.pkg.tar.zst.sig
 mkosi.localrepo/
-
 # Rust build artifacts
 target/
 mkosi.extra/usr/local/bin/beonux-ctl
 mkosi.extra/usr/local/bin/beonux-ctl-preview
 mkosi.extra/usr/share/icons/
 mkosi.extra/var/lib/pacman/sync/
-
 # OS / Editor
 .DS_Store
 *.swp
 *~
-
 /build/manual/
 packages/beonux-shell/shell/
 packages/beonux-shell/icons/
-<<<<<<< Updated upstream
 /proofs/.lake/
 ||||||| Stash base
-=======
 proofs/.lake/
->>>>>>> Stashed changes
