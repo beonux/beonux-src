@@ -1,0 +1,17 @@
+{
+    "id": "beonuxAI",
+    "name": "Beonux AI & Search",
+    "description": "Offline-first local AI assistant, shared system-wide search, calculator, and natural-language system controls for Super+Space Spotlight.",
+    "version": "0.0.1",
+    "author": "Beonux",
+    "icon": "auto_awesome",
+    "type": "launcher",
+    "capabilities": ["clipboard", "command-execution"],
+    "component": "./BeonuxAILauncher.qml",
+    "settings": "./BeonuxAISettings.qml",
+    "trigger": "?",
+    "permissions": [
+        "settings_read",
+        "settings_write"
+    ]
+}

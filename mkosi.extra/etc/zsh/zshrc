@@ -1,0 +1,2 @@
+# Beonux global Zsh configuration
+[ -f /etc/zsh/beonux-shift-tab.zsh ] && source /etc/zsh/beonux-shift-tab.zsh

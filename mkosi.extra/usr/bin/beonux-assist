@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""beonux-assist: Offline-first local AI assistant & Shift+Tab terminal suggester."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import urllib.request
+from pathlib import Path
+
+SUGGESTIONS = [
+    ("beonux-ctl status", "Show OS version, active A/B slot, dm-verity, and security posture"),
+    ("beonux-ctl update", "Stage and verify the next atomic A/B OS update"),
+    ("beonux-search ", "Search files, apps, and clipboard across the system (respects .aiignore)"),
+    ("distrobox create --name dev --image archlinux:latest", "Create an isolated Arch + AUR container in $HOME"),
+    ("distrobox enter dev", "Enter your Arch/AUR Distrobox container"),
+    ("systemctl status beonux-health.service", "Inspect A/B boot health-check service status"),
+    ("bootctl status", "Show systemd-boot active and fallback A/B boot entries"),
+    ("ss -tulnp", "Verify zero listening network ports"),
+    ("nft list ruleset", "Inspect active default-deny nftables firewall rules"),
+    ("journalctl -p 3 -xb", "Show errors from the current boot"),
+]
+
+KNOWLEDGE_BASE = {
+    "port": "Beonux ships with zero listening network ports by default. Verify with: ss -tulnp",
+    "update": "Beonux uses atomic A/B updates via systemd-sysupdate and beonux-health.service auto-rollback. Run: beonux-ctl update",
+    "appimage": "Drop portable .AppImage files into ~/Applications (chmod +x) — they use native XDG user data without modifying /usr.",
+    "aur": "Use Distrobox for full pacman and AUR workflows inside $HOME: distrobox create --name dev --image archlinux:latest",
+    "pacman": "Host /usr is read-only EROFS + dm-verity. Use Distrobox for pacman/AUR or AppImage in ~/Applications for desktop apps.",
+    "verity": "Root /usr is mounted read-only on EROFS with block-level dm-verity verification. Check with: beonux-ctl status",
+    "search": "Share system-wide search across Files, Desktop, Terminal & AI with: beonux-search <query> (exclude paths in ~/.config/beonux/ai-policy.json or .aiignore).",
+}
+
+
+def policy_path() -> Path:
+    cfg = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+    return cfg / "beonux" / "ai-policy.json"
+
+
+def load_policy() -> dict:
+    p = policy_path()
+    defaults = {
+        "offline_only": True,
+        "allow_file_read": True,
+        "allow_settings_write": False,
+        "allow_command_suggest": True,
+        "local_endpoint": "http://127.0.0.1:11434/v1/chat/completions",
+        "excluded_paths": ["~/.ssh", "~/.gnupg"],
+    }
+    if p.exists():
+        try:
+            loaded = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                defaults.update(loaded)
+        except Exception:
+            pass
+    return defaults
+
+
+def query_local_llm(prompt: str, system: str, endpoint: str) -> str | None:
+    """Query a local 127.0.0.1 OpenAI-compatible server (llama-server / ollama) if running."""
+    payload = json.dumps(
+        {
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": 0.2,
+            "max_tokens": 220,
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(endpoint, data=payload, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=2.5) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"].strip()
+    except Exception:
+        return None
+
+
+def cmd_suggest(partial: str, as_json: bool) -> int:
+    policy = load_policy()
+    if not policy.get("allow_command_suggest", True):
+        return 0
+    q = partial.strip().lower()
+    matches = [
+        {"command": cmd, "explanation": desc}
+        for cmd, desc in SUGGESTIONS
+        if not q or q in cmd.lower() or any(tok in desc.lower() for tok in q.split())
+    ][:5]
+    if not matches:
+        matches = [{"command": cmd, "explanation": desc} for cmd, desc in SUGGESTIONS[:3]]
+
+    llm_reply = query_local_llm(
+        f"Partial shell command: {partial!r}. Return up to 3 safe Linux commands and 1-line explanations.",
+        "You are Beonux's offline terminal assistant. Never execute anything; only suggest.",
+        policy["local_endpoint"],
+    )
+    if as_json:
+        print(json.dumps({"partial": partial, "suggestions": matches, "llm": llm_reply}, indent=2))
+        return 0
+
+    for m in matches:
+        print(f"  {m['command']}  # {m['explanation']}")
+    if llm_reply:
+        print(f"\n  [Local AI] {llm_reply}")
+    return 0
+
+
+def cmd_ask(question: str, as_json: bool) -> int:
+    policy = load_policy()
+    ql = question.lower()
+
+    # Check local LLM first (strictly 127.0.0.1 / offline)
+    answer = query_local_llm(
+        question,
+        "You are Beonux OS's local offline assistant. Be concise, accurate, and respect read-only /usr.",
+        policy["local_endpoint"],
+    )
+    source = "local-llm"
+    if not answer:
+        source = "offline-kb"
+        hits = [v for k, v in KNOWLEDGE_BASE.items() if k in ql]
+        if hits:
+            answer = " ".join(hits)
+        else:
+            answer = (
+                "Offline Beonux Assistant ready. Ask about updates, dm-verity, AppImage, Distrobox/AUR, "
+                "open ports, or search — or start a local llama-server on 127.0.0.1:11434 for generative answers."
+            )
+
+    # Optionally include local search hits if file reading is permitted in Settings
+    files = []
+    if policy.get("allow_file_read", True):
+        try:
+            search_bin = Path(__file__).with_name("beonux-search")
+            out = subprocess.check_output(
+                ["python3", str(search_bin), question, "--limit", "3", "--json"],
+                text=True,
+                timeout=2,
+            )
+            files = json.loads(out).get("results", [])
+        except Exception:
+            files = []
+
+    if as_json:
+        print(json.dumps({"source": source, "answer": answer, "related": files}, indent=2))
+    else:
+        print(answer)
+        if files:
+            print("\nRelated local items:")
+            for f in files:
+                print(f"  - [{f['kind']}] {f['title']}")
+    return 0
+
+
+def cmd_policy(args: argparse.Namespace) -> int:
+    p = policy_path()
+    policy = load_policy()
+    changed = False
+    if args.allow_read is not None:
+        policy["allow_file_read"] = args.allow_read == "true"
+        changed = True
+    if args.allow_write is not None:
+        policy["allow_settings_write"] = args.allow_write == "true"
+        changed = True
+    if args.exclude:
+        excl = list(policy.get("excluded_paths", []))
+        if args.exclude not in excl:
+            excl.append(args.exclude)
+        policy["excluded_paths"] = excl
+        changed = True
+    if changed:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(policy, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(policy, indent=2))
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Beonux offline local AI assistant")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_ask = sub.add_parser("ask", help="Ask the offline Beonux assistant")
+    p_ask.add_argument("question", nargs="+")
+    p_ask.add_argument("--json", action="store_true")
+
+    p_sug = sub.add_parser("suggest", help="Suggest terminal commands for Shift+Tab")
+    p_sug.add_argument("partial", nargs="*", default=[])
+    p_sug.add_argument("--json", action="store_true")
+
+    p_pol = sub.add_parser("policy", help="View or update AI read/write/exclusion permissions")
+    p_pol.add_argument("--allow-read", choices=["true", "false"])
+    p_pol.add_argument("--allow-write", choices=["true", "false"])
+    p_pol.add_argument("--exclude", help="Add path or glob to excluded_paths")
+
+    args = parser.parse_args()
+    if args.cmd == "ask":
+        return cmd_ask(" ".join(args.question), args.json)
+    if args.cmd == "suggest":
+        return cmd_suggest(" ".join(args.partial), args.json)
+    if args.cmd == "policy":
+        return cmd_policy(args)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
