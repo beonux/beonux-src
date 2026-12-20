@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   check:
@@ -96,9 +96,22 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" mkosi.output
           cd mkosi.output
           shopt -s nullglob
-          files=(./*.raw.zst ./*.efi)
-          [ "${#files[@]}" -gt 0 ] || { echo "no image artifacts in mkosi.output" >&2; exit 1; }
-          sha256sum "${files[@]}" | tee SHA256SUMS
+          manifests=(*.manifest)
+          [[ ${#manifests[@]} -eq 1 ]]
+          stem="${manifests[0]%.manifest}"
+          python3 ../scripts/image-sbom.py "$stem.manifest" "$stem.cdx.json"
+          for suffix in raw.zst usr.raw.zst usr-verity.raw.zst efi; do
+            test -s "$stem.$suffix"
+          done
+          sha256sum -- *.raw.zst *.efi *.manifest *.cdx.json > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          {
+            echo '### Image artefacts'
+            echo 'Sizes in bytes for this profile and version'
+            echo '~~~'
+            wc -c -- *.raw.zst *.efi
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -107,6 +120,7 @@ jobs:
           path: |
             mkosi.output/*.raw.zst
             mkosi.output/*.efi
+            mkosi.output/*.cdx.json
             mkosi.output/*.manifest
             mkosi.output/SHA256SUMS
           retention-days: 14

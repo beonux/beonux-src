@@ -34,7 +34,7 @@ case "$cmd" in
         exec sudo /usr/lib/systemd/systemd-sysupdate update "$@"
         ;;
     check-update)
-        exec /usr/lib/systemd/systemd-sysupdate check "$@"
+        exec /usr/lib/systemd/systemd-sysupdate check-new "$@"
         ;;
     dotfiles)
         # Opt-in only: the person names their own repository. beonux

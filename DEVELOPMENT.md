@@ -1,0 +1,24 @@
+# Developing the system image
+
+Clone the release branch using the [README](README.md#install). The image workflow pins the mkosi revision and defines the build host packages. The Arch userspace and CachyOS package selection live in mkosi.conf and the CPU profile directories.
+
+## Run the source checks
+
+Use Python 3 with NumPy and Pillow, Bash, Zsh, Make, Rust and Clippy. From the repository root run
+
+```sh
+make test
+make bench
+```
+
+The tests validate the recipe, artwork generation, account setup, CLI and update targets. The benchmark measures build tools. Record its output with the commit and environment. For the image size and hardware test method see [benchmarks](docs/BENCHMARKS.md).
+
+## Inspect an image build
+
+Open the Build & Release Beonux check on the pull request and download the profile artefact. Extract it in an empty directory, then run `sha256sum -c SHA256SUMS`. The mkosi manifest and CycloneDX SBOM record installed packages. Files added by the Beonux overlay are tracked in Git. The checksum checks the downloaded files against that build. The production signing and recovery checks are in [release verification](docs/RELEASE-CHECKS.md).
+
+The v3 profile is built on a hosted x86-64 runner. The znver4 and v4 recipes require a compatible machine. Use [architecture](docs/ARCHITECTURE.md) to review the partition layout before running the image in a disposable VM.
+
+## Review changes
+
+Include the image ID, profile, package or service changed and the output from the relevant test. An update test also records the previous and selected boot entry, the health result and a digest of a test file in the writable home directory.

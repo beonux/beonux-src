@@ -11,3 +11,5 @@ The [image recipe](../mkosi.conf) selects an Arch userspace and the CachyOS kern
 ## Updates
 
 The installed [shell wrapper](../mkosi.extra/usr/bin/beonux-ctl) delegates to systemd-sysupdate. The [Rust utility](../cli/beonux-ctl/src/main.rs) currently provides diagnostics. The [health service](../mkosi.extra/usr/lib/systemd/system/beonux-health.service) is intended to gate boot approval. See [release checks](RELEASE-CHECKS.md) for the separate evidence needed for automatic recovery.
+
+The update rules select the usr data, hash and signature partition types. The writable root partition holds persistent state. The preview image currently provisions one data/hash pair. Completing an A/B update requires a provisioned spare set, authenticated release inputs, matching boot metadata and a tested fallback. The development build does not produce a root-hash signature payload. Keep the signature rule in place until a signed release is available.

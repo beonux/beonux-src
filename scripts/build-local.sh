@@ -20,12 +20,13 @@ if [ "$(uname -s)" = "Darwin" ]; then
 fi
 
 cd "$ROOT_DIR"
-mkdir -p mkosi.localrepo mkosi.extra/usr/local/bin
+mkdir -p mkosi.localrepo
 
 if command -v cargo >/dev/null 2>&1; then
     echo "[beonux] Building native Rust beonux-ctl..."
     cargo build --release --manifest-path cli/beonux-ctl/Cargo.toml
-    install -Dm0755 cli/beonux-ctl/target/release/beonux-ctl mkosi.extra/usr/local/bin/beonux-ctl
+    mkdir -p mkosi.extra/usr/local/bin
+    install -Dm0755 cli/beonux-ctl/target/release/beonux-ctl mkosi.extra/usr/local/bin/beonux-ctl-preview
 fi
 
 if ! compgen -G "mkosi.localrepo/dux-greeter-*.pkg.tar.zst" >/dev/null && command -v makepkg >/dev/null 2>&1; then

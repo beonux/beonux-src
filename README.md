@@ -241,6 +241,7 @@ Use [private security reporting](https://github.com/beonux/beonux-src/security) 
 
 ## Documentation
 
+- [Developer setup](DEVELOPMENT.md) and [contributor guidance](CONTRIBUTING.md)
 - [Architecture](docs/ARCHITECTURE.md) and [decision records](docs/adr/README.md)
 - [Release verification](docs/RELEASE-CHECKS.md)
 - [Implementation plan](docs/IMPLEMENTATION-PLAN.md) and [design system](docs/DESIGN-SYSTEM.md)
