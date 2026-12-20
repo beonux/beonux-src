@@ -29,10 +29,7 @@ if command -v cargo >/dev/null 2>&1; then
     install -Dm0755 cli/beonux-ctl/target/release/beonux-ctl mkosi.extra/usr/local/bin/beonux-ctl-preview
 fi
 
-if ! compgen -G "mkosi.localrepo/dux-greeter-*.pkg.tar.zst" >/dev/null && command -v makepkg >/dev/null 2>&1; then
-    echo "[beonux] Building dux-greeter into mkosi.localrepo/..."
-    bash scripts/build-dux-greeter.sh
-fi
+bash scripts/build-image-packages.sh
 
 if [ ! -f mkosi.key ] || [ ! -f mkosi.crt ]; then
     echo "[beonux] Generating ephemeral local signing keypair for dev UKI/verity..."

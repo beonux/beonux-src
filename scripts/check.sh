@@ -22,7 +22,7 @@ echo "[check] Checking the implementation plan against the template..."
 python3 scripts/check_plan.py docs/IMPLEMENTATION-PLAN.md
 
 echo "[check] Validating PKGBUILD syntax..."
-bash -n packages/dux-greeter/PKGBUILD
+for recipe in packages/*/PKGBUILD; do bash -n "$recipe"; done
 
 echo "[check] Verifying required mkosi & repart files..."
 required_files=(

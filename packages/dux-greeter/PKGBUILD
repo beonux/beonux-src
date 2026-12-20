@@ -9,13 +9,14 @@ url="https://github.com/duxlabs-dev/dux-greeter"
 license=('MIT')
 depends=('greetd' 'quickshell' 'niri')
 makedepends=('git' 'go')
-_commit="master"
-source=("${pkgname}::git+https://github.com/duxlabs-dev/dux-greeter.git#branch=${_commit}")
+_commit=afa12bf298d96fce4d3111aa435167534d0220a1
+source=("${pkgname}::git+https://github.com/duxlabs-dev/dux-greeter.git#commit=${_commit}")
 sha256sums=('SKIP')
 
 build() {
     cd "${srcdir}/${pkgname}"
-    git submodule update --init --recursive || true
+    test "$(git rev-parse HEAD)" = "$_commit"
+    git submodule update --init --recursive
     export CGO_CPPFLAGS="${CPPFLAGS:-}"
     export CGO_CFLAGS="${CFLAGS:-}"
     export CGO_CXXFLAGS="${CXXFLAGS:-}"

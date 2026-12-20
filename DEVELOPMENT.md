@@ -26,3 +26,7 @@ Include the image ID, profile, package or service changed and the output from th
 ## Render the user manual
 
 Install Pandoc and run `make docs`. Open `build/manual/index.html` or download the `beonux-core-manual` artefact from the CI run.
+
+### Desktop inputs
+
+The local and CI image builders both run `scripts/build-image-packages.sh`. The Shell recipe pins the Shell and Icons commits, checks the Shell’s icon lock and builds the session executable with the assembled QML. The image ships the unmodified icon themes and their licence. At sign-in, niri-session starts the graphical session and the user service opens the packaged interface in `/usr/lib/beonux-shell`. To review a desktop update, update the source pins in `packages/beonux-shell/PKGBUILD` together, rebuild and verify the launcher and panel in a disposable guest.

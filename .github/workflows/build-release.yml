@@ -73,14 +73,7 @@ jobs:
           if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
             VERSION="0.0.1-dev.${GITHUB_RUN_NUMBER}"
           fi
-          mkdir -p mkosi.localrepo
-          if [ -z "$(ls -A mkosi.localrepo/*.pkg.tar.* 2>/dev/null)" ]; then
-            for pkgdir in packages/*; do
-              [ -f "$pkgdir/PKGBUILD" ] || continue
-              (cd "$pkgdir" && makepkg -sf --noconfirm --nodeps && cp -f ./*.pkg.tar.* ../../mkosi.localrepo/)
-            done
-            repo-add mkosi.localrepo/beonux-local.db.tar.gz mkosi.localrepo/*.pkg.tar.*
-          fi
+          bash scripts/build-image-packages.sh
           "$MKOSI" genkey
           sudo "$MKOSI" \
             --profile="${{ matrix.profile }}" \
