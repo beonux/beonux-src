@@ -1613,5 +1613,6 @@ InstancesMax=2
         assert!(host.cmd_ok("uname", &["-s"]));
         assert!(!host.cmd_ok("nonexistent-beonux-bin", &[]));
         let _ = host_locale_from_env();
+        assert!(compare_versions("0.0.1", "invalid").is_err());
     }
 }

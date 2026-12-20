@@ -91,8 +91,8 @@ import sys
 region_cov = float('$REGION_COV')
 func_cov = float('$FUNC_COV')
 line_cov = float('$LINE_COV')
-if func_cov < 100.0 or line_cov < 100.0 or region_cov < 99.5:
-    print(f'[coverage] FAIL: expected 100.00% Rust func/line coverage (>=99.5% region), got regions={region_cov}% functions={func_cov}% lines={line_cov}%', file=sys.stderr)
+if func_cov < 100.0 or line_cov < 100.0 or region_cov < 100.0:
+    print(f'[coverage] FAIL: expected 100.00% Rust region/func/line coverage, got regions={region_cov}% functions={func_cov}% lines={line_cov}%', file=sys.stderr)
     sys.exit(1)
-print('[coverage] PASS: Rust cli/beonux-ctl achieved 100.00% function and line coverage.')
+print('[coverage] PASS: Rust cli/beonux-ctl achieved 100.00% region, function, and line coverage.')
 "

@@ -12,6 +12,10 @@ path = [
     "proofs/BeonuxProofs/**",
     "scripts/observability.py",
     "tests/test_observability_and_supply_chain.py",
+    "docs/THREAT_MODEL.md",
+    "docs/RUNBOOK.md",
+    "docs/PRODUCT-EXPERIENCE.md",
+    "scripts/sbom.py",
 ]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Sebastien Rousseau"
