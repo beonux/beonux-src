@@ -39,3 +39,4 @@ mkosi.extra/var/lib/pacman/sync/
 /build/manual/
 packages/beonux-shell/shell/
 packages/beonux-shell/icons/
+/proofs/.lake/
