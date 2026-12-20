@@ -40,7 +40,7 @@ jobs:
             arch-install-scripts btrfs-progs cpio cryptsetup dosfstools \
             erofs-utils golang-go libarchive-tools makepkg mtools openssl ovmf pacman-package-manager \
             python3 qemu-system-x86 sbsigntool squashfs-tools systemd-boot tesseract-ocr \
-            systemd-container systemd-repart systemd-ukify zstd
+            systemd-container systemd-repart systemd-ukify tpm2-tools zstd
           # mkosi lives in its own venv and is called by absolute path:
           # under sudo, root's python never sees the runner's ~/.local
           # site-packages, which made `mkosi` fail to import itself.
@@ -77,6 +77,8 @@ jobs:
           fi
           bash scripts/build-image-packages.sh
           "$MKOSI" genkey
+          /usr/lib/systemd/systemd-measure sign --bank=sha256 --linux=/usr/bin/true \
+            --private-key=mkosi.key > /dev/null
           sudo "$MKOSI" "${compression[@]}" \
             --profile="${{ matrix.profile }}" \
             --image-version="${VERSION}" \
