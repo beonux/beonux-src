@@ -38,7 +38,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             arch-install-scripts btrfs-progs cpio cryptsetup dosfstools \
-            erofs-utils golang-go makepkg mtools openssl pacman-package-manager \
+            erofs-utils golang-go libarchive-tools makepkg mtools openssl pacman-package-manager \
             python3 sbsigntool squashfs-tools systemd-boot \
             systemd-container systemd-repart systemd-ukify zstd
           # mkosi lives in its own venv and is called by absolute path:
