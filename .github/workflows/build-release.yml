@@ -38,7 +38,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             arch-install-scripts btrfs-progs cpio cryptsetup dosfstools \
-            erofs-utils makepkg mtools openssl pacman-package-manager \
+            erofs-utils golang-go makepkg mtools openssl pacman-package-manager \
             python3 sbsigntool squashfs-tools systemd-boot \
             systemd-container systemd-repart systemd-ukify zstd
           # mkosi lives in its own venv and is called by absolute path:
@@ -74,6 +74,10 @@ jobs:
             VERSION="0.0.1-dev.${GITHUB_RUN_NUMBER}"
           fi
           mkdir -p mkosi.localrepo
+          if [ -z "$(ls -A mkosi.localrepo/*.pkg.tar.zst 2>/dev/null)" ]; then
+            (cd packages/dux-greeter && makepkg -sf --noconfirm --nodeps && cp -f ./*.pkg.tar.zst ../../mkosi.localrepo/)
+            repo-add mkosi.localrepo/beonux-local.db.tar.gz mkosi.localrepo/*.pkg.tar.zst
+          fi
           "$MKOSI" genkey
           sudo "$MKOSI" \
             --profile="${{ matrix.profile }}" \
