@@ -1,6 +1,6 @@
 [Unit]
 Description=Create the first beonux account
-Documentation=https://github.com/sebastienrousseau/beonux/blob/main/docs/IMPLEMENTATION-PLAN.md
+Documentation=https://github.com/beonux/beonux-src/blob/main/docs/IMPLEMENTATION-PLAN.md
 After=systemd-sysusers.service systemd-user-sessions.service systemd-vconsole-setup.service plymouth-start.service
 Before=greetd.service plymouth-quit-wait.service
 Conflicts=getty@tty1.service

@@ -4,7 +4,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ICONS_DEST="${ROOT_DIR}/mkosi.extra/usr/share/icons"
-REPO_URL="${BEONUX_ICONS_REPO:-https://github.com/sebastienrousseau/beonux-icons.git}"
+REPO_URL="${BEONUX_ICONS_REPO:-https://github.com/beonux/beonux-icons.git}"
 REF="${BEONUX_ICONS_REF:-main}"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT

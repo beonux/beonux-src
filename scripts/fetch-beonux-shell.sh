@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Fetch latest sebastienrousseau/beonux-shell into mkosi.extra/usr/share/beonux/shell/
+# Fetch latest beonux/beonux-shell into mkosi.extra/usr/share/beonux/shell/
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SHELL_DEST="${ROOT_DIR}/mkosi.extra/usr/share/beonux/shell"
-REPO_URL="${BEONUX_SHELL_REPO:-https://github.com/sebastienrousseau/beonux-shell.git}"
+REPO_URL="${BEONUX_SHELL_REPO:-https://github.com/beonux/beonux-shell.git}"
 REF="${BEONUX_SHELL_REF:-feat/v0.0.1}"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT

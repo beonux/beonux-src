@@ -8,7 +8,7 @@
 | D4 | Slot blessed only after a health check of greeter and shell (`beonux-health.service`) | Active |
 | D5 | Kernel `linux-cachyos-bore` (7.x line) with `linux-cachyos-lts` (6.18) as rescue UKI | Open |
 | D6 | Three image variants: `v3`, `v4`, `znver4` | Active |
-| D7 | Desktop: `niri` `v26.04`, DankMaterialShell (`dux-shell`) with `sebastienrousseau/beonux-shell` overlay (`v0.0.1`), DMS greeter (`dux-greeter`) built from pinned source | Active |
+| D7 | Desktop: `niri` `v26.04`, DankMaterialShell (`dux-shell`) with `beonux/beonux-shell` overlay (`v0.0.1`), DMS greeter (`dux-greeter`) built from pinned source | Active |
 | D8 | NVIDIA only through a signed `beonux-nvidia` sysext | Active |
 | D9 | Default terminal: `kitty` | Active |
 | D10 | Update hosting: Cloudflare R2 behind `updates.beonux.org`, GitHub Releases as mirror | Active |

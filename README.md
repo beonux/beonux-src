@@ -1,6 +1,6 @@
 # Beonux
 
-An immutable, atomic, Rust-first Linux workstation distribution based on [CachyOS](https://github.com/CachyOS) repositories and kernels, shipping solely [niri](https://github.com/niri-wm/niri), [beonux-shell](https://github.com/sebastienrousseau/beonux-shell) (customised from [dux-shell](https://github.com/duxlabs-dev/dux-shell)), [beonux-icons](https://github.com/sebastienrousseau/beonux-icons), `dux-greeter`, and `kitty`.
+An immutable, atomic, Rust-first Linux workstation distribution based on [CachyOS](https://github.com/CachyOS) repositories and kernels, shipping solely [niri](https://github.com/niri-wm/niri), [beonux-shell](https://github.com/beonux/beonux-shell) (customised from [dux-shell](https://github.com/duxlabs-dev/dux-shell)), [beonux-icons](https://github.com/beonux/beonux-icons), `dux-greeter`, and `kitty`.
 
 <p align="center">
   <img src="docs/assets/beonux-demo.gif" alt="Beonux OS demo: boot splash, greeter, Dusk desktop, launcher, control centre, notifications, overview, kitty, Files, and power menu" width="100%" />
@@ -11,7 +11,7 @@ An immutable, atomic, Rust-first Linux workstation distribution based on [CachyO
 - **Speed & Minimal Footprint:** CachyOS `znver4` (Zen 4/5 reference tier), `x86-64-v3`, and `x86-64-v4` repositories; `linux-cachyos` (BORE scheduler, Clang ThinLTO); EROFS (LZ4HC) read-only `/usr`; `zram` swap; base image under 5 GiB uncompressed.
 - **Stability on Latest Kernels:** Immutable A/B partitions updated atomically via `systemd-sysupdate` (`beonux-ctl update`) from GitHub Releases, with `systemd-boot` boot counting and automatic rollback (`systemd-bless-boot` + `beonux-health.service`).
 - **Security:** UEFI Secure Boot + signed Unified Kernel Images (UKIs) + `dm-verity` block-level `/usr` verification + LUKS2/TPM2 encrypted user data + AppArmor/Landlock/Yama/Lockdown LSM stack + default-deny `nftables` + DNS-over-TLS + NTS (`ntpd-rs`) + `sudo-rs`. No default credentials or autologin (`beonux-create-account` provisions the first user at first boot).
-- **Design System & Icons:** Complete Dusk and Porcelain surfaces powered by [beonux-icons](https://github.com/sebastienrousseau/beonux-icons) (all 20 Ceramic & Symbols themes), `beonux Display` + `Inter` + `JetBrains Mono` typography, and [beonux-shell](https://github.com/sebastienrousseau/beonux-shell) (`mkosi.extra/usr/share/beonux/shell`).
+- **Design System & Icons:** Complete Dusk and Porcelain surfaces powered by [beonux-icons](https://github.com/beonux/beonux-icons) (all 20 Ceramic & Symbols themes), `beonux Display` + `Inter` + `JetBrains Mono` typography, and [beonux-shell](https://github.com/beonux/beonux-shell) (`mkosi.extra/usr/share/beonux/shell`).
 - **Apps & Runtimes:** Sandboxed GUI apps via Flatpak (including **Bazaar** `io.github.kolunmi.Bazaar` and Chrome on first login) and user developer runtimes via `mise` / `chezmoi` (`beonux-ctl dotfiles <repo>`).
 - **Reference Hardware:** First-class out-of-the-box support for the **Geekom A9 (AMD)** (Zen 5, RDNA 3.5 Radeon 890M/8060S, XDNA2 NPU, Wi-Fi 7, Bluetooth 5.4, Dual 2.5GbE/10GbE, USB4, AMD fTPM 2.0).
 
