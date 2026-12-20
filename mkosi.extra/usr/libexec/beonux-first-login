@@ -6,6 +6,7 @@
 set -euo pipefail
 
 mkdir -p \
+    "${HOME}/Applications" \
     "${HOME}/.config/niri" \
     "${HOME}/.config/dms" \
     "${HOME}/.local/state/dms" \
