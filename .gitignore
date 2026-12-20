@@ -39,4 +39,9 @@ mkosi.extra/var/lib/pacman/sync/
 /build/manual/
 packages/beonux-shell/shell/
 packages/beonux-shell/icons/
+<<<<<<< Updated upstream
 /proofs/.lake/
+||||||| Stash base
+=======
+proofs/.lake/
+>>>>>>> Stashed changes

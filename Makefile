@@ -53,3 +53,11 @@ iso:
 
 clean:
 	@rm -rf mkosi.output mkosi.builddir mkosi.cache mkosi.localrepo
+
+.PHONY: lean
+lean:
+	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
+
+.PHONY: telemetry
+telemetry:
+	@python3 scripts/observability.py
