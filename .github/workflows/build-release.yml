@@ -38,8 +38,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             arch-install-scripts btrfs-progs cpio cryptsetup dosfstools \
-            erofs-utils golang-go libarchive-tools makepkg mtools openssl pacman-package-manager \
-            python3 sbsigntool squashfs-tools systemd-boot \
+            erofs-utils golang-go libarchive-tools makepkg mtools openssl ovmf pacman-package-manager \
+            python3 qemu-system-x86 sbsigntool squashfs-tools systemd-boot tesseract-ocr \
             systemd-container systemd-repart systemd-ukify zstd
           # mkosi lives in its own venv and is called by absolute path:
           # under sudo, root's python never sees the runner's ~/.local
@@ -69,19 +69,21 @@ jobs:
           if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           fi
+          compression=()
           VERSION="${GITHUB_REF_NAME#v}"
           if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
             VERSION="0.0.1-dev.${GITHUB_RUN_NUMBER}"
+            compression=(--compress-level=3)
           fi
           bash scripts/build-image-packages.sh
           "$MKOSI" genkey
-          sudo "$MKOSI" \
+          sudo "$MKOSI" "${compression[@]}" \
             --profile="${{ matrix.profile }}" \
             --image-version="${VERSION}" \
             --force \
             build
 
-      - name: Generate SHA256SUMS
+      - name: Verify the disk layout, first boot and checksums
         run: |
           set -o pipefail
           # mkosi ran as root, so its output (and its own SHA256SUMS)
@@ -102,6 +104,7 @@ jobs:
           python3 ../scripts/check-image-layout.py "$stem.manifest" "$stem.gpt.json"
           sha256sum -- *.raw.zst *.efi *.manifest *.cdx.json *.gpt.json > SHA256SUMS
           sha256sum -c SHA256SUMS
+          timeout -k 15s 10m python3 ../scripts/check-first-boot.py "$disk" ../build/boot-check
           {
             echo '### Image artefacts'
             echo 'Sizes in bytes for this profile and version'
@@ -110,8 +113,17 @@ jobs:
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Upload the boot screen and serial log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: boot-${{ matrix.profile }}
+          path: build/boot-check/
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload build artifacts
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: beonux-${{ matrix.profile }}
           path: |

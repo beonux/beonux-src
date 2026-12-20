@@ -61,6 +61,8 @@
 
 **New to Beonux?** [See the workspace](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1#see-it-in-action) or [read the live USB guide](https://github.com/beonux/beonux-iso/tree/feat/v0.0.1). This repository builds the installed system. Version 0.0.1 is a source preview.
 
+**Try the installed system in a VM.** Open a successful [v3 image build](https://github.com/beonux/beonux-src/actions/workflows/build-release.yml?query=branch%3Afeat%2Fv0.0.1) and download the `beonux-x86-64-v3` artefact. The [user manual](docs/USER-MANUAL.md) takes you from verifying the download to creating your first account on a disposable disk.
+
 **Building your own image?** Start with a clean checkout.
 
 ```sh
@@ -103,7 +105,7 @@ Start with the policy checks and tests. They inspect the recipe without installi
 | [beonux-upgrade](https://github.com/beonux/beonux-upgrade/tree/feat/v0.0.1) | Updates | Check the running version and the next boot |
 | [beonux-settings](https://github.com/beonux/beonux-settings/tree/feat/v0.0.1) | First login | Start with familiar shortcuts and keep your own changes |
 | [beonux-shell](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1) | Desktop | Find an app or switch between Dusk and Porcelain |
-| [beonux-icons](https://github.com/beonux/beonux-icons) | Icons | Recognise the same controls in either palette |
+| [beonux-icons](https://github.com/beonux/beonux-icons/tree/feat/v0.0.1) | Icons | Recognise the same controls in either palette |
 
 ---
 

@@ -29,4 +29,8 @@ Install Pandoc and run `make docs`. Open `build/manual/index.html` or download t
 
 ### Desktop inputs
 
-The local and CI image builders both run `scripts/build-image-packages.sh`. The Shell recipe pins the Shell and Icons commits, checks the Shell’s icon lock and builds the session executable with the assembled QML. The image ships the unmodified icon themes and their licence. At sign-in, niri-session starts the graphical session and the user service opens the packaged interface in `/usr/lib/beonux-shell`. To review a desktop update, update the source pins in `packages/beonux-shell/PKGBUILD` together, rebuild and verify the launcher and panel in a disposable guest.
+The local and CI image builders both run `scripts/build-image-packages.sh`. The Shell recipe pins the Shell and Icons commits, checks that every Shell symbol resolves in the selected theme and builds the session executable with the assembled QML. The image ships the unmodified icon themes and their licence. At sign-in, niri-session starts the graphical session and the user service opens the packaged interface in `/usr/lib/beonux-shell`. To review a desktop update, update the source pins in `packages/beonux-shell/PKGBUILD` together, rebuild and verify the launcher and panel in a disposable guest.
+
+The image workflow boots a disposable snapshot through UEFI. The check succeeds when the first-account prompt appears. The `boot-<profile>` artefact holds the screen, recognised text and serial log. To repeat the check on Linux, decompress the full disk and run `python3 scripts/check-first-boot.py disk.raw build/boot-check` with QEMU, OVMF and Tesseract installed.
+
+CI uses Zstandard level 3 for development images. Tagged builds use the repository setting of 19. The level affects download size and build time. The same checks run against the resulting disk.

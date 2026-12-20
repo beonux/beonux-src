@@ -188,7 +188,6 @@ admin_groups() {
 
 main() {
     has_person_account && exit 0
-    command -v plymouth >/dev/null 2>&1 && plymouth quit --wait 2>/dev/null || true
     [ -t 1 ] && printf '\033[2J\033[H'
 
     printf '%s\n\n' "$(i18n_msg welcome)"

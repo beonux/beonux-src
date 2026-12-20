@@ -9,7 +9,7 @@ license=('MIT' 'Apache-2.0 OR MIT' 'LicenseRef-Beonux-Icons')
 depends=('dux-qt-runtime' 'quickshell')
 makedepends=('git' 'go' 'python' 'make')
 _shell=a9d5fff8cbf14d11ecdd3984cf6d173435c36810
-_icons=a4a231061a8ece65c69d3fe5c65905304f1b57e6
+_icons=561fbc88671623270cd80ab67b1776615af7426a
 source=("shell::git+https://github.com/beonux/beonux-shell.git#commit=${_shell}"
         "icons::git+https://github.com/beonux/beonux-icons.git#commit=${_icons}")
 sha256sums=('SKIP' 'SKIP')
@@ -17,8 +17,17 @@ sha256sums=('SKIP' 'SKIP')
 prepare() {
     cd "$srcdir/shell"
     test "$(git rev-parse HEAD)" = "$_shell"
-    test "$(cat icons.lock)" = "$_icons"
     test "$(git -C "$srcdir/icons" rev-parse HEAD)" = "$_icons"
+    python3 - "$srcdir/icons/themes/beonux" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+
+theme = Path(sys.argv[1])
+for icon in json.loads(Path("overlay/symbols.json").read_text()).values():
+    if not (theme / icon).is_file():
+        sys.exit(f"Shell symbol missing from the pinned icon theme: {icon}")
+PYTHON
     git submodule update --init --depth 1 -- dux-qml-common
 }
 
