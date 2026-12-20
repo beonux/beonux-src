@@ -72,7 +72,7 @@ cd beonux-src
 
 ## Requirements
 
-Use a Linux build host with Make, Bash, Python, NumPy, Pillow, Rust, Clippy and mkosi. The [image workflow](.github/workflows/build-release.yml) lists the packaging tools and mkosi revision. Use a disposable build environment. The wrapper can delegate to a Linux VM from macOS.
+Use a Linux build host with Make, Bash, Zsh, Python, NumPy, Pillow, Rust, Clippy and mkosi. The [image workflow](.github/workflows/build-release.yml) lists the packaging tools and mkosi revision. Use a disposable build environment. The wrapper can delegate to a Linux VM from macOS.
 
 | Start with | Intended hardware | Check before booting |
 | :--- | :--- | :--- |
