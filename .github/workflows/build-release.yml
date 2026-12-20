@@ -74,9 +74,9 @@ jobs:
             VERSION="0.0.1-dev.${GITHUB_RUN_NUMBER}"
           fi
           mkdir -p mkosi.localrepo
-          if [ -z "$(ls -A mkosi.localrepo/*.pkg.tar.zst 2>/dev/null)" ]; then
-            (cd packages/dux-greeter && makepkg -sf --noconfirm --nodeps && cp -f ./*.pkg.tar.zst ../../mkosi.localrepo/)
-            repo-add mkosi.localrepo/beonux-local.db.tar.gz mkosi.localrepo/*.pkg.tar.zst
+          if [ -z "$(ls -A mkosi.localrepo/*.pkg.tar.* 2>/dev/null)" ]; then
+            (cd packages/dux-greeter && makepkg -sf --noconfirm --nodeps && cp -f ./*.pkg.tar.* ../../mkosi.localrepo/)
+            repo-add mkosi.localrepo/beonux-local.db.tar.gz mkosi.localrepo/*.pkg.tar.*
           fi
           "$MKOSI" genkey
           sudo "$MKOSI" \
