@@ -108,11 +108,12 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
             (["--about"], "About this build"),
             (["--try-once", "--dry-run"], "bootctl set-oneshot"),
             (["--keep", "--dry-run"], "systemd-bless-boot good"),
-            (["--return-previous", "--dry-run"], "beonux-recovery rollback"),
+            (["--return-previous", "--dry-run"], "beonux-recovery --efi"),
         ):
             res = subprocess.run(["bash", str(upd), *args], capture_output=True, text=True, check=False)
             self.assertEqual(res.returncode, 0, f"{args}: {res.stderr}")
             self.assertIn(needle, res.stdout)
+        self.assertNotIn("--no-reboot", upd.read_text(encoding="utf-8"))
         health = (ROOT / "mkosi.extra/usr/lib/systemd/system/beonux-health.service").read_text(encoding="utf-8")
         self.assertIn("systemd-bless-boot.service", health)
         self.assertIn("boot-complete.target", health)
