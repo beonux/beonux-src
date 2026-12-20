@@ -39,7 +39,7 @@ required_files=(
     "mkosi.repart/10-root-verity.conf"
     "mkosi.repart/30-root.conf"
     "mkosi.extra/usr/lib/repart.d/40-var-luks.conf"
-    "mkosi.extra/usr/lib/sysupdate.d/10-uki.transfer"
+    "mkosi.extra/usr/lib/sysupdate.d/90-uki.transfer"
     "mkosi.extra/usr/lib/sysupdate.d/20-root-verity.transfer"
     "mkosi.extra/usr/lib/sysupdate.d/25-root-verity-sig.transfer"
     "mkosi.extra/usr/lib/sysupdate.d/30-root.transfer"

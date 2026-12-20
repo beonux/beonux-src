@@ -93,10 +93,14 @@ jobs:
           [[ ${#manifests[@]} -eq 1 ]]
           stem="${manifests[0]%.manifest}"
           python3 ../scripts/image-sbom.py "$stem.manifest" "$stem.cdx.json"
-          for suffix in raw.zst usr.raw.zst usr-verity.raw.zst efi; do
-            test -s "$stem.$suffix"
-          done
-          sha256sum -- *.raw.zst *.efi *.manifest *.cdx.json > SHA256SUMS
+          test -s "$stem.raw.zst"
+          test -s "$stem.efi"
+          disk=$(mktemp "$RUNNER_TEMP/beonux-layout.XXXXXX")
+          trap 'rm -f "$disk"' EXIT
+          zstd -q -df --sparse "$stem.raw.zst" -o "$disk"
+          sfdisk --json "$disk" > "$stem.gpt.json"
+          python3 ../scripts/check-image-layout.py "$stem.manifest" "$stem.gpt.json"
+          sha256sum -- *.raw.zst *.efi *.manifest *.cdx.json *.gpt.json > SHA256SUMS
           sha256sum -c SHA256SUMS
           {
             echo '### Image artefacts'
@@ -113,6 +117,7 @@ jobs:
           path: |
             mkosi.output/*.raw.zst
             mkosi.output/*.efi
+            mkosi.output/*.gpt.json
             mkosi.output/*.cdx.json
             mkosi.output/*.manifest
             mkosi.output/SHA256SUMS

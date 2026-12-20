@@ -21,9 +21,17 @@ class BootPolicyTests(unittest.TestCase):
                 self.assertNotIn(kind, found)
                 found[kind] = transfer["Source"]["MatchPattern"]
         self.assertEqual(found, {
-            kind: f"%M_@v.{kind}.raw.zst"
+            kind: f"%M_@v.{kind}.@u.raw.zst"
             for kind in ("usr", "usr-verity", "usr-verity-sig")
         })
+
+    def test_update_exposes_boot_entry_after_partitions(self):
+        transfers = sorted((ROOT / "mkosi.extra/usr/lib/sysupdate.d").glob("*.transfer"))
+        uki = configparser.ConfigParser(interpolation=None)
+        uki.read(transfers[-1])
+        self.assertEqual(uki["Target"]["Type"], "regular-file")
+        self.assertEqual(uki["Target"]["PathRelativeTo"], "boot")
+        self.assertEqual(uki["Target"]["Path"], "/EFI/Linux")
 
     def test_failed_unit_probe(self):
         with tempfile.TemporaryDirectory() as directory:

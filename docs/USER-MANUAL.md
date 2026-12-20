@@ -14,7 +14,7 @@ Open the image workflow for the revision you want to test. Download the profile 
 sha256sum -c SHA256SUMS
 ```
 
-Keep the full disk image and its matching manifest together. The files ending in `.usr.raw.zst` and `.usr-verity.raw.zst` contain individual partition payloads. The full disk ends in `.raw.zst` immediately after the version. The CycloneDX inventory lists installed packages for this build. A release signature and a trusted public key establish publisher identity independently of archive checksums.
+Keep the full disk image and its matching manifest together. The three files with a partition UUID in their names contain the system, its verity hash tree and its verity signature. The full disk ends in `.raw.zst` immediately after the version. The GPT report lists the two system slots and the CycloneDX inventory lists installed packages for this build. A release signature and a trusted public key establish publisher identity independently of archive checksums.
 
 ## Start a disposable session
 
