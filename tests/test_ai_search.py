@@ -80,6 +80,28 @@ class TestBeonuxAISearch(unittest.TestCase):
         res = subprocess.run(["zsh", "-n", str(ZSH_WIDGET)], capture_output=True, text=True)
         self.assertEqual(res.returncode, 0, res.stderr)
 
+    def test_assist_setup_sha256_verification(self):
+        import hashlib
+        src = self.home / "mock.gguf"
+        src.write_bytes(b"beonux-mock-gguf")
+        good_sha = hashlib.sha256(b"beonux-mock-gguf").hexdigest()
+        res = subprocess.run(
+            ["python3", str(ASSIST_BIN), "setup", "--url", src.as_uri(), "--sha256", good_sha],
+            capture_output=True,
+            text=True,
+            env=self.env(),
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertTrue((self.home / ".local" / "share" / "beonux" / "models" / "default.gguf").exists())
+
+        bad = subprocess.run(
+            ["python3", str(ASSIST_BIN), "setup", "--url", src.as_uri(), "--sha256", "0" * 64, "--force"],
+            capture_output=True,
+            text=True,
+            env=self.env(),
+        )
+        self.assertNotEqual(bad.returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

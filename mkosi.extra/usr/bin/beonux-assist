@@ -4,11 +4,15 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
 import urllib.request
 from pathlib import Path
+
+MODEL_URL = "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+MODEL_SHA256 = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
 
 SUGGESTIONS = [
     ("beonux-ctl status", "Show OS version, active A/B slot, dm-verity, and security posture"),
@@ -179,6 +183,50 @@ def cmd_policy(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_setup(args: argparse.Namespace) -> int:
+    data_home = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
+    models_dir = data_home / "beonux" / "models"
+    models_dir.mkdir(parents=True, exist_ok=True)
+    target = models_dir / "default.gguf"
+    part = models_dir / "default.gguf.part"
+
+    url = args.url or MODEL_URL
+    expected = (args.sha256 or MODEL_SHA256).lower()
+
+    if target.exists() and not args.force:
+        digest = hashlib.sha256(target.read_bytes() if target.stat().st_size < 10_000_000 else b"").hexdigest()
+        if target.stat().st_size >= 10_000_000:
+            h = hashlib.sha256()
+            with target.open("rb") as f:
+                for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                    h.update(chunk)
+            digest = h.hexdigest()
+        if digest == expected:
+            print(f"Verified existing model: {target}")
+            subprocess.run(["systemctl", "--user", "enable", "--now", "beonux-ai.service"], check=False)
+            return 0
+
+    print(f"Downloading Qwen2.5-1.5B-Instruct (Q4_K_M) -> {target}...")
+    h = hashlib.sha256()
+    with urllib.request.urlopen(url, timeout=60) as resp, part.open("wb") as out:
+        while True:
+            chunk = resp.read(1024 * 1024)
+            if not chunk:
+                break
+            out.write(chunk)
+            h.update(chunk)
+
+    actual = h.hexdigest()
+    if actual != expected:
+        part.unlink(missing_ok=True)
+        raise SystemExit(f"SHA-256 mismatch: expected {expected}, got {actual}")
+
+    part.replace(target)
+    print(f"SHA-256 verified ({actual[:16]}...). Starting beonux-ai.service...")
+    subprocess.run(["systemctl", "--user", "enable", "--now", "beonux-ai.service"], check=False)
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Beonux offline local AI assistant")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -196,6 +244,11 @@ def main() -> int:
     p_pol.add_argument("--allow-write", choices=["true", "false"])
     p_pol.add_argument("--exclude", help="Add path or glob to excluded_paths")
 
+    p_set = sub.add_parser("setup", help="Download SHA-256 verified Qwen2.5-1.5B-Instruct GGUF and start beonux-ai.service")
+    p_set.add_argument("--url", help="Override model download URL")
+    p_set.add_argument("--sha256", help="Override expected SHA-256")
+    p_set.add_argument("--force", action="store_true", help="Re-download even if default.gguf exists")
+
     args = parser.parse_args()
     if args.cmd == "ask":
         return cmd_ask(" ".join(args.question), args.json)
@@ -203,6 +256,8 @@ def main() -> int:
         return cmd_suggest(" ".join(args.partial), args.json)
     if args.cmd == "policy":
         return cmd_policy(args)
+    if args.cmd == "setup":
+        return cmd_setup(args)
     return 0
 
 

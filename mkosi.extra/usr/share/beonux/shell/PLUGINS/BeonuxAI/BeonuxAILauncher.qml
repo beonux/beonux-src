@@ -85,6 +85,15 @@ Item {
                 categories: ["Beonux AI"]
             })
         }
+        if (!q || ql.includes("setup") || ql.includes("model") || ql.includes("qwen") || ql.includes("download")) {
+            items.push({
+                name: "Setup Offline AI Model (Qwen 2.5 1.5B)",
+                icon: "material:download",
+                comment: "Download SHA-256 verified GGUF and start beonux-ai.service",
+                action: "exec:kitty -e sh -lc 'beonux-assist setup; echo \"\"; read -r _'",
+                categories: ["Beonux AI"]
+            })
+        }
         if (!q || ql.includes("status") || ql.includes("verity") || ql.includes("update")) {
             items.push({
                 name: "Open Terminal: beonux-ctl status",
