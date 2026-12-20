@@ -99,6 +99,24 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
                 self.assertEqual(sbom.main(["--verify"]), 1)
         self.assertIn("FAIL", err_buf.getvalue())
 
+    def test_core_ships_unified_updater_and_health_unit(self) -> None:
+        """Verify Core's shipped beonux-update supports read-only --about, --try-once, --keep, and --return-previous."""
+        import subprocess
+
+        upd = ROOT / "mkosi.extra/usr/local/bin/beonux-update"
+        for args, needle in (
+            (["--about"], "About this build"),
+            (["--try-once", "--dry-run"], "bootctl set-oneshot"),
+            (["--keep", "--dry-run"], "systemd-bless-boot good"),
+            (["--return-previous", "--dry-run"], "beonux-recovery rollback"),
+        ):
+            res = subprocess.run(["bash", str(upd), *args], capture_output=True, text=True, check=False)
+            self.assertEqual(res.returncode, 0, f"{args}: {res.stderr}")
+            self.assertIn(needle, res.stdout)
+        health = (ROOT / "mkosi.extra/usr/lib/systemd/system/beonux-health.service").read_text(encoding="utf-8")
+        self.assertIn("systemd-bless-boot.service", health)
+        self.assertIn("boot-complete.target", health)
+
 
 if __name__ == "__main__":
     unittest.main()

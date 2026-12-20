@@ -1,7 +1,7 @@
 [Unit]
-Description=Beonux Boot Health Verification
+Description=Beonux Boot Health Verification (A/B Rollback Gate)
 After=greetd.service
-Before=boot-complete.target
+Before=boot-complete.target systemd-bless-boot.service
 Wants=greetd.service
 
 [Service]
