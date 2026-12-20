@@ -1,0 +1,16 @@
+Original Beonux source code in this repository is licensed at your option
+under the MIT License or the Apache License, Version 2.0.
+
+SPDX-License-Identifier: MIT OR Apache-2.0
+
+The full texts are in LICENSE-MIT and LICENSE-APACHE.
+
+Bundled third-party code, packages, fonts and sounds retain their own
+licences and copyright notices. The package manifest identifies the
+software installed in an image. See the notices alongside each component.
+
+Beonux artwork, icons, logos and trademarks have separate terms. The
+code licence applies only to original source code. See
+https://github.com/beonux/beonux-icons/blob/main/LICENSE and
+https://github.com/beonux/beonux-icons/blob/main/TRADEMARK.md for the
+Beonux Icons terms.

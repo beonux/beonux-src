@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT OR Apache-2.0
 """Validate the primary README without depending on external services."""
 import re
 from pathlib import Path

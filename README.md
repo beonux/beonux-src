@@ -15,7 +15,7 @@
   <a href="https://github.com/beonux/beonux-src/tree/feat/v0.0.1"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
   <a href="docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/docs-guide-4349C8?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-src"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-src?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
-  <a href="cli/beonux-ctl/Cargo.toml"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge" alt="CLI license: MIT" height="28" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg?style=for-the-badge" alt="Original code licence: MIT OR Apache-2.0" height="28" /></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/Linux-93450a.svg?style=for-the-badge&amp;logo=linux" alt="Linux" height="28" /></a>
 </p>
 
@@ -258,4 +258,4 @@ The image layout, update format and toolchain can change before release. Do not 
 
 ## License
 
-The [control utility](cli/beonux-ctl/Cargo.toml) declares MIT. The source tree currently lacks a top-level licence file. Check the individual package and artwork licences before redistribution.
+Choose the [MIT License](LICENSE-MIT) or [Apache License 2.0](LICENSE-APACHE) for original Beonux code. Bundled software and artwork have their own terms. See the [licence scope](LICENSE).

@@ -81,7 +81,6 @@ The family has four repositories and one release. beonux-icons shipped v0.0.1 an
 | D12 | Domain, mail and update host | beonux.org (A records exist, null MX, no `updates` record); another domain | keep beonux.org; publish MX before any address is printed; host updates on GitHub Releases until R2 exists | P0.8, P0.16 |
 | D13 | Repository layout | keep the `beonux` monorepo; split into the Workbook's ten repositories (WB p8) | split along WB p8 one repository at a time, starting with what already has a home (icons, shell); the monorepo becomes `beonux-image` in scope | P1.12, P1.13 |
 | D14 | beonux-builder | archive with a superseded README; delete; keep | archive: empty files since 2022, superseded by mkosi (WB p99) | P0.18 |
-| D15 | Family licence model | code MIT, MIT OR Apache-2.0, or all rights reserved; artwork all rights reserved (as beonux-icons) | code MIT OR Apache-2.0 as the standard sets, artwork and icons all rights reserved, upstream notices kept; one statement per repository | P1.8 |
 | D16 | Security contact | GitHub private vulnerability reporting (on in all repositories); a working security@ mailbox | GitHub PVR now, a mailbox once D12 publishes MX | P0.16 |
 | D17 | Criticality | core (boots machines, holds disk keys, signs updates); standard | core, declared in `.compliance.yml`; ADRs then become required for every decision made | P0.17 |
 
@@ -99,6 +98,7 @@ The family has four repositories and one release. beonux-icons shipped v0.0.1 an
 | D9 | Default terminal: kitty | 2026-12-18 | P1.2 |
 | D10 | Updates on Cloudflare R2 behind updates.beonux.org, GitHub Releases as mirror | 2026-12-18 | P0.8; not built (D12) |
 | D11 | Versioning per AGENTS.md section 3: v0.0.1, steps of 0.0.1 | 2026-12-18 | every release |
+| D15 | Original Beonux code uses MIT OR Apache-2.0. Artwork and third-party components retain their own terms. | 2026-12-20 | P1.8 implementation starts in beonux-src |
 | D18 | Icon themes take the guide's lower-case names, `Inherits=Papirus,Adwaita,hicolor` | 2026-12-19 | P1.3, P1.12 |
 | D19 | Ceramic glyph ink reaches 3:1 on both tile stops, against the guide's hue map | 2026-12-19 | P1.3; recorded in beonux-icons docs/DESIGN-DELTA.md |
 | D20 | The Design Guidelines 0.0.4 and the Build Workbook 0.0.2 rule every beonux visual and how beonux is built | 2026-12-19 | every item; conformance audited in section 6 |
@@ -420,7 +420,7 @@ Every item is marked Kept, Modified, Added or Cut against plan 1. Each phase is 
 | P1.5 Installer | Modified | Partial | a `dd` script exists and cannot match its checksums | install from USB to a disk in QEMU, checksum verified |
 | P1.6 First run and Settings | Kept | Next | nine screens (WB p28 to p31) | screen tests pass in Dusk and Porcelain |
 | P1.7 Boot continuity, sound theme, wallpapers | Modified | Partial | wallpapers exist at 3840x2160; Plymouth and sounds missing | Plymouth two-step with BGRT, eight sounds, Fold at 5120x2880 |
-| P1.8 Licences for code, artwork and upstream notices | Modified | Blocked | one statement per repository; upstream MIT notices kept (D15) | REUSE lint passes in every repository and matches its LICENSE |
+| P1.8 Licences for code, artwork and upstream notices | Modified | Partial | one statement per repository; upstream MIT notices kept (D15) | REUSE lint passes in every repository and matches its LICENSE |
 | P1.9 Extensions: NVIDIA, developer tools, printing, CJK fonts | Kept | Next | NVIDIA moves from a profile to a signed sysext | the base image has no NVIDIA package |
 | P1.10 Size and boot budget gate | Kept | Next | budgets from plan 1 section 7.7 | CI fails when a budget is exceeded |
 | P1.11 Certified hardware rack | Kept | Next | Geekom A9 first | install, boot and health pass on each certified machine |
