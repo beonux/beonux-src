@@ -35,3 +35,5 @@ mkosi.extra/var/lib/pacman/sync/
 .DS_Store
 *.swp
 *~
+
+/build/manual/

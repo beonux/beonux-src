@@ -22,3 +22,7 @@ The v3 profile is built on a hosted x86-64 runner. The znver4 and v4 recipes req
 ## Review changes
 
 Include the image ID, profile, package or service changed and the output from the relevant test. An update test also records the previous and selected boot entry, the health result and a digest of a test file in the writable home directory.
+
+## Render the user manual
+
+Install Pandoc and run `make docs`. Open `build/manual/index.html` or download the `beonux-core-manual` artefact from the CI run.

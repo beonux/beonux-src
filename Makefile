@@ -1,7 +1,7 @@
 PROFILE ?= znver4
 VERSION ?= 0.0.1
 
-.PHONY: help check test bench build build-dux-greeter iso test-vm test-container clean
+.PHONY: help check test bench docs build build-dux-greeter iso test-vm test-container clean
 
 help:
 	@echo "Beonux Engineering & Build Targets:"
@@ -23,6 +23,9 @@ test: check
 	@python3 -m unittest discover -s tests -v
 	@cargo clippy --manifest-path cli/beonux-ctl/Cargo.toml --all-targets -- -D warnings
 	@cargo test --manifest-path cli/beonux-ctl/Cargo.toml --all-targets
+
+docs:
+	@bash scripts/build-manual.sh
 
 bench:
 	@bash scripts/bench.sh

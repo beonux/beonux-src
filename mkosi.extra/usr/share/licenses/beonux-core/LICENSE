@@ -7,7 +7,9 @@ The full texts are in LICENSE-MIT and LICENSE-APACHE.
 
 Bundled third-party code, packages, fonts and sounds retain their own
 licences and copyright notices. The package manifest identifies the
-software installed in an image. See the notices alongside each component.
+software installed in an image. The upstream desktop shell notice ships
+in /usr/share/licenses/beonux-shell/LICENSE-DMS alongside the component
+notices distributed in the shell tree.
 
 Beonux artwork, icons, logos and trademarks have separate terms. The
 code licence applies only to original source code. See

@@ -9,10 +9,10 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 if [ "$(uname -s)" = "Darwin" ]; then
     if command -v orb >/dev/null 2>&1; then
-        exec orb bash -lc "cd '$ROOT_DIR' && bash scripts/test-vm.sh '$PROFILE' '$MODE'"
+        exec orb bash "$ROOT_DIR/scripts/test-vm.sh" "$PROFILE" "$MODE"
     elif command -v limactl >/dev/null 2>&1; then
         VM="${BEONUX_LIMA_VM:-beonux-builder}"
-        exec limactl shell "$VM" bash -lc "cd '$ROOT_DIR' && bash scripts/test-vm.sh '$PROFILE' '$MODE'"
+        exec limactl shell "$VM" bash "$ROOT_DIR/scripts/test-vm.sh" "$PROFILE" "$MODE"
     else
         echo "[test-vm] Requires Linux KVM/QEMU (or OrbStack/Lima on macOS)." >&2
         exit 1
@@ -21,27 +21,34 @@ fi
 
 cd "$ROOT_DIR"
 
-ZST_IMG="$(ls -1t mkosi.output/beonux-"${PROFILE}"_*.raw.zst 2>/dev/null | head -n1 || true)"
-RAW_IMG="/tmp/beonux-${PROFILE}.raw"
-if [ -n "$ZST_IMG" ]; then
-    if [ ! -f "$RAW_IMG" ] || [ "$ZST_IMG" -nt "$RAW_IMG" ]; then
-        echo "[test-vm] Decompressing ${ZST_IMG} -> ${RAW_IMG}..."
-        zstd -d -f "$ZST_IMG" -o "$RAW_IMG"
-    fi
-else
-    echo "[test-vm] No mkosi.output/beonux-${PROFILE}_*.raw.zst found. Run 'make build PROFILE=${PROFILE}' first." >&2
-    exit 1
-fi
+case "$PROFILE" in
+    x86-64-v3|x86-64-v4|znver4|installer) ;;
+    *) echo "Unknown disk profile: $PROFILE" >&2; exit 2 ;;
+esac
+IMAGE_ID=$(sed -n 's/^ImageId=//p' "mkosi.profiles/$PROFILE/mkosi.conf")
+ZST_IMG=$(python3 scripts/select-vm-image.py mkosi.output "$IMAGE_ID")
+VM_TMP=$(mktemp -d "${TMPDIR:-/var/tmp}/beonux-guest.XXXXXX")
+trap 'rm -rf "$VM_TMP"' EXIT
+RAW_IMG="$VM_TMP/disk.raw"
+zstd -d "$ZST_IMG" -o "$RAW_IMG"
 
-OVMF_CODE="/usr/share/edk2/x64/OVMF_CODE.4m.fd"
-OVMF_VARS_SRC="/usr/share/edk2/x64/OVMF_VARS.4m.fd"
-OVMF_VARS="/tmp/beonux-${PROFILE}-ovmf-vars.fd"
-cp -f "$OVMF_VARS_SRC" "$OVMF_VARS"
+OVMF_CODE=/usr/share/edk2/x64/OVMF_CODE.4m.fd
+OVMF_VARS_SRC=/usr/share/edk2/x64/OVMF_VARS.4m.fd
+if [[ ! -r "$OVMF_CODE" || ! -r "$OVMF_VARS_SRC" ]]; then
+    OVMF_CODE=/usr/share/OVMF/OVMF_CODE_4M.fd
+    OVMF_VARS_SRC=/usr/share/OVMF/OVMF_VARS_4M.fd
+fi
+OVMF_VARS="$VM_TMP/vars.fd"
+cp "$OVMF_VARS_SRC" "$OVMF_VARS"
+if [[ $(uname -m) == x86_64 && -w /dev/kvm ]]; then
+    acceleration=(-accel kvm -cpu host)
+else
+    acceleration=(-accel tcg -cpu max)
+fi
 
 QEMU_ARGS=(
     "-machine" "type=q35,hpet=off"
-    "-enable-kvm"
-    "-cpu" "host"
+    "${acceleration[@]}"
     "-smp" "4"
     "-m" "4096M"
     "-device" "virtio-rng-pci"
@@ -60,14 +67,19 @@ cleanup() {
     fi
     if [ -n "$SWTPM_PID" ]; then
         kill "$SWTPM_PID" 2>/dev/null || true
+        wait "$SWTPM_PID" 2>/dev/null || true
     fi
+    rm -rf "$VM_TMP"
 }
 trap cleanup EXIT INT TERM
 
 if command -v swtpm >/dev/null 2>&1; then
-    TPM_DIR="/tmp/beonux-${PROFILE}-tpm"
-    rm -rf "$TPM_DIR" && mkdir -p "$TPM_DIR"
-    swtpm socket --tpm2 --tpmstate "dir=${TPM_DIR}" --ctrl "type=unixio,path=${TPM_DIR}/sock" --daemon
+    TPM_DIR="$VM_TMP/tpm"
+    mkdir "$TPM_DIR"
+    swtpm socket --tpm2 --tpmstate "dir=${TPM_DIR}" --ctrl "type=unixio,path=${TPM_DIR}/sock" &
+    SWTPM_PID=$!
+    for _ in {1..50}; do [[ -S "$TPM_DIR/sock" ]] && break; sleep 0.1; done
+    test -S "$TPM_DIR/sock"
     QEMU_ARGS+=(
         "-chardev" "socket,id=chrtpm,path=${TPM_DIR}/sock"
         "-tpmdev" "emulator,id=tpm0,chardev=chrtpm"
