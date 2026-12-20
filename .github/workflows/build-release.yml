@@ -1,0 +1,105 @@
+name: Build & Release Beonux
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run repository checks
+        run: bash scripts/check.sh
+
+  # x86-64-v3 builds on GitHub's runners. x86-64-v4 and znver4 run
+  # AVX-512 code while installing packages, which hosted runners have only
+  # by chance (SIGILL otherwise), so they build on the owner's self-hosted
+  # Ubuntu runner labelled avx512 (on Zen 4 or newer). That runner never
+  # takes pull requests, so code from a fork never reaches it.
+  build-images:
+    needs: check
+    runs-on: ${{ matrix.profile == 'x86-64-v3' && 'ubuntu-latest' || fromJSON('["self-hosted", "linux", "x64", "avx512"]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ${{ fromJSON(github.event_name == 'pull_request' && '["x86-64-v3"]' || '["znver4", "x86-64-v3", "x86-64-v4", "znver4,nvidia"]') }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mkosi build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            arch-install-scripts btrfs-progs cpio cryptsetup dosfstools \
+            erofs-utils makepkg mtools openssl pacman-package-manager \
+            python3 sbsigntool squashfs-tools systemd-boot \
+            systemd-container systemd-repart systemd-ukify zstd
+          # mkosi lives in its own venv and is called by absolute path:
+          # under sudo, root's python never sees the runner's ~/.local
+          # site-packages, which made `mkosi` fail to import itself.
+          # Pinned to the v27.1 tag's commit.
+          python3 -m venv "$RUNNER_TEMP/mkosi-venv"
+          "$RUNNER_TEMP/mkosi-venv/bin/pip" install \
+            "git+https://github.com/systemd/mkosi.git@ecf7f5702bb2052b7a69cab3fe7d37bc3b9ad77b"
+
+      - name: Install CachyOS signing key
+        run: |
+          # mkosi builds its own pacman keyring from the host's keyring
+          # directory. On Ubuntu that is /usr/share/keyrings, not the Arch
+          # path /usr/share/pacman/keyrings, so install the committed key
+          # (fingerprint 882DCFE48E2051D48E2562ABF3B607488DB35A47) and its
+          # trust file into both.
+          sudo mkdir -p /var/cache/pacman/pkg
+          for dir in /usr/share/keyrings /usr/share/pacman/keyrings; do
+            sudo install -D -m 0644 -t "$dir" \
+              mkosi.sandbox/usr/share/pacman/keyrings/cachyos.gpg \
+              mkosi.sandbox/usr/share/pacman/keyrings/cachyos-trusted
+          done
+
+      - name: Build Beonux image (${{ matrix.profile }})
+        run: |
+          MKOSI="$RUNNER_TEMP/mkosi-venv/bin/mkosi"
+          if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+            VERSION="0.0.1-dev.${GITHUB_RUN_NUMBER}"
+          fi
+          mkdir -p mkosi.localrepo
+          "$MKOSI" genkey
+          sudo "$MKOSI" \
+            --profile="${{ matrix.profile }}" \
+            --image-version="${VERSION}" \
+            --force \
+            build
+
+      - name: Generate SHA256SUMS
+        run: |
+          set -o pipefail
+          # mkosi ran as root, so its output (and its own SHA256SUMS)
+          # belong to root: take them back before writing.
+          sudo chown -R "$(id -u):$(id -g)" mkosi.output
+          cd mkosi.output
+          shopt -s nullglob
+          files=(./*.raw.zst ./*.efi)
+          [ "${#files[@]}" -gt 0 ] || { echo "no image artifacts in mkosi.output" >&2; exit 1; }
+          sha256sum "${files[@]}" | tee SHA256SUMS
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: beonux-${{ matrix.profile }}
+          path: |
+            mkosi.output/*.raw.zst
+            mkosi.output/*.efi
+            mkosi.output/*.manifest
+            mkosi.output/SHA256SUMS
+          retention-days: 14

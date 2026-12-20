@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Beonux Settings
+GenericName=System Control
+Comment=Open Beonux OS settings, system status, and security controls
+Exec=dms ipc call settings openWith about
+Icon=beonux-ctl
+Terminal=false
+Categories=System;Settings;
+Keywords=beonux;status;settings;verity;

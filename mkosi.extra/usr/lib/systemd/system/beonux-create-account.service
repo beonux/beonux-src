@@ -1,0 +1,22 @@
+[Unit]
+Description=Create the first beonux account
+Documentation=https://github.com/sebastienrousseau/beonux/blob/main/docs/IMPLEMENTATION-PLAN.md
+After=systemd-sysusers.service systemd-user-sessions.service systemd-vconsole-setup.service plymouth-start.service
+Before=greetd.service plymouth-quit-wait.service
+Conflicts=getty@tty1.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# It waits for a person at the console: never time out.
+TimeoutStartSec=infinity
+ExecStart=/usr/libexec/beonux-create-account
+StandardInput=tty
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+
+[Install]
+WantedBy=multi-user.target graphical.target

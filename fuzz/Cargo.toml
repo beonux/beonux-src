@@ -1,0 +1,26 @@
+[package]
+name = "beonux-ctl-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+beonux-ctl = { path = "../cli/beonux-ctl" }
+
+[[bin]]
+name = "fuzz_os_release"
+path = "fuzz_targets/fuzz_os_release.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_sha256sums"
+path = "fuzz_targets/fuzz_sha256sums.rs"
+test = false
+doc = false
+bench = false

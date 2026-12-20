@@ -1,0 +1,30 @@
+# Beonux global default mise configuration
+# Seeded to ~/.config/mise/config.toml on first login.
+# Keeps the immutable /usr root pure while delivering instant dev runtimes & personal tooling.
+
+[settings]
+experimental = true
+idiomatic_version_file_enable_tools = ["rust", "node", "python", "go"]
+paranoid = true
+status = { missing_tools = "if_other_versions_installed", show_env = false, show_tools = false }
+
+[tools]
+# Core languages & runtimes
+rust = "latest"
+go = "latest"
+node = "lts"
+python = "latest"
+zig = "latest"
+
+# Essential developer & security tooling
+just = "latest"
+gh = "latest"
+age = "latest"
+sops = "latest"
+cosign = "latest"
+"aqua:pvolok/mprocs" = "latest"
+"aqua:topgrade-rs/topgrade" = "latest"
+
+# Sebastien Rousseau Rust ecosystem (installed via cargo backend on first sync)
+"cargo:password-generator-pro" = "latest"
+"cargo:ssg" = "latest"

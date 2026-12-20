@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="${BUILDROOT:?BUILDROOT must be set by mkosi}"
+
+# 1. Enforce memory-safe sudo-rs symlinks (C sudo is omitted from the image)
+if [ -x "${ROOT}/usr/bin/sudo-rs" ]; then
+    ln -sf sudo-rs "${ROOT}/usr/bin/sudo"
+fi
+if [ -x "${ROOT}/usr/bin/visudo-rs" ]; then
+    ln -sf visudo-rs "${ROOT}/usr/bin/visudo"
+fi
+
+# 2. Wire dux-greeter into greetd if present in the image
+if [ -x "${ROOT}/usr/bin/dux-greeter" ]; then
+    mkdir -p "${ROOT}/var/cache/dms-greeter"
+    cp -f "${ROOT}/usr/share/beonux/dms/settings.json" "${ROOT}/var/cache/dms-greeter/settings.json" 2>/dev/null || true
+    cp -f "${ROOT}/usr/share/beonux/dms/session.json" "${ROOT}/var/cache/dms-greeter/session.json" 2>/dev/null || true
+    cp -f "${ROOT}/usr/share/beonux/theme/dms-theme.json" "${ROOT}/var/cache/dms-greeter/colors.json" 2>/dev/null || true
+    chroot "${ROOT}" chown -R greeter:greeter /var/cache/dms-greeter 2>/dev/null || true
+    cat >"${ROOT}/etc/greetd/config.toml" <<'EOF'
+[terminal]
+vt = 1
+
+[default_session]
+command = "dux-greeter --command niri"
+user = "greeter"
+EOF
+fi
+
+# 3. Ensure Beonux CLI & first-login bootstrap are executable + sudoers perms
+chmod 0755 "${ROOT}/usr/bin/beonux-ctl" "${ROOT}/usr/libexec/beonux-first-login" "${ROOT}/usr/libexec/beonux-create-account"
+chmod 0440 "${ROOT}/etc/sudoers.d/10-wheel"
+
+mkdir -p "${ROOT}/var/cache/pacman/pkg" "${ROOT}/var/lib/pacman/local"
+if [ -f "${ROOT}/usr/share/applications/arch-update.desktop" ]; then
+    sed -i -e 's/^Name=.*/Name=Software Update/' -e 's|^Exec=.*|Exec=kitty -e /usr/local/bin/beonux-update|' "${ROOT}/usr/share/applications/arch-update.desktop"
+fi
+
+# 3b. No default credentials: the image ships no account and a locked root.
+# The first account is made at first boot by beonux-create-account, and is
+# the administrator (wheel, through sudo-rs, with its own password).
+if [ -f "${ROOT}/etc/shadow" ]; then
+    sed -i -E 's/^root:[^:]*:/root:!*:/' "${ROOT}/etc/shadow"
+fi
+
+# 4. Enable core Beonux systemd services inside the target image
+systemctl --root="${ROOT}" enable \
+    greetd.service \
+    beonux-create-account.service \
+    systemd-networkd.service \
+    systemd-resolved.service \
+    iwd.service \
+    bluetooth.service \
+    nftables.service \
+    apparmor.service \
+    ntpd-rs.service \
+    power-profiles-daemon.service \
+    ananicy-cpp.service \
+    systemd-bless-boot.service \
+    beonux-health.service \
+    systemd-sysupdate-update.timer \
+    systemd-sysupdate.timer \
+    systemd-repart.service || true
+
+systemctl --root="${ROOT}" --global enable beonux-seed-config.service dms.service || true
+
+# 5. Explicitly disable insecure, redundant, or tty1-conflicting services
+systemctl --root="${ROOT}" disable systemd-timesyncd.service sshd.service getty@tty1.service systemd-networkd-wait-online.service 2>/dev/null || true
+systemctl --root="${ROOT}" set-default graphical.target || true
+
+# 6. Generate en_GB.UTF-8 and en_US.UTF-8 locales so LC_ALL/LANG never warn
+if [ -f "${ROOT}/etc/locale.gen" ]; then
+    sed -i -E 's/^#(en_GB\.UTF-8 UTF-8|en_US\.UTF-8 UTF-8)/\1/' "${ROOT}/etc/locale.gen"
+    chroot "${ROOT}" /usr/bin/locale-gen || true
+fi
+
+# 7. Write Beonux os-release metadata
+cat >"${ROOT}/usr/lib/os-release" <<EOF
+NAME="Beonux"
+PRETTY_NAME="Beonux Linux"
+ID=beonux
+ID_LIKE=arch
+VERSION_ID="${IMAGE_VERSION:-0.0.1}"
+VERSION="${IMAGE_VERSION:-0.0.1}"
+ANSI_COLOR="38;2;156;162;255"
+HOME_URL="https://beonux.org/"
+DOCUMENTATION_URL="https://github.com/sebastienrousseau/beonux"
+SUPPORT_URL="https://github.com/sebastienrousseau/beonux/issues"
+BUG_REPORT_URL="https://github.com/sebastienrousseau/beonux/issues"
+IMAGE_ID="${IMAGE_ID:-beonux}"
+IMAGE_VERSION="${IMAGE_VERSION:-0.0.1}"
+LOGO=distributor-logo-symbolic
+EOF

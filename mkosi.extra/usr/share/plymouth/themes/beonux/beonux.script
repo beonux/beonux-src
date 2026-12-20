@@ -1,0 +1,39 @@
+// Beonux Dusk boot splash: Dusk wallpaper + centered b logo + progress bar
+Window.SetBackgroundTopColor(0.051, 0.051, 0.094);
+Window.SetBackgroundBottomColor(0.051, 0.051, 0.094);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+
+bg_raw = Image("background.png");
+bg_img = bg_raw.Scale(screen_w, screen_h);
+bg_sprite = Sprite(bg_img);
+bg_sprite.SetPosition(0, 0, 0);
+
+logo_img = Image("logo.png");
+logo_w = logo_img.GetWidth();
+logo_h = logo_img.GetHeight();
+logo_sprite = Sprite(logo_img);
+logo_sprite.SetPosition((screen_w - logo_w) / 2, (screen_h - logo_h) / 2 - 16, 10);
+
+bar_w = 180;
+bar_h = 4;
+bar_x = (screen_w - bar_w) / 2;
+bar_y = (screen_h / 2) + (logo_h / 2) + 12;
+
+track_raw = Image("track.png");
+track_sprite = Sprite(track_raw.Scale(bar_w, bar_h));
+track_sprite.SetPosition(bar_x, bar_y, 20);
+
+fill_raw = Image("fill.png");
+fill_sprite = Sprite(fill_raw.Scale(12, bar_h));
+fill_sprite.SetPosition(bar_x, bar_y, 21);
+
+fun boot_progress_cb(duration, progress) {
+    if (progress < 0.05) progress = 0.05;
+    if (progress > 1.0) progress = 1.0;
+    fill_w = Math.Int(bar_w * progress);
+    if (fill_w < 4) fill_w = 4;
+    fill_sprite.SetImage(fill_raw.Scale(fill_w, bar_h));
+}
+Plymouth.SetBootProgressFunction(boot_progress_cb);

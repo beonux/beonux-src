@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# beonux-create-account: make the first account at first boot.
+#
+# The image ships no account and a locked root (P0.13). When no person's
+# account exists yet, this asks on the console for a name, an account
+# name and a password, as Build Workbook p29 (First run: account) sets
+# out, and makes that account the administrator. It is the interim for
+# the graphical beonux-firstrun app; once an account exists it does
+# nothing.
+set -euo pipefail
+
+# An account belongs to a person when its UID is in the range
+# useradd gives people (1000 to 59999).
+has_person_account() {
+    getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 { found = 1 } END { exit !found }'
+}
+
+# "Ana Moreno" gives "ana": the first word, lower case, accents dropped,
+# letters and digits only.
+derive_account_name() {
+    local ascii
+    ascii="$(printf '%s' "$1" | iconv -f UTF-8 -t ASCII//TRANSLIT 2>/dev/null || printf '%s' "$1")"
+    printf '%s' "$ascii" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9 \n' |
+        awk '{ print $1; exit }'
+}
+
+valid_account_name() {
+    [[ "$1" =~ ^[a-z][a-z0-9_-]{0,31}$ ]]
+}
+
+# Weak passwords are warned about, never refused (WB p29).
+warn_if_weak() {
+    command -v pwscore >/dev/null 2>&1 || return 0
+    if ! printf '%s\n' "$1" | pwscore >/dev/null 2>&1; then
+        echo "This password is easy to guess."
+    fi
+}
+
+ask_name() {
+    local full=""
+    while [ -z "$full" ]; do
+        if ! read -r -p "Name: " full; then
+            [ -t 0 ] || return 1
+            sleep 0.2
+            continue
+        fi
+        full="${full//[:,]/}"
+    done
+    printf '%s' "$full"
+}
+
+ask_account_name() {
+    local suggested="$1" name
+    while :; do
+        read -r -p "Account name [${suggested}]: " name
+        name="${name:-$suggested}"
+        if ! valid_account_name "$name"; then
+            echo "Use lower case letters and digits, starting with a letter." >&2
+        elif getent passwd "$name" >/dev/null; then
+            echo "That account name is taken." >&2
+        else
+            printf '%s' "$name"
+            return 0
+        fi
+    done
+}
+
+ask_password() {
+    local first second
+    while :; do
+        read -r -s -p "Password: " first
+        echo >&2
+        read -r -s -p "Password again: " second
+        echo >&2
+        if [ -n "$first" ] && [ "$first" = "$second" ]; then
+            printf '%s' "$first"
+            return 0
+        fi
+        echo "The passwords are empty or do not match." >&2
+    done
+}
+
+# The first account is an administrator: wheel, plus the device groups
+# the image used to give its default user, where they exist.
+admin_groups() {
+    local groups=() group
+    for group in wheel video input audio render; do
+        getent group "$group" >/dev/null && groups+=("$group")
+    done
+    local IFS=,
+    printf '%s' "${groups[*]}"
+}
+
+main() {
+    has_person_account && exit 0
+    command -v plymouth >/dev/null 2>&1 && plymouth quit --wait 2>/dev/null || true
+    [ -t 1 ] && printf '\033[2J\033[H'
+
+    echo "Welcome to beonux. Create your account."
+    echo
+    local full name password
+    full="$(ask_name)"
+    name="$(ask_account_name "$(derive_account_name "$full")")"
+    password="$(ask_password)"
+    warn_if_weak "$password"
+
+    useradd --create-home --comment "$full" --groups "$(admin_groups)" \
+        --shell /usr/bin/zsh "$name"
+    printf '%s:%s\n' "$name" "$password" | chpasswd
+    echo "Account ${name} created. Sign in at the next screen."
+}
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    main "$@"
+fi

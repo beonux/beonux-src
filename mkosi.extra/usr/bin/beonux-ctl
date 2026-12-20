@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# beonux-ctl: Beonux workstation control CLI (to be compiled in pure Rust in Phase 2)
+set -euo pipefail
+
+cmd="${1:-help}"
+shift || true
+
+case "$cmd" in
+    status)
+        echo "=== Beonux System Status ==="
+        grep -E '^(PRETTY_NAME|IMAGE_ID|IMAGE_VERSION)=' /usr/lib/os-release 2>/dev/null || true
+        echo "Kernel:    $(uname -r)"
+        echo "dm-verity: $( [ -b /dev/mapper/usr ] || lsblk -o NAME,TYPE | grep -q verity && echo active || echo inactive )"
+        echo "AppArmor:  $(aa-enabled 2>/dev/null || echo unavailable)"
+        echo "Firewall:  $(systemctl is-active --quiet nftables 2>/dev/null && echo active || echo inactive)"
+        echo "NTS Time:  $(systemctl is-active --quiet ntpd-rs 2>/dev/null && echo active || echo inactive)"
+        echo "AMD EPP:   $(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_driver 2>/dev/null || echo n/a)"
+        ;;
+    doctor)
+        echo "=== Beonux Security & Hardware Doctor ==="
+        echo "[1] Listening ports (expected: none):"
+        ss -tulnp 2>/dev/null || true
+        echo "[2] Secure Boot status:"
+        sbctl status 2>/dev/null || true
+        echo "[3] mise toolchain:"
+        mise --version 2>/dev/null || true
+        echo "[4] sudo-rs verification:"
+        readlink -f /usr/bin/sudo 2>/dev/null || true
+        ;;
+    update)
+        exec sudo /usr/lib/systemd/systemd-sysupdate update "$@"
+        ;;
+    check-update)
+        exec /usr/lib/systemd/systemd-sysupdate check "$@"
+        ;;
+    dotfiles)
+        # Opt-in only: the person names their own repository. beonux
+        # ships no dotfiles and never trusts mise configuration for them.
+        repo="${1:-}"
+        if [ -z "$repo" ]; then
+            echo "Usage: beonux-ctl dotfiles <repository>" >&2
+            exit 2
+        fi
+        chezmoi init --apply -- "$repo"
+        ;;
+    help|*)
+        cat <<'EOF'
+beonux-ctl - Beonux Immutable Workstation Control
+
+Usage:
+  beonux-ctl status        Show OS version, kernel, dm-verity, AppArmor, NTS, AMD P-State
+  beonux-ctl doctor        Audit open ports, Secure Boot, mise, and sudo-rs
+  beonux-ctl check-update  Check GitHub Releases for atomic OTA updates
+  beonux-ctl update        Apply atomic A/B update via systemd-sysupdate
+  beonux-ctl dotfiles <repository>  Apply your own dotfiles with chezmoi
+EOF
+        ;;
+esac

@@ -1,0 +1,11 @@
+[Unit]
+Description=Seed default Beonux niri, dms, kitty, starship, fontconfig, and mise configuration on first login
+Before=dms.service graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/beonux-first-login
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target
