@@ -78,6 +78,7 @@ animations {
 
 overview {
     zoom 0.5
+    backdrop-color "#0d0d18"
 }
 
 screenshot-path "~/Pictures/Screenshots/Screenshot %Y-%m-%d at %H.%M.%S.png"
