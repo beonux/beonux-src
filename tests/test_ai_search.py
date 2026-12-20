@@ -30,6 +30,7 @@ class TestBeonuxAISearch(unittest.TestCase):
     def env(self):
         return dict(
             os.environ,
+            HOME=str(self.home),
             XDG_CONFIG_HOME=str(self.home / ".config"),
             XDG_DATA_HOME=str(self.home / ".local" / "share"),
         )
@@ -82,6 +83,12 @@ class TestBeonuxAISearch(unittest.TestCase):
 
     def test_assist_setup_sha256_verification(self):
         import hashlib
+        # Capture the activation request without changing the host user session.
+        manager = self.home / "systemctl"
+        manager.write_text('#!/bin/sh\necho "$@" >> "$HOME/activation"\n')
+        manager.chmod(0o755)
+        env = self.env()
+        env["PATH"] = str(self.home) + os.pathsep + env["PATH"]
         src = self.home / "mock.gguf"
         src.write_bytes(b"beonux-mock-gguf")
         good_sha = hashlib.sha256(b"beonux-mock-gguf").hexdigest()
@@ -89,7 +96,7 @@ class TestBeonuxAISearch(unittest.TestCase):
             ["python3", str(ASSIST_BIN), "setup", "--url", src.as_uri(), "--sha256", good_sha],
             capture_output=True,
             text=True,
-            env=self.env(),
+            env=env,
         )
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertTrue((self.home / ".local" / "share" / "beonux" / "models" / "default.gguf").exists())
@@ -98,9 +105,12 @@ class TestBeonuxAISearch(unittest.TestCase):
             ["python3", str(ASSIST_BIN), "setup", "--url", src.as_uri(), "--sha256", "0" * 64, "--force"],
             capture_output=True,
             text=True,
-            env=self.env(),
+            env=env,
         )
         self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("SHA-256 mismatch", bad.stderr)
+        self.assertEqual((self.home / "activation").read_text().splitlines(),
+                         ["--user enable --now beonux-ai.service"])
 
 
 if __name__ == "__main__":

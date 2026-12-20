@@ -16,6 +16,7 @@ help:
 	@echo "  make clean              Remove build outputs and caches"
 
 check:
+	@python3 scripts/check-readme.py
 	@bash scripts/check.sh
 
 test: check

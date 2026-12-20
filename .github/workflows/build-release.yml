@@ -14,7 +14,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run repository checks
         run: bash scripts/check.sh
 
@@ -31,7 +31,7 @@ jobs:
       matrix:
         profile: ${{ fromJSON(github.event_name == 'pull_request' && '["x86-64-v3"]' || '["znver4", "x86-64-v3", "x86-64-v4", "znver4,nvidia"]') }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install mkosi build dependencies
         run: |
@@ -101,7 +101,7 @@ jobs:
           sha256sum "${files[@]}" | tee SHA256SUMS
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: beonux-${{ matrix.profile }}
           path: |

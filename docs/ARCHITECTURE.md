@@ -1,16 +1,13 @@
-# Beonux Architecture
+# How Beonux fits together
 
-## Trust Chain
+The [image recipe](../mkosi.conf) selects an Arch userspace and the CachyOS kernel. Separate [CPU profiles](../mkosi.profiles/) select repositories and hardware packages. The installed system image and the live USB have different package lists.
 
-```
-UEFI Secure Boot -> systemd-boot -> Signed UKI (linux-cachyos + mkosi-initrd + usrhash=)
-                                       |
-                                       +--> dm-verity (/usr EROFS, read-only)
-                                       +--> LUKS2 + TPM2 (PCR 7 + signed PCR 11) -> Btrfs (@, @home, @var-log, @snapshots)
-```
+## Files and startup
 
-## Components
-- **OS Image:** `mkosi` builds `v3`, `v4`, and `znver4` hermetic images (`mkosi.conf`, `mkosi.repart/`).
-- **Desktop:** `greetd` -> `niri` (`v26.04`) + `beonux-shell` (`beonux/beonux-shell`, `DMS_SHELL_DIR=/usr/share/beonux/shell`) + `kitty` + `Files` (`yazi`).
-- **Control Plane:** `beonux-ctl` (Rust, zero dependencies, `#![forbid(unsafe_code)]`), `beonux-health.service` (gates `systemd-bless-boot.service`), `systemd-sysupdate` (`v0.0.N` A/B slots).
-- **Extensions (`sysext/`):** Optional `beonux-craft` and `beonux-devtools` layers keep the core verified `/usr` image under the 2.2 GiB target.
+[Partition recipes](../mkosi.repart/) describe an EFI system partition, EROFS for /usr, a matching dm-verity hash partition and a writable Btrfs root that includes /home and /var. Verification depends on a trustworthy root hash. Check the active mappings before making claims about integrity or encryption.
+
+[Image finalisation](../mkosi.postinst) configures the graphical greeter when installed. A text sign-in is available as a fallback. Niri arranges the windows. [Beonux Shell](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1) supplies the bar, dock, launcher and controls. Kitty hosts the terminal and Yazi file manager.
+
+## Updates
+
+The installed [shell wrapper](../mkosi.extra/usr/bin/beonux-ctl) delegates to systemd-sysupdate. The [Rust utility](../cli/beonux-ctl/src/main.rs) currently provides diagnostics. The [health service](../mkosi.extra/usr/lib/systemd/system/beonux-health.service) is intended to gate boot approval. See [release checks](RELEASE-CHECKS.md) for the separate evidence needed for automatic recovery.

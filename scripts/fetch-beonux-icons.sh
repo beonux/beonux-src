@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetch pinned beonux-icons v0.0.1 into mkosi.extra/usr/share/icons/
+# Fetch the selected beonux-icons revision into mkosi.extra/usr/share/icons/
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

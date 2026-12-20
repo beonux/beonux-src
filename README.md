@@ -1,64 +1,260 @@
-# Beonux
-
-An immutable, atomic, Rust-first Linux workstation distribution based on [CachyOS](https://github.com/CachyOS) repositories and kernels, shipping solely [niri](https://github.com/niri-wm/niri), [beonux-shell](https://github.com/beonux/beonux-shell) (customised from [dux-shell](https://github.com/duxlabs-dev/dux-shell)), [beonux-icons](https://github.com/beonux/beonux-icons), `dux-greeter`, and `kitty`.
+<!-- SPDX-License-Identifier: MIT -->
 
 <p align="center">
-  <img src="docs/assets/beonux-demo.gif" alt="Beonux OS demo: boot splash, greeter, Dusk desktop, launcher, control centre, notifications, overview, kitty, Files, and power menu" width="100%" />
+  <img src="https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg" alt="Beonux b logo" width="128" />
 </p>
 
-## Design Goals
+<h1 align="center">beonux-src</h1>
 
-- **Speed & Minimal Footprint:** CachyOS `znver4` (Zen 4/5 reference tier), `x86-64-v3`, and `x86-64-v4` repositories; `linux-cachyos` (BORE scheduler, Clang ThinLTO); EROFS (LZ4HC) read-only `/usr`; `zram` swap; base image under 5 GiB uncompressed.
-- **Stability on Latest Kernels:** Immutable A/B partitions updated atomically via `systemd-sysupdate` (`beonux-ctl update`) from GitHub Releases, with `systemd-boot` boot counting and automatic rollback (`systemd-bless-boot` + `beonux-health.service`).
-- **Security:** UEFI Secure Boot + signed Unified Kernel Images (UKIs) + `dm-verity` block-level `/usr` verification + LUKS2/TPM2 encrypted user data + AppArmor/Landlock/Yama/Lockdown LSM stack + default-deny `nftables` + DNS-over-TLS + NTS (`ntpd-rs`) + `sudo-rs`. No default credentials or autologin (`beonux-create-account` provisions the first user at first boot).
-- **Design System & Icons:** Complete Dusk and Porcelain surfaces powered by [beonux-icons](https://github.com/beonux/beonux-icons) (all 20 Ceramic & Symbols themes), `beonux Display` + `Inter` + `JetBrains Mono` typography, and [beonux-shell](https://github.com/beonux/beonux-shell) (`mkosi.extra/usr/share/beonux/shell`).
-- **Apps & Runtimes:** Sandboxed GUI apps via Flatpak (including **Bazaar** `io.github.kolunmi.Bazaar` and Chrome on first login) and user developer runtimes via `mise` / `chezmoi` (`beonux-ctl dotfiles <repo>`).
-- **Reference Hardware:** First-class out-of-the-box support for the **Geekom A9 (AMD)** (Zen 5, RDNA 3.5 Radeon 890M/8060S, XDNA2 NPU, Wi-Fi 7, Bluetooth 5.4, Dual 2.5GbE/10GbE, USB4, AMD fTPM 2.0).
+<p align="center">
+  A Linux desktop with room for your work, a read-only home for system software and a choice of CachyOS builds.
+</p>
 
-## Profiles
+<p align="center">
+  <a href="https://github.com/beonux/beonux-src/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-src/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
+  <a href="https://github.com/beonux/beonux-src/tree/feat/v0.0.1"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
+  <a href="docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/docs-guide-4349C8?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-src"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-src?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="cli/beonux-ctl/Cargo.toml"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge" alt="CLI license: MIT" height="28" /></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/Linux-93450a.svg?style=for-the-badge&amp;logo=linux" alt="Linux" height="28" /></a>
+</p>
 
-| Profile | Target | Command |
-| :--- | :--- | :--- |
-| `znver4` (default) | AMD Zen 4 / Zen 5 (Geekom A9 Max / Mega) | `make build PROFILE=znver4` |
-| `x86-64-v3` | Intel Haswell+ / AMD Zen 1-3 | `make build PROFILE=x86-64-v3` |
-| `x86-64-v4` | Intel AVX-512 | `make build PROFILE=x86-64-v4` |
-| `nvidia` | Optional NVIDIA open kernel modules (`linux-cachyos-nvidia-open`) | `make build PROFILE=znver4,nvidia` |
+<p align="center">
+  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif" alt="Beonux Shell on niri. Open the launcher and control centre, then switch from Dusk to Porcelain." width="100%" />
+</p>
 
-## Repository Structure
+---
 
-```text
-beonux/
-├── mkosi.conf                      # Base immutable Arch/CachyOS image config
-├── mkosi.profiles/                 # CPU microarchitecture & optional NVIDIA profiles
-├── mkosi.repart/                   # Discoverable GPT layout (ESP, dm-verity, EROFS, btrfs)
-├── mkosi.extra/                    # Hardening, sysupdate.d, niri, beonux-shell, beonux-icons
-├── mkosi.postinst                  # Image finalisation (services, sudo-rs, AppArmor)
-├── packages/dux-greeter/           # Pinned-source reproducible PKGBUILD
-├── scripts/                        # Local build, policy checks, and QEMU screenshot/VM scripts
-├── docs/IMPLEMENTATION-PLAN.md     # Architecture & phased implementation plan
-└── .github/workflows/              # Automated multi-profile builds & GitHub Releases OTA
+## Contents
+
+**Getting started**
+
+- [Install](#install)
+- [Requirements](#requirements)
+- [Quick Start](#quick-start)
+
+**The beonux-src ecosystem**
+
+- [The beonux-src ecosystem](#the-beonux-src-ecosystem)
+
+**Desktop reference**
+
+- [Capabilities at a glance](#capabilities-at-a-glance)
+- [Ecosystem comparison](#ecosystem-comparison)
+- [Benchmarks](#benchmarks)
+- [Features](#features)
+- [Configuration](#configuration)
+- [Examples](#examples)
+
+**Operational**
+
+- [When not to use beonux-src](#when-not-to-use-beonux-src)
+- [Development](#development)
+- [Security](#security)
+- [Documentation](#documentation)
+- [Stability guarantees](#stability-guarantees)
+- [License](#license)
+
+---
+
+## Install
+
+**New to Beonux?** [See the workspace](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1#see-it-in-action) or [read the live USB guide](https://github.com/beonux/beonux-iso/tree/feat/v0.0.1). This repository builds the installed system. Version 0.0.1 is a source preview.
+
+**Building your own image?** Start with a clean checkout.
+
+```sh
+git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-src.git
+cd beonux-src
 ```
+
+---
+
+## Requirements
+
+Use a Linux build host with Make, Bash, Python, NumPy, Pillow, Rust, Clippy and mkosi. The [image workflow](.github/workflows/build-release.yml) lists the packaging tools and mkosi revision. Use a disposable build environment. The wrapper can delegate to a Linux VM from macOS.
+
+| Start with | Intended hardware | Check before booting |
+| :--- | :--- | :--- |
+| `x86-64-v3` | Compatible Intel and AMD PCs, including some Intel Macs | Check the full v3 instruction set, UEFI, Wi-Fi, keyboard and storage support. Apple silicon uses a different architecture. |
+| `znver4` | AMD Zen 4 and Zen 5 | Check the processor model and firmware settings. |
+
+These are the two starting points. The source also contains an x86-64-v4 profile and an optional NVIDIA configuration.
+
+---
 
 ## Quick Start
 
-Building `mkosi` images requires Linux (on macOS, `scripts/build-local.sh` automatically delegates to a Lima or OrbStack Linux VM).
-
-```bash
-# 1. Validate configs, scripts, image policy, and unit tests
+```sh
+make help
 make test
-
-# 2. Build the znver4 (Geekom A9) image
-make build PROFILE=znver4
-
-# 3. Boot and test the built image in QEMU (OVMF + swtpm + VirtIO-GPU)
-make test-vm PROFILE=znver4
 ```
+
+Start with the policy checks and tests. They inspect the recipe without installing an image. On Linux, select a profile when you are ready to build. The default is `znver4`.
+
+---
+
+## The beonux-src ecosystem
+
+| Component | Purpose | Use case |
+| :--- | :--- | :--- |
+| [beonux-src](https://github.com/beonux/beonux-src/tree/feat/v0.0.1) | System image | Choose a CPU profile and inspect the protected system files |
+| [beonux-iso](https://github.com/beonux/beonux-iso/tree/feat/v0.0.1) | Live USB | Try the desktop before choosing a disk |
+| [beonux-upgrade](https://github.com/beonux/beonux-upgrade/tree/feat/v0.0.1) | Updates | Check the running version and the next boot |
+| [beonux-settings](https://github.com/beonux/beonux-settings/tree/feat/v0.0.1) | First login | Start with familiar shortcuts and keep your own changes |
+| [beonux-shell](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1) | Desktop | Find an app or switch between Dusk and Porcelain |
+| [beonux-icons](https://github.com/beonux/beonux-icons) | Icons | Recognise the same controls in either palette |
+
+---
+
+## Capabilities at a glance
+
+| Area | Capability | Status |
+| :--- | :--- | :--- |
+| System image | Choose a CPU profile and inspect the protected system files | Build recipe |
+| Live USB | Try the desktop before choosing a disk | Preview |
+| Updates | Check the running version and the next boot | Integration testing |
+| First login | Start with familiar shortcuts and keep your own changes | Default files |
+| Desktop | Find an app or switch between Dusk and Porcelain | Recorded on niri |
+| Icons | Recognise the same controls in either palette | Separate artwork licence |
+
+---
+
+## Ecosystem comparison
+
+| Project | Start here for | What you get | What you need |
+| :--- | :---: | :---: | :---: |
+| x86-64-v3 | A compatible Intel or AMD PC | A broader CPU baseline | Full v3 support |
+| znver4 | A Zen 4 or Zen 5 PC | AMD-tuned packages | Compatible AMD hardware |
+
+See [the comparison](docs/COMPARISON.md) for the evidence and limits.
+
+---
+
+## Benchmarks
+
+| Scenario | Result | Environment |
+| :--- | ---: | :--- |
+| USB boot to a usable launcher | 60-second target, unverified | Measure the live ISO on named hardware |
+
+See [how to measure it](docs/BENCHMARKS.md).
+
+---
+
+## Features
+
+### A core that stays in place
+
+An editor, a browser and a terminal can change every day. Your system files have a different job. Beonux builds them into a read-only EROFS image at `/usr`. The dm-verity recipe pairs that image with integrity data so the kernel can check blocks as it reads them. Btrfs keeps your documents in `/home` and changing state in `/var` writable.
+
+The CachyOS kernel and CPU-specific repositories give you a build for your processor. Compare the same workload on the same hardware before drawing conclusions about speed.
+
+A/B recovery is a design goal for this preview. The boot entry allows three tries. The health service checks that the greeter service is active and that no units have failed before boot approval. A working desktop, two suitable slots and successful fallback still need a test on the target image. Keep a separate backup of your files.
+
+### Give your windows room
+
+Open a terminal with **Super + Enter** and your files with **Super + E**. Niri places Kitty and Yazi in neighbouring columns. Open another app and the strip extends sideways. Your first two windows keep their width. Move left with **Super + H**, right with **Super + L**, or take in the whole workspace with **Super + Tab**.
+
+Use **Super + A** for the control centre. In **Settings → Appearance → Theme & colors**, choose Dusk for a dark room or Porcelain for daylight. Contrast, transparency and motion have separate switches.
+
+### Keep the tools you like
+
+Save a trusted AppImage in `~/Applications`. Check the publisher’s signature or checksum, give the file permission to run and open it. Apps that follow XDG conventions keep preferences in `~/.config` and data in `~/.local/share`. Each app decides which paths it uses. An AppImage runs with your permissions.
+
+For development, the image recipe includes Distrobox and Podman. Create an Arch environment, then use pacman inside it. You can also review and build AUR packages there. The container shares your home directory by default. Treat its packages as software with access to your files.
+
+### Post-quantum protection for SSH
+
+When you connect to a compatible server, the SSH client prefers `mlkem768x25519-sha256`. It combines ML-KEM-768 with X25519 to help protect recorded sessions against future decryption. Older servers can negotiate a fallback, including a classical exchange. Check the negotiated algorithm on a real connection before relying on it. This policy covers SSH key exchange. It makes no promise about disk encryption, web traffic or every app.
+
+[How OpenSSH handles post-quantum key agreement](https://www.openssh.com/pq.html)
+
+---
+
+## Configuration
+
+**Search and local answers.** The search tool uses a SQLite FTS5 index at `~/.local/share/beonux/search.db`. Review `.aiignore` and your policy before indexing personal documents. In a configured Zsh session, **Shift + Tab** suggests a command. Read it before pressing Enter. The optional `beonux-assist setup` downloads a Qwen2.5 model and checks its SHA-256 digest. Check `systemctl --user status beonux-ai.service` separately to confirm that the local server started.
+
+Start with [mkosi.conf](mkosi.conf) for the package list, [profiles](mkosi.profiles/) for CPU selection and [partition recipes](mkosi.repart/) for storage. Read the [release checks](docs/RELEASE-CHECKS.md) before building. The installer and update definitions still need matching assets and a recovery test.
+
+---
+
+## Examples
+
+**On a disposable build host**, build a v3 image and start the virtual machine test.
+
+```sh
+make build PROFILE=x86-64-v3
+make test-vm PROFILE=x86-64-v3
+```
+
+**Inside the guest**, inspect what actually booted.
+
+```sh
+findmnt -T /usr -o TARGET,SOURCE,FSTYPE,OPTIONS
+findmnt -T /home
+findmnt -T /var
+lsblk -o NAME,TYPE,FSTYPE,MOUNTPOINTS
+bootctl list
+systemctl status beonux-health.service
+ss -tulnp
+```
+
+Look for a read-only EROFS mount at `/usr` and confirm the verity mapping separately. Check the boot entries and service result. The network goal is zero listening ports on a fresh system. Review every socket, including loopback and UDP. An inbound firewall rule alone cannot establish that result.
+
+**For a development project**, create a user container on an installed image with Podman and Distrobox. This downloads the Arch image.
+
+```sh
+distrobox create --name work --image docker.io/library/archlinux:latest
+distrobox enter work
+```
+
+Inside the container, `pacman -Q` lists its packages. Type `exit` to return. Review any AUR build instructions before running them.
+
+---
+
+## When not to use beonux-src
+
+Keep a working system and an independent backup. The preview is unsuitable as your only recovery environment. Do not assume that encryption, a second bootable slot or a signed chain of trust is active on any particular build.
+
+---
+
+## Development
+
+```sh
+make test
+```
+
+Use `make bench` to measure the developer tools. For startup, record firmware, CPU, image hash and USB model. Time three cold boots from selecting the entry to typing in the launcher. Publish all runs with the median. Keep build times separate from startup and application latency.
+
+---
+
+## Security
+
+The optional [AI service](mkosi.extra/usr/lib/systemd/user/beonux-ai.service) looks for a model at `~/.local/share/beonux/models/default.gguf`. When running, it listens on `127.0.0.1:11434`. Check the endpoint in `~/.config/beonux/ai-policy.json` before sharing any text. A loopback listener still appears in a socket inventory.
+
+The default firewall drops unsolicited inbound traffic with explicit exceptions. Verify the live sockets and the trusted source of the verity root hash. The [first-login script](mkosi.extra/usr/libexec/beonux-first-login) may fetch Chrome and Bazaar if Flatpak and Flathub are available. See [the SSH preferences](mkosi.extra/etc/ssh/ssh_config.d/10-beonux-pqc.conf).
+
+Use [private security reporting](https://github.com/beonux/beonux-src/security) for vulnerability reports. Keep sensitive findings out of public issues.
+
+---
 
 ## Documentation
 
-- [Architecture & Implementation Plan](docs/IMPLEMENTATION-PLAN.md)
-- [Design System](docs/DESIGN-SYSTEM.md)
+- [Architecture](docs/ARCHITECTURE.md) and [decision records](docs/adr/README.md)
+- [Release verification](docs/RELEASE-CHECKS.md)
+- [Implementation plan](docs/IMPLEMENTATION-PLAN.md) and [design system](docs/DESIGN-SYSTEM.md)
+- [Desktop tour and full-size screenshots](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1#see-it-in-action)
+- [Beonux organisation](https://github.com/beonux)
 
-## Licence
+---
 
-MIT Licence. See [LICENSE](LICENSE).
+## Stability guarantees
+
+The image layout, update format and toolchain can change before release. Do not mix an installer, checksums and disk image from different builds.
+
+---
+
+## License
+
+The [control utility](cli/beonux-ctl/Cargo.toml) declares MIT. The source tree currently lacks a top-level licence file. Check the individual package and artwork licences before redistribution.

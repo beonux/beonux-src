@@ -17,13 +17,18 @@ if [ ! -d "${TMP_DIR}/beonux-shell/quickshell" ]; then
     exit 1
 fi
 
+# Assemble the overlay before replacing the working image copy.
+make -C "${TMP_DIR}/beonux-shell" beonux-shell
+SOURCE="${TMP_DIR}/beonux-shell/build/shell"
+test -f "$SOURCE/Common/Beonux.js"
+test -f "$SOURCE/DCommon/Widgets/Symbols.js"
+PLUGIN="${TMP_DIR}/beonux-shell/shell/PLUGINS/BeonuxAI"
+if [[ -f "$PLUGIN/plugin.json" ]]; then
+    mkdir -p "$SOURCE/PLUGINS"
+    cp -a "$PLUGIN" "$SOURCE/PLUGINS/"
+fi
 rm -rf "${SHELL_DEST}"
 mkdir -p "${SHELL_DEST}"
-cp -a "${TMP_DIR}/beonux-shell/quickshell/." "${SHELL_DEST}/"
-
-if [ -d "${TMP_DIR}/beonux-shell/dux-qml-common" ]; then
-    rm -rf "${SHELL_DEST}/DCommon"
-    cp -a "${TMP_DIR}/beonux-shell/dux-qml-common" "${SHELL_DEST}/DCommon"
-fi
+cp -a "$SOURCE/." "${SHELL_DEST}/"
 
 echo "[beonux-shell] Synced into ${SHELL_DEST}."
