@@ -205,10 +205,10 @@ Rectangle {
         AppIconRenderer {
             anchors.fill: parent
             visible: !appImage.visible
-            iconValue: root.dmsIcon ? "svg:" + Theme.shellDir + "/assets/duxlogo.svg" : IconThemeService.bareIconValue(NotificationService.notificationFallbackIcon(root.notificationData?.image || "", root.appIcon))
+            iconValue: root.dmsIcon ? "svg:" + Theme.shellDir + "/assets/beonux.svg" : IconThemeService.bareIconValue(NotificationService.notificationFallbackIcon(root.notificationData?.image || "", root.appIcon))
             iconSize: NotificationMetrics.appIconSize
             iconColor: Theme.onSurfaceVariant
-            colorOverride: root.dmsIcon ? Theme.primary : "transparent"
+            colorOverride: "transparent"
             fallbackText: (root.notificationData?.appName || "?").charAt(0).toUpperCase()
             fallbackRadius: Theme.fullRadius(width, height)
             fallbackBackgroundColor: Theme.secondaryContainer

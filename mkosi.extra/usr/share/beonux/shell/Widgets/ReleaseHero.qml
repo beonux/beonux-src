@@ -84,12 +84,15 @@ DShapeHero {
             }
         }
 
-        TeddyBear {
+        Image {
             id: bear
             height: root.titleBaseSize * 3
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            smokeColor: root.contentColor
+            width: height
+            source: Qt.resolvedUrl("../assets/beonux.svg")
+            sourceSize: Qt.size(width, height)
+            fillMode: Image.PreserveAspectFit
         }
     }
 }

@@ -216,7 +216,7 @@ class TestBeonuxGenerators(unittest.TestCase):
         self.assertIn('defaultDisplayFontFamily: "beonux Display"', theme_qml)
         self.assertIn("osdHeight: 36", theme_qml)
         self.assertIn("osdLevelWidth: 220", theme_qml)
-        self.assertIn("barHeight: 36", theme_qml)
+        self.assertIn("barHeight: 42", theme_qml)
         self.assertIn("launcherWidthWide: 640", theme_qml)
 
         with open(os.path.join(ROOT, "mkosi.extra/usr/share/beonux/shell/Modals/DLauncherV2/Components/LauncherMetrics.qml"), encoding="utf-8") as f:

@@ -193,7 +193,7 @@ Item {
     readonly property real _floatingScaleCollapsed: 0.96
     readonly property real _morphTravelPx: Math.max(1, Math.abs(_frozenMotionX), Math.abs(_frozenMotionY), (1 - Math.min(_floatingScaleCollapsed, Theme.effectScaleCollapsed)) * Math.max(alignedWidth, alignedHeight), _fluidMotionActive ? Math.max(alignedWidth, alignedHeight) : 0)
     readonly property color backgroundColor: connectedSurfaceOverride ? Theme.connectedSurfaceColor : Theme.floatingWindowSurface
-    readonly property real cornerRadius: connectedSurfaceOverride ? Theme.connectedSurfaceRadius : spotlight ? LauncherMetrics.spotlightRadius(modalWidth) : Theme.windowRadius
+    readonly property real cornerRadius: connectedSurfaceOverride ? Theme.connectedSurfaceRadius : spotlight ? LauncherMetrics.spotlightRadius(modalWidth) : Theme.cornerRadiusXL
     readonly property real frameBottomRadius: spotlight && !connectedSurfaceOverride ? LauncherMetrics.spotlightBottomRadius(modalWidth, _contentImplicitH) : cornerRadius
     readonly property color borderColor: {
         if (!SettingsData.dankLauncherV2BorderEnabled)

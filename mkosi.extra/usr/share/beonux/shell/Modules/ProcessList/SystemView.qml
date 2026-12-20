@@ -189,7 +189,7 @@ Item {
 
     readonly property var sections: [
         {
-            "title": "Dux Modular Shell",
+            "title": "beonux",
             "icon": "deployed_code",
             "rows": dmsRows
         },

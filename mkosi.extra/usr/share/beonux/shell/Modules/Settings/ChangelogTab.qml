@@ -29,7 +29,7 @@ Item {
                     visible: root.feedMissing
                     iconName: "auto_awesome"
                     title: I18n.tr("beonux-shell 0.0.1 — Dusk")
-                    subtitle: I18n.tr("Initial Beonux desktop shell release: Dusk & Porcelain themes, Beonux Ceramic icons, 4K Golden-Ratio Fold wallpapers, quiet bar, floating dock, and niri v26.04 integration.")
+                    subtitle: I18n.tr("Choose Dusk or Porcelain, adjust contrast and transparency, and switch workspaces from the compact bar.")
 
                     DButton {
                         anchors.verticalCenter: parent.verticalCenter

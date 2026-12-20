@@ -21,7 +21,8 @@ rm -rf "${SHELL_DEST}"
 mkdir -p "${SHELL_DEST}"
 cp -a "${TMP_DIR}/beonux-shell/quickshell/." "${SHELL_DEST}/"
 
-if [ -d "${TMP_DIR}/beonux-shell/dux-qml-common" ] && [ ! -d "${SHELL_DEST}/DCommon" ]; then
+if [ -d "${TMP_DIR}/beonux-shell/dux-qml-common" ]; then
+    rm -rf "${SHELL_DEST}/DCommon"
     cp -a "${TMP_DIR}/beonux-shell/dux-qml-common" "${SHELL_DEST}/DCommon"
 fi
 

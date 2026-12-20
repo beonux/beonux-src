@@ -11,10 +11,6 @@ BasePill {
     property var hyprlandOverviewLoader: null
     property var widgetData: null
 
-    function opt(key) {
-        return SettingsData.widgetOption("launcherButton", root.widgetData, key);
-    }
-
     content: Component {
         Item {
             implicitWidth: root.contentThickness
@@ -22,14 +18,8 @@ BasePill {
 
             LauncherLogo {
                 anchors.centerIn: parent
-                mode: root.opt("launcherLogoMode")
-                size: Theme.barIconSize(root.barThickness, root.opt("launcherLogoSizeOffset"), root.barConfig?.maximizeWidgetIcons, root.barConfig?.iconScale)
-                appsIconSize: Theme.barIconSize(root.barThickness, -4, root.barConfig?.maximizeWidgetIcons, root.barConfig?.iconScale)
-                appsIconColor: Theme.widgetIconColor
-                colorOverride: root.opt("launcherLogoColorOverride")
-                brightness: root.opt("launcherLogoBrightness")
-                contrast: root.opt("launcherLogoContrast")
-                customPath: root.opt("launcherLogoCustomPath")
+                mode: "beonux"
+                size: Math.min(26, root.contentThickness)
             }
         }
     }

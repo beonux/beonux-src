@@ -772,7 +772,7 @@ Item {
     readonly property color _hostSurface: SettingsData.barSurfaceColor(barConfig)
     readonly property string _barId: barConfig?.id ?? "default"
     readonly property real _backgroundAlpha: SettingsData.barTransparency(barConfig)
-    readonly property color _bgColor: (FrameTransitionState.effectiveFrameEnabled && usesFrameBarChrome) ? Theme.frameSurfaceColor : Theme.withAlpha(_hostSurface, _backgroundAlpha)
+    readonly property color _bgColor: (FrameTransitionState.effectiveFrameEnabled && usesFrameBarChrome) ? Theme.frameSurfaceColor : Theme.glass(Theme.ceramic.surface_glass, _backgroundAlpha)
     readonly property real _dpr: CompositorService.getScreenScale(barWindow.screen)
 
     property string screenName: modelData?.name ?? ""

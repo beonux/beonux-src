@@ -455,7 +455,7 @@ Item {
                     }
                     iconName: "commit"
                     clickable: true
-                    onClicked: Qt.openUrlExternally("https://github.com/sebastienrousseau/beonux-shell/commits/feat/v0.0.1")
+                    onClicked: Qt.openUrlExternally("https://github.com/sebastienrousseau/beonux-shell/commits/main")
 
                     // Drawn in the slot so it precedes the icon; trailingBadge would land after it
                     StyledText {

@@ -1291,7 +1291,7 @@ Item {
         return Math.max(0, _maxBodyHeightFor(startGap, endGap, triggerY));
     }
 
-    readonly property vector4d surfaceCornerRadii: chromeLoader.item?.surfaceCornerRadii ?? Qt.vector4d(Theme.windowRadius, Theme.windowRadius, Theme.windowRadius, Theme.windowRadius)
+    readonly property vector4d surfaceCornerRadii: chromeLoader.item?.surfaceCornerRadii ?? Qt.vector4d(Theme.cornerRadiusXL, Theme.cornerRadiusXL, Theme.cornerRadiusXL, Theme.cornerRadiusXL)
     readonly property real maskX: _dismissZone.x
     readonly property real maskY: _dismissZone.y
     readonly property real maskWidth: _dismissZone.width
@@ -1652,7 +1652,7 @@ Item {
 
             readonly property alias contentWrapper: contentWrapper
             readonly property alias blur: popoutBlur
-            readonly property real surfaceRadius: root.usesConnectedSurfaceChrome ? Theme.connectedSurfaceRadius : Theme.windowRadius
+            readonly property real surfaceRadius: root.usesConnectedSurfaceChrome ? Theme.connectedSurfaceRadius : Theme.cornerRadiusXL
             readonly property color surfaceColor: root.usesConnectedSurfaceChrome ? Theme.connectedSurfaceColor : Theme.readableSurface
             readonly property color surfaceBorderColor: root.usesConnectedSurfaceChrome ? Theme.withAlpha(BlurService.borderColor, 0) : BlurService.borderColor
             readonly property real surfaceBorderWidth: root.usesConnectedSurfaceChrome ? 0 : BlurService.borderWidth
@@ -1682,7 +1682,7 @@ Item {
                 blurY: ((trackBlurFromBarEdge ? contentContainer.y + (contentContainer.barBottom ? _dyClamp : 0) : contentContainer.y + contentContainer.height * (1 - s) * 0.5 + Theme.snap(contentContainer.animY, root.dpr) - contentContainer.verticalConnectorExtent * s) - root.topOverflow) - (root.surface?.bandY ?? 0)
                 blurWidth: root.shouldBeVisible && bodyBlurred ? (trackBlurFromBarEdge ? Math.max(0, contentContainer.width - Math.abs(_dxClamp)) : (contentContainer.width + contentContainer.horizontalConnectorExtent * 2) * s) : 0
                 blurHeight: root.shouldBeVisible && bodyBlurred ? (trackBlurFromBarEdge ? Math.max(0, contentContainer.height + _overflowExtent - Math.abs(_dyClamp)) : (contentContainer.height + contentContainer.verticalConnectorExtent * 2) * s + _overflowExtent) : 0
-                blurRadius: root.usesConnectedSurfaceChrome ? Theme.connectedCornerRadius : Theme.windowRadius
+                blurRadius: root.usesConnectedSurfaceChrome ? Theme.connectedCornerRadius : Theme.cornerRadiusXL
                 sideItem: root.sideBlurShown
                 sideRadius: root.sideBlurRadius
                 sideOrigin: Qt.point(contentContainer.x + contentWrapper.x - (root.surface?.bandX ?? 0), contentContainer.y + contentWrapper.y - (root.surface?.bandY ?? 0))
@@ -1897,7 +1897,7 @@ Item {
                 blurY: ((revealClipActive ? contentContainer.y : contentContainer.y + contentContainer.height * (1 - visibleScale) * 0.5 + Theme.snap(contentContainer.animY, root.dpr)) - root.topOverflow) - (root.surface?.bandY ?? 0)
                 blurWidth: root.shouldBeVisible ? (revealClipActive ? contentContainer.width : contentContainer.width * visibleScale) : 0
                 blurHeight: root.shouldBeVisible ? (revealClipActive ? contentContainer.height : contentContainer.height * visibleScale) + root.topOverflow + root.bottomOverflow : 0
-                blurRadius: Theme.windowRadius
+                blurRadius: Theme.cornerRadiusXL
                 sideItem: root.sideBlurShown
                 sideRadius: root.sideBlurRadius
                 clipEnabled: revealClipActive
@@ -1957,7 +1957,7 @@ Item {
                     level: root.shadowLevel
                     direction: root.effectiveShadowDirection
                     fallbackOffset: root.shadowFallbackOffset
-                    targetRadius: Theme.windowRadius
+                    targetRadius: Theme.cornerRadiusXL
                     targetColor: root._fluidMotionActive ? Theme.readableSurface : "transparent"
                     shadowEnabled: Theme.elevationEnabled && SettingsData.popoutElevationEnabled && Quickshell.env("DMS_DISABLE_LAYER") !== "true" && Quickshell.env("DMS_DISABLE_LAYER") !== "1" && !(root.suspendShadowWhileResizing && bodySpring.running)
                 }
@@ -1988,7 +1988,7 @@ Item {
                         width: parent.width
                         height: parent.height + root.topOverflow + root.bottomOverflow
                         visible: !root._fluidMotionActive
-                        radius: Theme.windowRadius
+                        radius: Theme.cornerRadiusXL
                         color: Theme.readableSurface
                         border.color: BlurService.borderColor
                         border.width: BlurService.borderWidth
@@ -2004,7 +2004,7 @@ Item {
                     opacity: chrome.chromeOpacity
                     scale: chrome.chromeScale
                     visible: root._fluidMotionActive && contentWrapper.visible
-                    radius: Theme.windowRadius
+                    radius: Theme.cornerRadiusXL
                     color: "transparent"
                     border.color: BlurService.borderColor
                     border.width: BlurService.borderWidth

@@ -48,7 +48,7 @@ Item {
             return 0;
         if (barWindow.flattenForMaximizedWindow && barWindow.hasMaximizedToplevel)
             return 0;
-        return Theme.windowRadius;
+        return barWindow.effectiveBarThickness / 2;
     }
     readonly property bool motionRunning: motion.running
     readonly property rect chromeRect: Qt.rect(x + body.x, y + body.y, body.width, body.height)

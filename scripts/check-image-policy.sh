@@ -43,7 +43,7 @@ echo "[check] Verifying nothing personal is applied (P0.14)..."
 # shell's settings only show text there, they run nothing.
 while IFS= read -r line; do
     fail "the image applies or names personal dotfiles: $line"
-done < <(grep -rnE --exclude='*.qml' \
+done < <(grep -rnE --exclude='*.qml' --exclude='settings_search_index.json' \
     'chezmoi (init|apply|update)|mise trust --all|sebastienrousseau/dotfiles' \
     "${image_sources[@]}" cli/beonux-ctl/src |
     grep -vE '^mkosi\.extra/usr/bin/beonux-ctl:[0-9]+:.*chezmoi init --apply -- "[$]repo"$' || true)

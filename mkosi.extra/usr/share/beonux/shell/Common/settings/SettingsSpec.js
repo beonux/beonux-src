@@ -48,7 +48,11 @@ var DARK_SURFACE_STYLES = ["standard", "black"];
 
 var LOCAL_SPEC = {
     dockConfigs: {
-        def: [DockConfig.create("dock", "Dock")]
+        def: [Object.assign(DockConfig.create("dock", "Dock"), {
+            iconSize: 44, bottomGap: 12, smartAutoHide: false,
+            followInterfaceStyle: false, transparency: 0.66,
+            borderEnabled: true, borderOpacity: 0.16
+        })]
     },
     currentThemeCategory: {
         def: "generic"
@@ -1899,34 +1903,18 @@ var LOCAL_SPEC = {
         def: [
             {
                 id: "default",
-                name: "Main Bar",
+                name: "beonux",
                 enabled: true,
                 position: 0,
                 screenPreferences: ["all"],
                 showOnLastDisplay: true,
-                leftWidgets: ["launcherButton", "workspaceSwitcher", "focusedWindow"],
-                centerWidgets: ["music", "clock", "weather"],
-                rightWidgets: ["systemTray", "clipboard",
-                    {
-                        id: "sysmon",
-                        enabled: true,
-                        metrics: [
-                            {
-                                device: "cpu",
-                                vals: ["usage"]
-                            },
-                            {
-                                device: "memory",
-                                vals: ["used"]
-                            }
-                        ],
-                        separator: "separate"
-                    },
-                    "notificationButton", "battery", "controlCenterButton"],
+                leftWidgets: ["launcherButton", { id: "workspaceSwitcher", showWorkspaceIndex: true, showWorkspaceApps: false }],
+                centerWidgets: [],
+                rightWidgets: ["controlCenterButton", "notificationButton", "clock"],
                 spacing: 4,
                 innerPadding: 2,
-                barInsetPadding: -1,
-                barLengthPadding: 0,
+                barInsetPadding: 12,
+                barLengthPadding: 12,
                 barLengthMode: "full",
                 barLengthPercent: 80,
                 bottomGap: 0,
@@ -1936,7 +1924,7 @@ var LOCAL_SPEC = {
                 surfaceColor: "default",
                 surfaceCustomColor: "#6750A4",
                 widgetFollowInterfaceStyle: true,
-                widgetTransparency: 1.0,
+                widgetTransparency: 0.0,
                 squareCorners: false,
                 noBackground: false,
                 widgetStyle: "pills",
@@ -1948,9 +1936,9 @@ var LOCAL_SPEC = {
                 gothCornerRadiusOverride: false,
                 gothCornerRadiusValue: 12,
                 connectedPopouts: false,
-                borderEnabled: false,
+                borderEnabled: true,
                 borderColor: "surfaceText",
-                borderOpacity: 1.0,
+                borderOpacity: 0.16,
                 borderThickness: 1,
                 widgetOutlineEnabled: false,
                 widgetOutlineColor: "primary",

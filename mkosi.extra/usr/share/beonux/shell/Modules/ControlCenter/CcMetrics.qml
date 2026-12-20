@@ -10,7 +10,7 @@ Singleton {
     readonly property int defaultColumns: 7
     readonly property int minimumColumns: 4
     readonly property int osdSheetColumns: 6
-    readonly property real sheetPadding: PopoutMetrics.contentPadding
+    readonly property real sheetPadding: Theme.ceramicGeometry.control_center_padding_px
     readonly property real pageDotVerticalPadding: Theme.spacingXS + Theme.outlineWidth * 2
     readonly property real pageFooterHeight: pageDotSize + pageDotVerticalPadding * 2
     readonly property real gridVerticalPadding: sheetPadding + pageFooterHeight
@@ -45,9 +45,7 @@ Singleton {
     }
 
     function tileRadius(width, height, bodyHeight = height) {
-        if (height > gridRowUnit + 1)
-            return Math.min(tallTileRadius, width / 2, bodyHeight / 2);
-        return pillRadius(width, bodyHeight);
+        return Math.min(Theme.cornerRadiusM, width / 2, bodyHeight / 2);
     }
     readonly property real maxHeightInset: 100
     // Short-grid floors scale with the row unit, or compact would pad small layouts back out.
@@ -80,7 +78,7 @@ Singleton {
     readonly property real iconScale: SettingsData.controlCenterIconScale
     readonly property real tileIconSize: (dense ? Theme.iconSizeMedium : Theme.iconSizeLarge) * iconScale
     readonly property real iconBoxSize: touchTarget * iconScale
-    readonly property real tileActiveRadius: Theme.scaledRadius(24, tileHeight / 2)
+    readonly property real tileActiveRadius: Theme.cornerRadiusM
     readonly property real tallTileRadius: Theme.cornerRadiusXL
     readonly property real iconBoxActiveRadius: Theme.cornerRadiusL
     readonly property real iconBoxIconSize: (dense ? Theme.iconSizeMedium : Theme.iconSize) * iconScale
@@ -164,7 +162,7 @@ Singleton {
     readonly property real brightnessExponentStep: 0.1
     readonly property int overlayZ: 10000
     readonly property real popupEnterScale: 0.92
-    readonly property color dialogColor: Theme.foregroundColor(Theme.hostSurface)
+    readonly property color dialogColor: Theme.glass(Theme.ceramic.surface_elevated, 1)
     readonly property bool hideCoveredContent: BlurService.enabled && Theme.connectedSurfaceBlurEnabled && dialogColor.a < 1
 
     readonly property color tileActiveColor: Theme.ccTileActiveBg

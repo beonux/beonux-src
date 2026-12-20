@@ -23,7 +23,7 @@ Singleton {
     readonly property real railHeight: Theme.spacingXS
     readonly property real railStopSize: railHeight
     readonly property real contentSpacing: compact ? Theme.spacingXXS : Theme.notificationContentSpacing
-    readonly property real popupRadius: Theme.windowRadius
+    readonly property real popupRadius: Theme.cornerRadiusXL
     readonly property real menuRadius: Theme.cornerRadiusM
     readonly property real popupWidth: 360
     readonly property real popupShadowBlur: Math.max(Theme.elevationLevel3?.blurPx ?? 12, Theme.elevationLevel4?.blurPx ?? 16)
@@ -35,7 +35,7 @@ Singleton {
     readonly property real emptyHeight: 200
     readonly property real centerMinHeight: 300
     readonly property real centerMaxHeight: 600
-    readonly property real modalWidth: 500
+    readonly property real modalWidth: 360
     readonly property real modalHeight: 700
     readonly property real screenHeightRatio: 0.8
     readonly property real modalScreenRatio: 0.85

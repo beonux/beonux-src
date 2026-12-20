@@ -1,6 +1,7 @@
 pragma Singleton
 pragma ComponentBehavior: Bound
 
+import "Beonux.js" as Beonux
 import QtQuick
 import Qt.labs.folderlistmodel
 import Quickshell
@@ -260,6 +261,10 @@ Singleton {
     // translation slot. Lookup ignores it -- a real context exists as a bucket
     // in the export, a comment-only context does not.
     function tr(term, context, isRealContext) {
+        return Beonux.label(translated(term, context));
+    }
+
+    function translated(term, context) {
         const app = translationsLoaded ? translations : null;
         const appExact = _exact(app, term, context);
         if (appExact)
@@ -309,6 +314,10 @@ Singleton {
     }
 
     function trContext(context, term) {
+        return Beonux.label(translatedContext(context, term));
+    }
+
+    function translatedContext(context, term) {
         if (translationsLoaded && translations[context] && translations[context][term])
             return translations[context][term];
         if (commonTranslationsLoaded && commonTranslations[context] && commonTranslations[context][term])

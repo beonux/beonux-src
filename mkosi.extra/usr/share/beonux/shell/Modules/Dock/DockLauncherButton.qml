@@ -70,15 +70,8 @@ Item {
 
             LauncherLogo {
                 anchors.centerIn: parent
-                mode: root.options.launcherLogoMode
-                size: actualIconSize + root.options.launcherLogoSizeOffset
-                appsIconSize: actualIconSize - 4
-                appsIconColor: Theme.widgetIconColor
-                colorOverride: root.options.launcherLogoColorOverride
-                brightness: root.options.launcherLogoBrightness
-                contrast: root.options.launcherLogoContrast
-                customPath: root.options.launcherLogoCustomPath
-                loadScale: root.iconLoadScale
+                mode: "beonux"
+                size: root.actualIconSize
             }
         }
     }

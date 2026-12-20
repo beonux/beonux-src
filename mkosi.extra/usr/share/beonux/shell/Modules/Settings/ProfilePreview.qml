@@ -35,8 +35,7 @@ ClippingRectangle {
     DSVGIcon {
         anchors.centerIn: parent
         size: Math.round(parent.height * 0.45)
-        source: Theme.shellDir + "/assets/duxlogo.svg"
-        colorOverride: Theme.onSurfaceVariant
+        source: Theme.shellDir + "/assets/beonux.svg"
         visible: !spinner.running && preview.status !== Image.Ready
     }
 

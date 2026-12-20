@@ -119,21 +119,13 @@ Item {
                             smooth: true
                             mipmap: true
                             asynchronous: true
-                            source: "file://" + Theme.shellDir + "/assets/duxlogo.svg"
-                            layer.enabled: true
-                            layer.smooth: true
-                            layer.textureSize: Qt.size(Math.ceil(width * dpr), Math.ceil(height * dpr))
-                            layer.effect: MultiEffect {
-                                saturation: 0
-                                colorization: 1
-                                colorizationColor: hero.accentColor
-                            }
+                            source: "file://" + Theme.shellDir + "/assets/beonux.svg"
                         }
                     }
 
                     StyledText {
                         width: parent.width
-                        text: I18n.tr("Welcome to %1", "greeter welcome page title, %1 is the product name").arg("Dux Modular Shell")
+                        text: I18n.tr("Welcome to %1", "greeter welcome page title, %1 is the product name").arg("beonux")
                         font.pixelSize: Theme.fontSizeXXLarge
                         font.weight: Theme.fontWeightBold
                         color: hero.contentColor

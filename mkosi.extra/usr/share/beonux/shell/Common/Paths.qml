@@ -168,7 +168,7 @@ Singleton {
 
     function getAppIcon(appId: string, desktopEntry: var): string {
         if (appId === "org.quickshell") {
-            return Qt.resolvedUrl("../assets/duxlogo.svg");
+            return Qt.resolvedUrl("../assets/beonux.svg");
         }
 
         const override = iconValueUrl(appIconOverrideValue(appId, desktopEntry));

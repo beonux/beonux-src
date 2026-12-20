@@ -2,70 +2,37 @@ pragma Singleton
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtCore
 import Quickshell
-import "IconUrl.js" as IconUrl
+import QtCore
 
 Singleton {
     id: root
 
-    property var backend: null
+    readonly property url home: StandardPaths.standardLocations(StandardPaths.HomeLocation)[0]
+    readonly property url xdgCache: StandardPaths.standardLocations(StandardPaths.GenericCacheLocation)[0]
+    readonly property url cache: `${xdgCache}/dank-qml-common`
+    readonly property url imagecache: `${cache}/imagecache`
+    readonly property bool ready: true
 
-    readonly property int iconThemeRevision: Quickshell.iconThemeRevision
-
-    readonly property bool ready: backend?.ready ?? true
-    readonly property url xdgCache: backend?.xdgCache ?? StandardPaths.standardLocations(StandardPaths.GenericCacheLocation)[0]
-    readonly property url imagecache: backend?.imagecache ?? `${xdgCache}/imagecache`
-
-    function stringify(path) {
-        if (backend)
-            return backend.stringify(path);
-        const raw = path.toString();
-        try {
-            return decodeURIComponent(raw);
-        } catch (e) {
-            return raw;
-        }
+    function stringify(path: url): string {
+        return path.toString().replace(/%20/g, " ");
     }
 
-    function strip(path) {
-        if (backend)
-            return backend.strip(path);
+    function strip(path: url): string {
         return stringify(path).replace("file://", "");
     }
 
-    function resolveIconPath(iconName) {
-        if (backend)
-            return backend.resolveIconPath(iconName);
-        return themeIconUrl(iconName);
+    function mkdir(path: url): void {
+        Quickshell.execDetached(["mkdir", "-p", strip(path)]);
     }
 
-    // Reads iconThemeRevision, so a binding that calls it re-runs when the icon theme changes.
-    function themeIconUrl(iconName, fallbackName) {
-        if (!iconName)
-            return "";
-        const url = (fallbackName ? Quickshell.iconPath(iconName, fallbackName) : Quickshell.iconPath(iconName, true)) || "";
-        return IconUrl.withRevision(url, iconThemeRevision);
+    function resolveIconPath(iconName: string): string {
+        return "";
     }
 
-    function iconLoadSize(url, size, pixelRatio) {
-        return Math.ceil(IconUrl.loadSize(String(url || ""), size, pixelRatio));
+    function copyPathToClipboard(path: string): void {
+        Quickshell.clipboardText = path;
     }
 
-    // For an icon a transform draws up to scale times larger; a transform alone never raises the decode size.
-    function iconSourceSize(url, size, pixelRatio, scale) {
-        return IconUrl.stepSize(IconUrl.loadSize(String(url || ""), size * (scale || 1), pixelRatio));
-    }
-
-    function expandTilde(path) {
-        const text = String(path || "");
-        if (!text.startsWith("~"))
-            return text;
-        return strip(StandardPaths.standardLocations(StandardPaths.HomeLocation)[0]) + text.substring(1);
-    }
-
-    function copyPathToClipboard(path) {
-        if (backend)
-            backend.copyPathToClipboard(path);
-    }
+    Component.onCompleted: mkdir(imagecache)
 }

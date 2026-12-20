@@ -1,6 +1,8 @@
 pragma Singleton
 pragma ComponentBehavior: Bound
 
+import "Beonux.js" as Beonux
+import QtCore as Core
 import QtCore
 import QtQuick
 import "../DCommon/Common/Shape.js" as Shape
@@ -243,14 +245,22 @@ Singleton {
         };
     }
 
-    readonly property var currentThemeData: {
-        if (currentTheme === "custom") {
-            return customThemeData || StockThemes.getThemeByName("purple", isLightMode);
-        } else if (currentTheme === dynamic) {
-            return buildExtractedDynamicMode(isLightMode ? "light" : "dark", "Dynamic");
-        } else {
-            return StockThemes.getThemeByName(currentTheme, isLightMode);
-        }
+    readonly property var ceramicGeometry: Beonux.tokens.geometry
+    readonly property var ceramic: Beonux.tokens[isLightMode ? "light" : "dark"]
+    readonly property Core.Settings ceramicPreferences: Core.Settings {
+        category: "beonux"
+        property bool increaseContrast: Beonux.tokens.accessibility.increase_contrast
+        property bool reduceTransparency: Beonux.tokens.accessibility.reduce_transparency
+        property bool reduceMotion: Beonux.tokens.accessibility.reduce_motion
+    }
+    readonly property bool strongContrast: ceramicPreferences.increaseContrast
+    readonly property var currentThemeData: Beonux.palette(isLightMode, strongContrast)
+
+    function glass(recipe, alpha) {
+        if (strongContrast || ceramicPreferences.reduceTransparency)
+            return surface;
+        const parts = recipe.slice(5, -1).split(",").map(Number);
+        return Qt.rgba(parts[0] / 255, parts[1] / 255, parts[2] / 255, Math.min(alpha, parts[3]));
     }
 
     readonly property var availableMatugenSchemes: {
@@ -538,9 +548,9 @@ Singleton {
     readonly property bool transparentBlurLayers: blurLayersActive && !foregroundLayers
     readonly property real foregroundLayerTransparency: typeof SettingsData === "undefined" ? 1.0 : (SettingsData.foregroundLayerTransparency ?? 1.0)
     readonly property bool notificationForegroundLayers: typeof SettingsData === "undefined" || (SettingsData.notificationForegroundLayers ?? true)
-    readonly property color readableSurface: withAlpha(hostSurface, popupTransparency)
+    readonly property color readableSurface: glass(ceramic.surface_elevated, popupTransparency)
     readonly property color readableSurfaceHigh: withAlpha(cardSurface, popupTransparency)
-    readonly property color readableStandaloneSurface: withAlpha(standaloneSurface, popupTransparency)
+    readonly property color readableStandaloneSurface: glass(ceramic.surface_elevated, popupTransparency)
     readonly property color floatingSurface: readableSurface
     readonly property color floatingSurfaceHigh: foregroundColor(cardSurface)
     readonly property bool floatingWindowSynced: typeof SettingsData === "undefined" || (SettingsData.floatingWindowSyncGlobal ?? true)
@@ -1017,7 +1027,7 @@ Singleton {
 
     readonly property var motionDurationScales: [0.5, 0.75, 1, 1.5, 2]
     readonly property bool motionOff: typeof SettingsData !== "undefined" && SettingsData.motionDuration < 0
-    readonly property bool reduceMotion: motionOff || (typeof SettingsData !== "undefined" && SettingsData.reduceMotion)
+    readonly property bool reduceMotion: ceramicPreferences.reduceMotion || motionOff || (typeof SettingsData !== "undefined" && SettingsData.reduceMotion)
     readonly property real motionScale: {
         if (typeof SettingsData === "undefined")
             return 1;
@@ -1144,10 +1154,10 @@ Singleton {
     readonly property real cornerRadiusXXS: Shape.radius("xxs", shapeScale, fixedRadius)
     readonly property real cornerRadiusXS: Shape.radius("xs", shapeScale, fixedRadius)
     readonly property real cornerRadiusS: Shape.radius("s", shapeScale, fixedRadius)
-    readonly property real cornerRadiusM: Shape.radius("m", shapeScale, fixedRadius)
-    readonly property real cornerRadiusL: Shape.radius("l", shapeScale, fixedRadius)
+    readonly property real cornerRadiusM: Beonux.tokens.geometry.control_center_tile_radius_px
+    readonly property real cornerRadiusL: Beonux.tokens.geometry.window_radius_px
     readonly property real cornerRadiusLIncreased: Shape.radius("lIncreased", shapeScale, fixedRadius)
-    readonly property real cornerRadiusXL: Shape.radius("xl", shapeScale, fixedRadius)
+    readonly property real cornerRadiusXL: Beonux.tokens.geometry.control_center_outer_radius_px
     readonly property real cornerRadiusXLIncreased: Shape.radius("xlIncreased", shapeScale, fixedRadius)
     readonly property real cornerRadiusXXL: Shape.radius("xxl", shapeScale, fixedRadius)
     readonly property real cornerRadiusFull: fixedRadius >= 0 ? fixedRadius : (shapeScale > 0 ? 9999 : 0)
@@ -1288,7 +1298,7 @@ Singleton {
     property real fontSizeXXLarge: Math.round(fontScale * 28)
     property real fontSizeDisplay: Math.round(fontScale * 36)
     property real fontSizeDisplayLarge: Math.round(fontScale * 57)
-    property real barHeight: 36
+    property real barHeight: 42
     property real iconSize: 24
     property real iconSizeSmall: 16
     property real iconSizeLarge: 32
@@ -1380,7 +1390,7 @@ Singleton {
     readonly property real launcherImageRatio: 0.75
     readonly property int launcherMaxVisibleRows: 8
     readonly property real launcherWidthMicro: 500
-    readonly property real launcherWidthDefault: 620
+    readonly property real launcherWidthDefault: 640
     readonly property real launcherWidthWide: 640
     readonly property real launcherWidthLarge: 860
     readonly property real launcherHeightDefault: 600
@@ -1737,7 +1747,7 @@ Singleton {
         const size = (maximizeIcon ?? false) ? iconSizeLarge : iconSize;
         const s = iconScale !== undefined ? iconScale : 1.0;
 
-        return 2 * Math.round((barThickness / 48) * (size + defaultOffset) * s / 2);
+        return 2 * Math.round((barThickness / 36) * (size + defaultOffset) * s / 2);
     }
 
     function barTextSize(barThickness, fontScale, maximizeText) {
@@ -2414,7 +2424,7 @@ Singleton {
     }
 
     function barWidgetThickness(innerPadding, dpr) {
-        return snapEven(Math.max(20, 26 + innerPadding * 0.6), dpr);
+        return snapEven(Math.max(20, 24 + innerPadding * 0.6), dpr);
     }
 
     function barThickness(innerPadding, dpr) {

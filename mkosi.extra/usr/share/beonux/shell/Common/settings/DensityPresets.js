@@ -13,7 +13,7 @@ var PRESETS = {
         islandSatelliteGap: [16, 12, 8, 6]
     },
     dock: {
-        iconSize: [46, 42, 38, 36],
+        iconSize: [46, 44, 38, 36],
         itemSpacing: [10, 8, 6, 4],
         spacing: [10, 8, 6, 4]
     },

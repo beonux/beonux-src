@@ -48,6 +48,7 @@ Item {
         case "compositor":
             return CompositorService.isKnownCompositor ? "compositor" : fallback;
         case "os":
+        case "beonux":
         case "dank":
             return mode;
         case "apps":
@@ -102,42 +103,15 @@ Item {
     }
 
     IconImage {
-        id: beonuxOsLogo
-        visible: root.resolvedMode === "os" && !root.colorize
+        id: beonuxLogo
+        visible: root.resolvedMode === "beonux" || root.resolvedMode === "dank" || (root.resolvedMode === "os" && !root.colorize)
         anchors.centerIn: parent
-        width: Math.round(root.size * 0.62)
-        height: Math.round(root.size * 0.62)
+        width: root.size
+        height: root.size
         smooth: true
         mipmap: true
-        asynchronous: true
-        source: (root.resolvedMode === "os" && !root.colorize)
-            ? ("file://" + Theme.shellDir + "/assets/" + (Theme.isLightMode ? "beonux-symbol-black.svg" : "beonux-symbol-white.svg"))
-            : ""
-        backer.sourceSize: root.logoSourceSize(beonuxOsLogo.source)
-    }
-
-    IconImage {
-        id: dankLogo
-        visible: root.resolvedMode === "dank"
-        anchors.centerIn: parent
-        width: Math.round(root.size * 0.62)
-        height: Math.round(root.size * 0.62)
-        smooth: true
-        mipmap: true
-        asynchronous: true
-        source: root.resolvedMode === "dank"
-            ? ("file://" + Theme.shellDir + "/assets/" + (!root.colorize && Theme.isLightMode ? "beonux-symbol-black.svg" : "duxlogo.svg"))
-            : ""
-        backer.sourceSize: root.logoSourceSize(dankLogo.source)
-        layer.enabled: root.colorize
-        layer.textureSize: root.layerTextureSize
-        layer.smooth: true
-        layer.mipmap: true
-        layer.effect: MultiEffect {
-            saturation: 0
-            colorization: 1
-            colorizationColor: root.resolvedColor
-        }
+        source: visible ? "file://" + Theme.shellDir + "/assets/beonux.svg" : ""
+        backer.sourceSize: root.logoSourceSize(beonuxLogo.source)
     }
 
     IconImage {
