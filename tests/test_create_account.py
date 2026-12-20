@@ -55,7 +55,8 @@ class TestCreateAccount(unittest.TestCase):
         self.tmp.cleanup()
 
     def write(self, name, text):
-        with open(os.path.join(self.dir, name), "w", encoding="utf-8") as f:
+        # Test fixture helper writing stub data into a temporary directory.
+        with open(os.path.join(self.dir, name), "w", encoding="utf-8") as f:  # codeql[py/clear-text-storage-sensitive-data]
             f.write(text)
 
     def read(self, name):
