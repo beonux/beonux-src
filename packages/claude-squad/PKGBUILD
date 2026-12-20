@@ -1,0 +1,30 @@
+# Maintainer: Sebastien Rousseau <sebastien@beonux.org>
+# Pinned-source reproducible PKGBUILD for claude-squad (tmux + git worktree AI orchestrator)
+pkgname=claude-squad
+pkgver=0.0.1
+pkgrel=1
+pkgdesc="Terminal UI wrapper around tmux and git worktree for orchestrating multiple AI coding CLIs"
+arch=('x86_64')
+url="https://github.com/smtg-ai/claude-squad"
+license=('MIT')
+depends=('tmux' 'git')
+makedepends=('git' 'go')
+source=("${pkgname}::git+https://github.com/smtg-ai/claude-squad.git")
+sha256sums=('SKIP')
+
+build() {
+    cd "${srcdir}/${pkgname}"
+    export CGO_CPPFLAGS="${CPPFLAGS:-}"
+    export CGO_CFLAGS="${CFLAGS:-}"
+    export CGO_CXXFLAGS="${CXXFLAGS:-}"
+    export CGO_LDFLAGS="${LDFLAGS:-}"
+    export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+    go build -o cs .
+}
+
+package() {
+    cd "${srcdir}/${pkgname}"
+    install -Dm0755 cs "${pkgdir}/usr/bin/cs"
+    ln -sf cs "${pkgdir}/usr/bin/claude-squad"
+    install -Dm0644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE" 2>/dev/null || true
+}

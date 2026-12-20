@@ -75,7 +75,10 @@ jobs:
           fi
           mkdir -p mkosi.localrepo
           if [ -z "$(ls -A mkosi.localrepo/*.pkg.tar.* 2>/dev/null)" ]; then
-            (cd packages/dux-greeter && makepkg -sf --noconfirm --nodeps && cp -f ./*.pkg.tar.* ../../mkosi.localrepo/)
+            for pkgdir in packages/*; do
+              [ -f "$pkgdir/PKGBUILD" ] || continue
+              (cd "$pkgdir" && makepkg -sf --noconfirm --nodeps && cp -f ./*.pkg.tar.* ../../mkosi.localrepo/)
+            done
             repo-add mkosi.localrepo/beonux-local.db.tar.gz mkosi.localrepo/*.pkg.tar.*
           fi
           "$MKOSI" genkey
