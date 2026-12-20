@@ -1,7 +1,7 @@
 PROFILE ?= znver4
 VERSION ?= 0.0.1
 
-.PHONY: help check test bench docs build build-dux-greeter iso test-vm test-container clean
+.PHONY: help check test coverage rustdoc bench docs build build-dux-greeter iso test-vm test-container clean
 
 help:
 	@echo "Beonux Engineering & Build Targets:"
@@ -19,7 +19,13 @@ check:
 	@python3 scripts/check-readme.py
 	@bash scripts/check.sh
 
-test: check
+rustdoc:
+	@RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path cli/beonux-ctl/Cargo.toml --no-deps
+
+coverage:
+	@bash scripts/coverage.sh
+
+test: check rustdoc
 	@python3 -m unittest discover -s tests -v
 	@cargo clippy --manifest-path cli/beonux-ctl/Cargo.toml --all-targets -- -D warnings
 	@cargo test --manifest-path cli/beonux-ctl/Cargo.toml --all-targets

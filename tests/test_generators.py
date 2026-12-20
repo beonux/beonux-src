@@ -21,7 +21,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 
 class TestBeonuxGenerators(unittest.TestCase):
+    """Test suite `TestBeonuxGenerators`."""
     def test_tokens_json_valid_and_complete(self):
+        """Run `test_tokens_json_valid_and_complete`."""
         tokens_path = os.path.join(ROOT, "mkosi.extra/usr/share/beonux/theme/tokens.json")
         with open(tokens_path, encoding="utf-8") as f:
             data = json.load(f)
@@ -36,6 +38,7 @@ class TestBeonuxGenerators(unittest.TestCase):
         )
 
     def test_icon_generator_xml_uniqueness_and_coverage(self):
+        """Run `test_icon_generator_xml_uniqueness_and_coverage`."""
         with tempfile.TemporaryDirectory() as tmp:
             script = os.path.join(ROOT, "scripts/generate-icons.py")
             res = subprocess.run([sys.executable, script, tmp], capture_output=True, text=True, check=True)
@@ -91,6 +94,7 @@ class TestBeonuxGenerators(unittest.TestCase):
         self.skipTest("No Python interpreter with numpy and pillow found")
 
     def test_wallpaper_generator_multidisplay_and_wcag_contrast(self):
+        """Run `test_wallpaper_generator_multidisplay_and_wcag_contrast`."""
         py = self._find_python_with_imaging()
         with tempfile.TemporaryDirectory() as tmp:
             script = os.path.join(ROOT, "scripts/generate-wallpapers.py")
@@ -114,6 +118,7 @@ class TestBeonuxGenerators(unittest.TestCase):
 
 
     def test_installer_and_clusterfuzzlite_files_present(self):
+        """Run `test_installer_and_clusterfuzzlite_files_present`."""
         required = [
             "mkosi.profiles/installer/mkosi.conf",
             "mkosi.profiles/installer/extra/usr/bin/beonux-install",
@@ -128,6 +133,7 @@ class TestBeonuxGenerators(unittest.TestCase):
             self.assertTrue(os.path.isfile(os.path.join(ROOT, rel)), f"missing {rel}")
 
     def test_shipped_beonux_icons_and_theme_references(self):
+        """Run `test_shipped_beonux_icons_and_theme_references`."""
         icons_dir = os.path.join(ROOT, "mkosi.extra/usr/share/icons")
         expected_themes = [
             "beonux",

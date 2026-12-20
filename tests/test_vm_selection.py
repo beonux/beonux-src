@@ -1,3 +1,4 @@
+"""Automated module for `tests/test_vm_selection.py`."""
 import json
 from pathlib import Path
 import subprocess
@@ -9,7 +10,9 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts/select-vm-image.py"
 
 
 class VmSelectionTests(unittest.TestCase):
+    """Test suite `VmSelectionTests`."""
     def test_split_payloads_cannot_be_selected_as_a_disk(self):
+        """Run `test_split_payloads_cannot_be_selected_as_a_disk`."""
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             stem = "beonux-v3_0.0.1-dev.17"

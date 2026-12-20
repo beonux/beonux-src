@@ -5,6 +5,7 @@ from pathlib import Path
 
 
 def select_disk(directory, image_id):
+    """Run `select_disk`."""
     disks = []
     for manifest in directory.glob("*.manifest"):
         config = json.loads(manifest.read_text())["config"]

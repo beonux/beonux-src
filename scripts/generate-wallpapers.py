@@ -25,6 +25,7 @@ GOLDEN_B = (2.0 * math.log(PHI)) / math.pi  # Logarithmic Golden Spiral growth r
 
 
 def srgb_encode(linear: np.ndarray) -> np.ndarray:
+    """Encode linear-light RGB samples in `[0, 1]` to IEC 61966-2-1 sRGB."""
     linear = np.clip(linear, 0.0, 1.0)
     return np.where(
         linear <= 0.0031308,
@@ -34,6 +35,7 @@ def srgb_encode(linear: np.ndarray) -> np.ndarray:
 
 
 def relative_luminance(rgb_srgb: np.ndarray) -> np.ndarray:
+    """Compute WCAG 2.1 relative luminance from sRGB `[0, 1]` pixel values."""
     lin = np.where(
         rgb_srgb <= 0.04045,
         rgb_srgb / 12.92,
@@ -43,11 +45,13 @@ def relative_luminance(rgb_srgb: np.ndarray) -> np.ndarray:
 
 
 def contrast_ratio(l1: float, l2: float) -> float:
+    """Return the WCAG 2.1 contrast ratio between two relative luminances."""
     hi, lo = max(l1, l2), min(l1, l2)
     return (hi + 0.05) / (lo + 0.05)
 
 
 def render_wallpaper(width: int, height: int, mode: str, out_path: str):
+    """Render a Golden-Ratio Dusk (`dark`) or Porcelain (`light`) PNG wallpaper."""
     # Aspect-invariant coordinate system normalised by the geometric mean sqrt(W*H)
     # so 16:9, 16:10, 3:2, 21:9 ultrawide, and 9:16 portrait all maintain identical
     # Golden Ratio proportions without stretching or cropping.
@@ -220,6 +224,7 @@ def render_wallpaper(width: int, height: int, mode: str, out_path: str):
 
 
 def main():
+    """CLI entry point rendering either standard Dusk/Porcelain pairs or all presets."""
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "mkosi.extra/usr/share/beonux/wallpapers"
     if len(sys.argv) > 2 and sys.argv[2] == "--all-displays":
         presets = [

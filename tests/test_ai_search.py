@@ -1,3 +1,4 @@
+"""Automated module for `tests/test_ai_search.py`."""
 import json
 import os
 import subprocess
@@ -12,7 +13,9 @@ ZSH_WIDGET = ROOT / "mkosi.extra" / "etc" / "zsh" / "beonux-shift-tab.zsh"
 
 
 class TestBeonuxAISearch(unittest.TestCase):
+    """Test suite `TestBeonuxAISearch`."""
     def setUp(self):
+        """Run `setUp`."""
         self.tmp = tempfile.TemporaryDirectory()
         self.home = Path(self.tmp.name)
         (self.home / "notes").mkdir()
@@ -25,9 +28,11 @@ class TestBeonuxAISearch(unittest.TestCase):
         (self.home / "ignored_dir" / "roadmap_secret.md").write_text("hidden", encoding="utf-8")
 
     def tearDown(self):
+        """Run `tearDown`."""
         self.tmp.cleanup()
 
     def env(self):
+        """Run `env`."""
         return dict(
             os.environ,
             HOME=str(self.home),
@@ -36,6 +41,7 @@ class TestBeonuxAISearch(unittest.TestCase):
         )
 
     def test_search_respects_exclusions_and_aiignore(self):
+        """Run `test_search_respects_exclusions_and_aiignore`."""
         out = subprocess.check_output(
             ["python3", str(SEARCH_BIN), "roadmap", "--scope", "files", "--root", str(self.home), "--json"],
             text=True,
@@ -48,6 +54,7 @@ class TestBeonuxAISearch(unittest.TestCase):
         self.assertNotIn("ignored_dir/roadmap_secret.md", paths)
 
     def test_search_blocks_keys_and_ssh(self):
+        """Run `test_search_blocks_keys_and_ssh`."""
         out = subprocess.check_output(
             ["python3", str(SEARCH_BIN), "secret", "--scope", "files", "--root", str(self.home), "--json"],
             text=True,
@@ -56,6 +63,7 @@ class TestBeonuxAISearch(unittest.TestCase):
         self.assertEqual(json.loads(out)["count"], 0)
 
     def test_assist_suggest_and_policy_gating(self):
+        """Run `test_assist_suggest_and_policy_gating`."""
         out = subprocess.check_output(
             ["python3", str(ASSIST_BIN), "suggest", "beonux-ctl", "--json"],
             text=True,
@@ -78,10 +86,12 @@ class TestBeonuxAISearch(unittest.TestCase):
         self.assertEqual(json.loads(out2)["count"], 0)
 
     def test_shift_tab_zsh_syntax(self):
+        """Run `test_shift_tab_zsh_syntax`."""
         res = subprocess.run(["zsh", "-n", str(ZSH_WIDGET)], capture_output=True, text=True)
         self.assertEqual(res.returncode, 0, res.stderr)
 
     def test_assist_setup_sha256_verification(self):
+        """Run `test_assist_setup_sha256_verification`."""
         import hashlib
         # Capture the activation request without changing the host user session.
         manager = self.home / "systemctl"

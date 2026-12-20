@@ -5,6 +5,7 @@ from pathlib import Path
 
 
 def image_bom(manifest):
+    """Run `image_bom`."""
     if manifest.get("manifest_version") != 1 or not manifest.get("packages"):
         raise ValueError("Expected mkosi manifest version 1 with installed packages")
     config = manifest["config"]

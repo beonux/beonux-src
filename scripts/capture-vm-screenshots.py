@@ -37,6 +37,8 @@ def _save_ppm_as_png(ppm_path: str, out_png: str) -> str:
 
 
 class QmpClient:
+    """Minimal QEMU Machine Protocol (QMP) client over a Unix domain socket."""
+
     def __init__(self, sock_path: str, timeout: float = 10.0) -> None:
         self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         self.sock.settimeout(timeout)
@@ -55,6 +57,7 @@ class QmpClient:
         return json.loads(line.decode("utf-8"))
 
     def cmd(self, execute: str, arguments: dict | None = None) -> dict:
+        """Send a QMP command and wait for its synchronous return or error reply."""
         payload = {"execute": execute}
         if arguments:
             payload["arguments"] = arguments
@@ -67,10 +70,12 @@ class QmpClient:
                 return msg
 
     def send_keys(self, keys: list[str], hold_ms: int = 80) -> None:
+        """Send a chord of QEMU qcode key events held for `hold_ms` milliseconds."""
         qkeys = [{"type": "qcode", "data": k} for k in keys]
         self.cmd("send-key", {"keys": qkeys, "hold-time": hold_ms})
 
     def type_text(self, text: str, press_enter: bool = True) -> None:
+        """Type an ASCII string key-by-key into the guest console via QMP."""
         qcode_map = {
             " ": "spc", "-": "minus", "_": "shift-minus", ".": "dot",
         }
@@ -90,6 +95,7 @@ class QmpClient:
             self.send_keys(["ret"], hold_ms=50)
 
     def screendump(self, out_png: str, retries: int = 20, retry_delay: float = 0.5) -> str:
+        """Capture the guest display to `out_png`, retrying until a surface exists."""
         ppm_path = out_png[:-4] + ".ppm" if out_png.endswith(".png") else out_png + ".ppm"
         for attempt in range(retries):
             try:
@@ -127,9 +133,11 @@ class VncClient:
         self.sock.sendall(struct.pack(">BxHii", 2, 2, 0, -223))
 
     def close(self) -> None:
+        """Close the underlying VNC Unix socket."""
         self.sock.close()
 
     def click(self, x: int, y: int) -> None:
+        """Move the VNC pointer to `(x, y)` and perform a primary mouse click."""
         self.sock.sendall(struct.pack(">BBHH", 5, 0, x, y))
         time.sleep(0.05)
         self.sock.sendall(struct.pack(">BBHH", 5, 1, x, y))
@@ -146,6 +154,7 @@ class VncClient:
         return bytes(buf)
 
     def screendump(self, out_png: str) -> str:
+        """Request a full framebuffer update over VNC and save it to `out_png`."""
         ppm_path = out_png[:-4] + ".ppm" if out_png.endswith(".png") else out_png + ".ppm"
         for _ in range(10):
             self.sock.sendall(struct.pack(">BBHHHH", 3, 0, 0, 0, self.width, self.height))
@@ -189,6 +198,7 @@ class VncClient:
 
 
 def build_demo_gif(frame_paths: list[str], gif_path: str, width: int = 1280, duration_ms: int = 1400) -> None:
+    """Assemble captured PNG frames into an optimised looping demo GIF."""
     os.makedirs(os.path.dirname(os.path.abspath(gif_path)), exist_ok=True)
     valid_frames = [p for p in frame_paths if os.path.isfile(p)]
     if not valid_frames:
@@ -231,6 +241,7 @@ def build_demo_gif(frame_paths: list[str], gif_path: str, width: int = 1280, dur
 
 
 def main() -> int:
+    """Run the end-to-end QEMU screenshot capture sequence and emit a demo GIF."""
     qmp_sock = sys.argv[1] if len(sys.argv) > 1 else "/tmp/beonux-qmp.sock"
     out_dir = sys.argv[2] if len(sys.argv) > 2 else "/tmp/beonux/screenshots"
     gif_path = sys.argv[3] if len(sys.argv) > 3 else "docs/assets/beonux-demo.gif"
@@ -263,6 +274,7 @@ def main() -> int:
         time.sleep(0.25)
 
     def capture_frame(out_png: str) -> str:
+        """Capture a single frame via VNC when available, otherwise via QMP."""
         if use_vnc:
             client = VncClient(vnc_sock)
             try:

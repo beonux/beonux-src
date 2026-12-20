@@ -12,6 +12,7 @@ ROOT = "4f68bce3-e8cd-4db1-96e7-fbcaf984b709"
 
 
 def check_layout(table, stem, version, suffix="raw.zst"):
+    """Run `check_layout`."""
     if table["label"] != "gpt":
         raise ValueError("Expected a GPT disk")
     sector = table["sectorsize"]

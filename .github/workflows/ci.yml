@@ -13,19 +13,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Check README structure and links
         run: python3 scripts/check-readme.py
       - name: Format check
         run: cargo fmt --manifest-path cli/beonux-ctl/Cargo.toml -- --check
       - name: Clippy zero warnings
         run: cargo clippy --manifest-path cli/beonux-ctl/Cargo.toml --all-targets -- -D warnings
-      - name: Unit tests
-        run: cargo test --manifest-path cli/beonux-ctl/Cargo.toml --all-targets
+      - name: Install llvm-tools-preview
+        run: rustup component add llvm-tools-preview
+      - name: Rustdoc zero warnings
+        run: RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path cli/beonux-ctl/Cargo.toml --no-deps
+      - name: Unit, integration and doc tests
+        run: cargo test --manifest-path cli/beonux-ctl/Cargo.toml
+      - name: Enforce 100% Rust LLVM coverage
+        run: bash scripts/coverage.sh
+      - name: Native Rust feature benchmarks
+        run: cargo bench --manifest-path cli/beonux-ctl/Cargo.toml --bench beonux_bench
 
   repo-and-generator-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install Python test dependencies
         run: |
           sudo apt-get update

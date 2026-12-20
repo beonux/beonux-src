@@ -74,4 +74,11 @@ grep -q "apparmor=1" mkosi.conf
 grep -q "lockdown=integrity" mkosi.conf
 grep -q "Verity=data" mkosi.repart/30-root.conf
 
+echo "[check] Verifying Lean 4 proofs contain zero sorry/admit/axiom..."
+test -f proofs/lean-toolchain && test -f proofs/lakefile.toml && test -f proofs/BeonuxProofs.lean
+if grep -rnE '\b(sorry|admit|axiom)\b' proofs/BeonuxProofs.lean proofs/BeonuxProofs/; then
+    echo "[check] FAIL: forbidden sorry/admit/axiom found in Lean proofs" >&2
+    exit 1
+fi
+
 echo "[check] All Beonux repository checks passed."

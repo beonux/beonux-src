@@ -2,11 +2,15 @@
 name = "beonux-ctl"
 version = "0.0.1"
 edition = "2021"
-description = "Zero-dependency, memory-safe control CLI for Beonux immutable workstations"
+description = "Zero-dependency, memory-safe control CLI for beonux immutable workstations"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/beonux/beonux-src"
 
 [dependencies]
+
+[[bench]]
+name = "beonux_bench"
+harness = false
 
 [profile.release]
 lto = "thin"

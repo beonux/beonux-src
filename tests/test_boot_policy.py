@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class BootPolicyTests(unittest.TestCase):
+    """Test suite `BootPolicyTests`."""
     def test_transfer_payloads_only_write_usr_slots(self):
+        """Run `test_transfer_payloads_only_write_usr_slots`."""
         found = {}
         for path in (ROOT / "mkosi.extra/usr/lib/sysupdate.d").glob("*.transfer"):
             transfer = configparser.ConfigParser(interpolation=None)
@@ -26,6 +28,7 @@ class BootPolicyTests(unittest.TestCase):
         })
 
     def test_update_exposes_boot_entry_after_partitions(self):
+        """Run `test_update_exposes_boot_entry_after_partitions`."""
         transfers = sorted((ROOT / "mkosi.extra/usr/lib/sysupdate.d").glob("*.transfer"))
         uki = configparser.ConfigParser(interpolation=None)
         uki.read(transfers[-1])
@@ -34,6 +37,7 @@ class BootPolicyTests(unittest.TestCase):
         self.assertEqual(uki["Target"]["Path"], "/EFI/Linux")
 
     def test_failed_unit_probe(self):
+        """Run `test_failed_unit_probe`."""
         with tempfile.TemporaryDirectory() as directory:
             systemctl = Path(directory, "systemctl")
             for probe, expected in [("exit 0", 0), ("echo failed.service", 1), ("exit 7", 7)]:

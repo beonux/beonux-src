@@ -688,6 +688,7 @@ SYMBOLICS = {
 
 
 def render_app_icon(name: str, spec: dict, mode: str = "ceramic", size: int = 128) -> str:
+    """Render a glazed Ceramic or Mono application SVG icon at `size` pixels."""
     if mode == "ceramic":
         top, bot = spec["top"], spec["bot"]
         glyph_col = "#ffffff"
@@ -761,6 +762,7 @@ def render_app_icon(name: str, spec: dict, mode: str = "ceramic", size: int = 12
 
 
 def render_place_icon(name: str, top: str, bot: str, glyph: str, size: int = 128) -> str:
+    """Render a Ceramic folder/place SVG icon with optional embossed glyph."""
     emboss = ""
     if glyph:
         emboss = f"""
@@ -792,6 +794,7 @@ def render_place_icon(name: str, top: str, bot: str, glyph: str, size: int = 128
 
 
 def render_symbolic(glyph: str, size: int, stroke_w: float) -> str:
+    """Render a monochrome symbolic SVG icon sized for UI toolbars and sidebars."""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="{size}" height="{size}">
   <g fill="none" stroke="currentColor" stroke-width="{stroke_w}" stroke-linecap="round" stroke-linejoin="round">
     {glyph.strip()}
@@ -801,6 +804,7 @@ def render_symbolic(glyph: str, size: int, stroke_w: float) -> str:
 
 
 def write_theme(out_root: str, theme_name: str, mode: str):
+    """Write a complete FreeDesktop icon theme tree and `index.theme` under `out_root`."""
     theme_dir = os.path.join(out_root, theme_name)
     dirs = [
         os.path.join(theme_dir, "scalable", "apps"),
@@ -884,6 +888,7 @@ Type=Fixed
 
 
 def main():
+    """CLI entry point that generates the Ceramic, Mono Dark, and Mono Light themes."""
     out_root = sys.argv[1] if len(sys.argv) > 1 else "mkosi.extra/usr/share/icons"
     write_theme(out_root, "Beonux", "ceramic")
     write_theme(out_root, "Beonux-Mono", "mono-dark")

@@ -1,0 +1,11 @@
+[Transfer]
+ProtectVersion=%A
+
+[Source]
+Type=url-file
+MatchPattern=%M_@v.usr.raw.zst
+
+[Target]
+Type=partition
+MatchPartitionType=usr
+InstancesMax=2
