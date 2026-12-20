@@ -28,7 +28,11 @@ class TestBeonuxAISearch(unittest.TestCase):
         self.tmp.cleanup()
 
     def env(self):
-        return dict(os.environ, XDG_CONFIG_HOME=str(self.home / ".config"))
+        return dict(
+            os.environ,
+            XDG_CONFIG_HOME=str(self.home / ".config"),
+            XDG_DATA_HOME=str(self.home / ".local" / "share"),
+        )
 
     def test_search_respects_exclusions_and_aiignore(self):
         out = subprocess.check_output(
@@ -37,6 +41,7 @@ class TestBeonuxAISearch(unittest.TestCase):
             env=self.env(),
         )
         data = json.loads(out)
+        self.assertTrue(Path(data["db"]).name == "search.db" and Path(data["db"]).exists())
         paths = [r["rel"] for r in data["results"]]
         self.assertIn("notes/roadmap.md", paths)
         self.assertNotIn("ignored_dir/roadmap_secret.md", paths)

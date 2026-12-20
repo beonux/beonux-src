@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""beonux-search: Fast, privacy-first shared search for Files, Desktop, Terminal & AI."""
+"""beonux-search: Fast SQLite FTS5 shared search for Files, Desktop, Terminal & AI."""
 
 from __future__ import annotations
 
@@ -7,9 +7,11 @@ import argparse
 import fnmatch
 import json
 import os
+import sqlite3
 import subprocess
-import sys
 from pathlib import Path
+
+TEXT_EXTS = {".md", ".txt", ".toml", ".json", ".yaml", ".yml", ".kdl", ".sh", ".py", ".rs", ".qml", ".conf"}
 
 DEFAULT_POLICY = {
     "offline_only": True,
@@ -34,6 +36,11 @@ def policy_path() -> Path:
     return cfg / "beonux" / "ai-policy.json"
 
 
+def db_path() -> Path:
+    data = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
+    return data / "beonux" / "search.db"
+
+
 def load_policy() -> dict:
     p = policy_path()
     data = dict(DEFAULT_POLICY)
@@ -51,12 +58,7 @@ def load_aiignore(root: Path) -> list[str]:
     ignore = root / ".aiignore"
     if not ignore.exists():
         return []
-    patterns = []
-    for line in ignore.read_text(encoding="utf-8", errors="ignore").splitlines():
-        s = line.strip()
-        if s and not s.startswith("#"):
-            patterns.append(s)
-    return patterns
+    return [s for line in ignore.read_text(encoding="utf-8", errors="ignore").splitlines() if (s := line.strip()) and not s.startswith("#")]
 
 
 def is_excluded(path: Path, home: Path, policy: dict, aiignore: list[str]) -> bool:
@@ -77,38 +79,13 @@ def is_excluded(path: Path, home: Path, policy: dict, aiignore: list[str]) -> bo
     return False
 
 
-def search_files(query: str, root: Path, limit: int, policy: dict) -> list[dict]:
-    if not policy.get("allow_file_read", True):
-        return []
-    q = query.lower()
-    aiignore = load_aiignore(root)
-    results: list[dict] = []
-    for dirpath, dirnames, filenames in os.walk(root):
-        dpath = Path(dirpath)
-        dirnames[:] = [
-            d for d in dirnames
-            if not d.startswith(".") and not is_excluded(dpath / d, root, policy, aiignore)
-        ]
-        for fname in filenames:
-            fpath = dpath / fname
-            if is_excluded(fpath, root, policy, aiignore):
-                continue
-            rel = str(fpath.relative_to(root))
-            if q in rel.lower():
-                results.append({"kind": "file", "title": fname, "path": str(fpath), "rel": rel})
-                if len(results) >= limit:
-                    return results
-    return results
+def build_index(root: Path, policy: dict) -> Path:
+    target = db_path()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    rows: list[tuple[str, str, str, str]] = []
 
-
-def search_apps(query: str, limit: int) -> list[dict]:
-    q = query.lower()
-    app_dirs = [
-        Path("/usr/share/applications"),
-        Path.home() / ".local/share/applications",
-    ]
-    results: list[dict] = []
-    for adir in app_dirs:
+    # 1. Desktop applications
+    for adir in (Path("/usr/share/applications"), Path.home() / ".local/share/applications"):
         if not adir.exists():
             continue
         for desktop in sorted(adir.glob("*.desktop")):
@@ -118,51 +95,111 @@ def search_apps(query: str, limit: int) -> list[dict]:
                 if line.startswith("Name="):
                     name = line.split("=", 1)[1].strip()
                     break
-            if q in name.lower() or q in desktop.stem.lower():
-                results.append({"kind": "app", "title": name, "path": str(desktop)})
-                if len(results) >= limit:
-                    return results
-    return results
+            rows.append(("app", name, str(desktop), f"{name} {desktop.stem}"))
 
+    # 2. Non-excluded home files (paths + safe text snippets)
+    if policy.get("allow_file_read", True) and root.exists():
+        aiignore = load_aiignore(root)
+        for dirpath, dirnames, filenames in os.walk(root):
+            dpath = Path(dirpath)
+            dirnames[:] = [d for d in dirnames if not d.startswith(".") and not is_excluded(dpath / d, root, policy, aiignore)]
+            for fname in filenames:
+                fpath = dpath / fname
+                if is_excluded(fpath, root, policy, aiignore):
+                    continue
+                rel = str(fpath.relative_to(root))
+                snippet = ""
+                if fpath.suffix.lower() in TEXT_EXTS:
+                    try:
+                        snippet = fpath.read_text(encoding="utf-8", errors="ignore")[:4096]
+                    except Exception:
+                        snippet = ""
+                rows.append(("file", fname, str(fpath), f"{rel} {snippet}"))
 
-def search_clipboard(query: str, limit: int) -> list[dict]:
-    q = query.lower()
+    conn = sqlite3.connect(target)
     try:
-        out = subprocess.check_output(["cliphist", "list"], text=True, stderr=subprocess.DEVNULL, timeout=2)
-    except Exception:
+        conn.execute("DROP TABLE IF EXISTS items_fts")
+        conn.execute("CREATE VIRTUAL TABLE items_fts USING fts5(kind, title, path, content, tokenize='unicode61')")
+        conn.executemany("INSERT INTO items_fts(kind, title, path, content) VALUES (?, ?, ?, ?)", rows)
+        conn.commit()
+    finally:
+        conn.close()
+    return target
+
+
+def query_fts(query: str, scope: str, root: Path, limit: int, policy: dict, reindex: bool) -> list[dict]:
+    target = db_path()
+    if reindex or not target.exists():
+        build_index(root, policy)
+
+    q = query.strip()
+    if not q:
         return []
-    results = []
-    for line in out.splitlines():
-        if q in line.lower():
-            results.append({"kind": "clipboard", "title": line.strip()})
+
+    allow_files = policy.get("allow_file_read", True)
+    results: list[dict] = []
+    conn = sqlite3.connect(target)
+    try:
+        tokens = [t.replace('"', "") for t in q.split() if t.strip()]
+        fts_expr = " ".join(f'"{t}"*' for t in tokens)
+        sql = "SELECT kind, title, path FROM items_fts WHERE items_fts MATCH ?"
+        params: list[object] = [fts_expr]
+        if scope == "files":
+            sql += " AND kind = 'file'"
+        elif scope == "apps":
+            sql += " AND kind = 'app'"
+        sql += " ORDER BY rank LIMIT ?"
+        params.append(limit * 2)
+
+        for kind, title, path in conn.execute(sql, params):
+            if kind == "file" and not allow_files:
+                continue
+            item: dict = {"kind": kind, "title": title, "path": path}
+            p = Path(path)
+            if kind == "file" and p.is_relative_to(root):
+                item["rel"] = str(p.relative_to(root))
+            results.append(item)
             if len(results) >= limit:
                 break
-    return results
+    except sqlite3.Error:
+        pass
+    finally:
+        conn.close()
+
+    if scope in ("all", "clipboard") and len(results) < limit:
+        try:
+            out = subprocess.check_output(["cliphist", "list"], text=True, stderr=subprocess.DEVNULL, timeout=2)
+            for line in out.splitlines():
+                if q.lower() in line.lower():
+                    results.append({"kind": "clipboard", "title": line.strip()})
+                    if len(results) >= limit:
+                        break
+        except Exception:
+            pass
+    return results[:limit]
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Beonux shared system-wide search")
-    parser.add_argument("query", nargs="?", default="", help="Search query")
+    parser = argparse.ArgumentParser(description="Beonux SQLite FTS5 shared system-wide search")
+    parser.add_argument("query", nargs="?", default="", help="Search query (or 'index' with --reindex)")
     parser.add_argument("--scope", choices=["all", "files", "apps", "clipboard"], default="all")
     parser.add_argument("--root", default=str(Path.home()), help="Root directory for file search")
     parser.add_argument("--limit", type=int, default=15)
+    parser.add_argument("--reindex", action="store_true", help="Rebuild SQLite FTS5 index before searching")
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
     args = parser.parse_args()
 
     policy = load_policy()
     root = Path(args.root).expanduser().resolve()
-    items: list[dict] = []
 
-    if args.scope in ("all", "apps"):
-        items.extend(search_apps(args.query, args.limit))
-    if args.scope in ("all", "files") and root.exists():
-        items.extend(search_files(args.query, root, args.limit, policy))
-    if args.scope in ("all", "clipboard"):
-        items.extend(search_clipboard(args.query, args.limit))
+    if args.reindex and not args.query:
+        path = build_index(root, policy)
+        print(json.dumps({"indexed": str(path)}) if args.json else f"Indexed: {path}")
+        return 0
 
-    items = items[: args.limit]
+    items = query_fts(args.query, args.scope, root, args.limit, policy, args.reindex)
     if args.json:
-        print(json.dumps({"query": args.query, "count": len(items), "results": items}, indent=2))
+        print(json.dumps({"query": args.query, "db": str(db_path()), "count": len(items), "results": items}, indent=2))
     else:
         for it in items:
             loc = it.get("path", "")
