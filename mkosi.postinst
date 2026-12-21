@@ -61,7 +61,7 @@ systemctl --root="${ROOT}" enable \
     systemd-sysupdate.timer \
     systemd-repart.service || true
 
-for file in usr/bin/dms usr/bin/niri-session usr/lib/systemd/user/dms.service \
+for file in usr/bin/beonux-upgrade usr/bin/beonux-recovery usr/bin/dms usr/bin/niri-session usr/lib/systemd/user/dms.service \
     usr/lib/beonux-shell/{shell.qml,DCommon/Widgets/Symbols.js,PLUGINS/BeonuxAI/plugin.json} \
     usr/share/icons/{beonux,beonux-dark}/index.theme; do
     test -s "${ROOT}/$file" || { echo "Missing desktop component: $file" >&2; exit 1; }

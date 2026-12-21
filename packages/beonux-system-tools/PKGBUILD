@@ -1,0 +1,31 @@
+# Maintainer: Beonux
+pkgname=beonux-system-tools
+pkgver=0.0.1
+pkgrel=1
+pkgdesc="Beonux verified system updates and EFI recovery tools"
+arch=('x86_64')
+url="https://github.com/beonux/beonux-upgrade"
+license=('MIT OR Apache-2.0')
+depends=('bash' 'systemd' 'python')
+makedepends=('git' 'cargo')
+_upgrade=c63d34559df787af1021ca48219ac41af80d0c00
+_recovery=10b7f8981381202cce594a3e6955946f89cfa8e6
+source=("upgrade::git+https://github.com/beonux/beonux-upgrade.git#commit=${_upgrade}"
+        "recovery::git+https://github.com/beonux/beonux-recovery.git#commit=${_recovery}")
+sha256sums=('SKIP' 'SKIP')
+
+build() {
+    cd "$srcdir/upgrade"
+    test "$(git rev-parse HEAD)" = "$_upgrade"
+    test "$(git -C "$srcdir/recovery" rev-parse HEAD)" = "$_recovery"
+    cargo build --release --locked --offline --target-dir target
+}
+
+package() {
+    install -Dm755 "$srcdir/upgrade/target/release/beonux-upgrade" "$pkgdir/usr/bin/beonux-upgrade"
+    install -Dm755 "$srcdir/recovery/bin/beonux-recovery" "$pkgdir/usr/bin/beonux-recovery"
+    for project in upgrade recovery; do
+        install -Dm644 "$srcdir/$project/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/$project/LICENSE"
+        install -Dm644 "$srcdir/$project/LICENSES/"{Apache-2.0,MIT}.txt -t "$pkgdir/usr/share/licenses/$pkgname/$project/"
+    done
+}

@@ -1,9 +1,8 @@
-name: Build & Release Beonux
+name: Build & Test Beonux Candidates
 
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -69,12 +68,9 @@ jobs:
           if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           fi
-          compression=()
-          VERSION="${GITHUB_REF_NAME#v}"
-          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
-            VERSION="0.0.1-dev.${GITHUB_RUN_NUMBER}"
-            compression=(--compress-level=3)
-          fi
+          # CI uses disposable trust material and produces development builds only.
+          VERSION="0.0.1-dev.${GITHUB_RUN_NUMBER}"
+          compression=(--compress-level=3)
           bash scripts/build-image-packages.sh
           "$MKOSI" genkey
           /usr/lib/systemd/systemd-measure sign --bank=sha256 --linux=/usr/bin/true \

@@ -18,3 +18,12 @@ Version 0.0.1 is a source preview. These checks distinguish settings visible in 
 A passing source test establishes only what it exercises. Keep the original results, including failures. Report build times separately from startup and interaction latency. Treat a missing tool or unavailable counter as an unknown result.
 
 Read [the kernel’s dm-verity guide](https://docs.kernel.org/admin-guide/device-mapper/verity.html), [systemd boot assessment](https://systemd.io/AUTOMATIC_BOOT_ASSESSMENT/) and [OpenSSH’s post-quantum guidance](https://www.openssh.com/pq.html) for the limits of each mechanism.
+
+
+## Produce an authenticated candidate
+
+Run `make release-image PROFILE=x86-64-v3 VERSION=0.0.1 OUTPUT=/path/to/new-v3` on a compatible x86-64 Linux builder. Repeat with `PROFILE=znver4` on a Zen 4 or later builder. Both builders use the same approved boot certificate, verity certificate and OpenPGP release fingerprint. Supply absolute credential paths in `BEONUX_BOOT_KEY`, `BEONUX_BOOT_CERT`, `BEONUX_VERITY_KEY` and `BEONUX_VERITY_CERT`. Set `BEONUX_RELEASE_FINGERPRINT` to the full primary fingerprint obtained from the release owner. The build needs the public OpenPGP key. The manifest signer holds the signing key. Keep private material outside the source tree and build artifacts.
+
+Each build emits a first-account boot capture, package SBOM and disk layout. On the signer, run `make release-bundle VERSION=0.0.1 V3_OUTPUT=/path/to/new-v3 ZEN_OUTPUT=/path/to/new-zen OUTPUT=/path/to/new-bundle`. This creates one signed SHA256SUMS covering both tiers and their matching update payloads. Export the approved public key separately for the ISO builder. Build one USB per tier using the [live build guide](https://github.com/beonux/beonux-iso/blob/feat/v0.0.1/docs/LIVE-ISO.md). Sign each final ISO with the same release identity and publish verification instructions including the full fingerprint. Use a detached GPG signature over the ISO for `scripts/verify-iso.sh`.
+
+Qualify the exact bytes on supported hardware before public promotion. Preserve prior signed builds, publish the contents of the tested Core bundle as versioned release assets and verify that the installer's stable URL serves those bytes. Record release notes, runner identity, both build commits and the resulting digests. The hosted PR workflow produces expiring development artifacts with disposable signing keys.
