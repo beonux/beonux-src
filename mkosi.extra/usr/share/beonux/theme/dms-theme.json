@@ -1,0 +1,20 @@
+{
+  "name": "Beonux Dusk",
+  "primary": "#9CA2FF",
+  "primaryText": "#FFFFFF",
+  "primaryContainer": "#5357C6",
+  "secondary": "#A9AEEA",
+  "surface": "#161523",
+  "surfaceText": "#F1F0F8",
+  "surfaceVariant": "#1F2036",
+  "surfaceVariantText": "#A6A6C2",
+  "surfaceTint": "#9CA2FF",
+  "background": "#0D0D18",
+  "backgroundText": "#F1F0F8",
+  "outline": "#76779A",
+  "surfaceContainerLowest": "#0D0D18",
+  "surfaceContainerLow": "#16172A",
+  "surfaceContainer": "#191A2C",
+  "surfaceContainerHigh": "#1F2036",
+  "surfaceContainerHighest": "#241F36"
+}

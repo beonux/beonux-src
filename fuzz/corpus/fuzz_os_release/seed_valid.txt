@@ -1,0 +1,5 @@
+NAME="beonux"
+PRETTY_NAME="beonux"
+ID=beonux
+IMAGE_ID=beonux-znver4
+IMAGE_VERSION="0.0.1"

@@ -1,0 +1,52 @@
+# Maintainer: Sebastien Rousseau <sebastien@beonux.org>
+pkgname=beonux-shell
+pkgver=0.0.1
+pkgrel=1
+pkgdesc="Beonux desktop shell, session service and icon themes"
+arch=('x86_64')
+url="https://github.com/beonux/beonux-shell"
+license=('MIT' 'Apache-2.0 OR MIT' 'LicenseRef-Beonux-Icons')
+depends=('dux-qt-runtime' 'quickshell')
+makedepends=('git' 'go' 'python' 'make')
+_shell=e2c4522330ebf505a7c218bd8777bcf6bca152b6
+_icons=3fd23ae7ab8fb7166bf9fe69ec3797cf38750625
+source=("shell::git+https://github.com/beonux/beonux-shell.git#commit=${_shell}"
+        "icons::git+https://github.com/beonux/beonux-icons.git#commit=${_icons}")
+sha256sums=('SKIP' 'SKIP')
+
+prepare() {
+    cd "$srcdir/shell"
+    test "$(git rev-parse HEAD)" = "$_shell"
+    test "$(git -C "$srcdir/icons" rev-parse HEAD)" = "$_icons"
+    python3 - "$srcdir/icons/themes/beonux" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+
+theme = Path(sys.argv[1])
+for icon in json.loads(Path("overlay/symbols.json").read_text()).values():
+    if not (theme / icon).is_file():
+        sys.exit(f"Shell symbol missing from the pinned icon theme: {icon}")
+PYTHON
+    git submodule update --init --depth 1 -- dux-qml-common
+}
+
+build() {
+    cd "$srcdir/shell"
+    make beonux-shell
+    install -d build/shell/PLUGINS
+    cp -a shell/PLUGINS/BeonuxAI build/shell/PLUGINS/
+    make -C core SHELL_SRC=../build/shell VERSION="$pkgver" build-distro
+}
+
+package() {
+    cd "$srcdir/shell"
+    install -Dm755 core/bin/dms "$pkgdir/usr/bin/dms"
+    install -Dm644 assets/systemd/dms.service "$pkgdir/usr/lib/systemd/user/dms.service"
+    install -d "$pkgdir/usr/lib/beonux-shell" "$pkgdir/usr/share/icons"
+    cp -a core/internal/shellembed/dist/. "$pkgdir/usr/lib/beonux-shell/"
+    cp -a "$srcdir/icons/themes/." "$pkgdir/usr/share/icons/"
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE LICENSE-APACHE LICENSE-MIT
+    install -Dm644 dux-qml-common/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-DCommon"
+    install -Dm644 -t "$pkgdir/usr/share/licenses/beonux-icons" "$srcdir/icons/"{LICENSE,TRADEMARK.md}
+}

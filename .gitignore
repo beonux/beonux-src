@@ -1,0 +1,39 @@
+# mkosi build artifacts & caches
+mkosi.output/
+mkosi.builddir/
+mkosi.cache/
+mkosi.key
+mkosi.crt
+mkosi.passphrase
+*.raw
+*.raw.zst
+*.raw.xz
+*.efi
+*.img
+*.iso
+*.sig
+*.gpg
+# Public CachyOS signing key the image build installs; not a secret.
+!mkosi.sandbox/usr/share/pacman/keyrings/cachyos.gpg
+
+# Local PKGBUILD / repo build output
+packages/**/pkg/
+packages/**/src/
+packages/dux-greeter/dux-greeter/
+packages/**/*.pkg.tar.zst
+packages/**/*.pkg.tar.zst.sig
+mkosi.localrepo/
+# Rust build artifacts
+target/
+mkosi.extra/usr/local/bin/beonux-ctl
+mkosi.extra/usr/local/bin/beonux-ctl-preview
+mkosi.extra/usr/share/icons/
+mkosi.extra/var/lib/pacman/sync/
+# OS / Editor
+.DS_Store
+*.swp
+*~
+/build/manual/
+packages/beonux-shell/shell/
+packages/beonux-shell/icons/
+/proofs/.lake/

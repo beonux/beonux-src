@@ -1,0 +1,209 @@
+#!/usr/bin/env bash
+# beonux-create-account: make the first account at first boot.
+#
+# The image ships no account and a locked root (P0.13). When no person's
+# account exists yet, this asks on the console for a name, an account
+# name and a password, as Build Workbook p29 (First run: account) sets
+# out, and makes that account the administrator. Supports all six beonux
+# locales (en-GB, en-US, fr-FR, de-DE, es-ES, ja-JP).
+set -euo pipefail
+
+# Resolve display locale from BEONUX_LANG, LC_ALL, LC_MESSAGES, or LANG.
+resolve_locale() {
+    local raw=""
+    for cand in "${BEONUX_LANG:-}" "${LC_ALL:-}" "${LC_MESSAGES:-}" "${LANG:-}"; do
+        if [ -n "$cand" ] && [ "$cand" != "C" ] && [ "$cand" != "POSIX" ]; then
+            raw="$cand"
+            break
+        fi
+    done
+    raw="${raw%%.*}"
+    raw="${raw%%@*}"
+    raw="$(printf '%s' "$raw" | tr '_' '-' | tr '[:upper:]' '[:lower:]')"
+    case "$raw" in
+        en-us) printf 'en-US' ;;
+        fr|fr-fr) printf 'fr-FR' ;;
+        de|de-de) printf 'de-DE' ;;
+        es|es-es) printf 'es-ES' ;;
+        ja|ja-jp) printf 'ja-JP' ;;
+        *) printf 'en-GB' ;;
+    esac
+}
+
+# Look up a localized UI message for the resolved locale.
+i18n_msg() {
+    local key="$1"
+    local loc="${2:-$(resolve_locale)}"
+    case "${loc}:${key}" in
+        en-GB:welcome|en-US:welcome) printf 'Welcome to beonux. Create your account.' ;;
+        fr-FR:welcome) printf 'Bienvenue sur beonux. Créez votre compte.' ;;
+        de-DE:welcome) printf 'Willkommen bei beonux. Erstellen Sie Ihr Konto.' ;;
+        es-ES:welcome) printf 'Te damos la bienvenida a beonux. Crea tu cuenta.' ;;
+        ja-JP:welcome) printf 'beonux へようこそ。アカウントを作成してください。' ;;
+
+        en-GB:prompt_name|en-US:prompt_name) printf 'Name: ' ;;
+        fr-FR:prompt_name) printf 'Nom : ' ;;
+        de-DE:prompt_name) printf 'Name: ' ;;
+        es-ES:prompt_name) printf 'Nombre: ' ;;
+        ja-JP:prompt_name) printf '氏名: ' ;;
+
+        en-GB:prompt_account|en-US:prompt_account) printf '%s' 'Account name [%s]: ' ;;
+        fr-FR:prompt_account) printf '%s' 'Nom du compte [%s] : ' ;;
+        de-DE:prompt_account) printf '%s' 'Kontoname [%s]: ' ;;
+        es-ES:prompt_account) printf '%s' 'Nombre de cuenta [%s]: ' ;;
+        ja-JP:prompt_account) printf '%s' 'アカウント名 [%s]: ' ;;
+
+        en-GB:err_account_invalid|en-US:err_account_invalid) printf 'Use lower case letters and digits, starting with a letter.' ;;
+        fr-FR:err_account_invalid) printf 'Utilisez des lettres minuscules et des chiffres, en commençant par une lettre.' ;;
+        de-DE:err_account_invalid) printf 'Verwenden Sie Kleinbuchstaben und Ziffern, beginnend mit einem Buchstaben.' ;;
+        es-ES:err_account_invalid) printf 'Usa letras minúsculas y dígitos, comenzando por una letra.' ;;
+        ja-JP:err_account_invalid) printf '英小文字で始まり、英小文字と数字のみを使用してください。' ;;
+
+        en-GB:err_account_taken|en-US:err_account_taken) printf 'That account name is taken.' ;;
+        fr-FR:err_account_taken) printf 'Ce nom de compte est déjà utilisé.' ;;
+        de-DE:err_account_taken) printf 'Dieser Kontoname ist bereits vergeben.' ;;
+        es-ES:err_account_taken) printf 'Ese nombre de cuenta ya está en uso.' ;;
+        ja-JP:err_account_taken) printf 'そのアカウント名は既に使用されています。' ;;
+
+        en-GB:prompt_password|en-US:prompt_password) printf 'Password: ' ;;
+        fr-FR:prompt_password) printf 'Mot de passe : ' ;;
+        de-DE:prompt_password) printf 'Passwort: ' ;;
+        es-ES:prompt_password) printf 'Contraseña: ' ;;
+        ja-JP:prompt_password) printf 'パスワード: ' ;;
+
+        en-GB:prompt_password_again|en-US:prompt_password_again) printf 'Password again: ' ;;
+        fr-FR:prompt_password_again) printf 'Confirmez le mot de passe : ' ;;
+        de-DE:prompt_password_again) printf 'Passwort wiederholen: ' ;;
+        es-ES:prompt_password_again) printf 'Repite la contraseña: ' ;;
+        ja-JP:prompt_password_again) printf 'パスワード (確認): ' ;;
+
+        en-GB:err_password_mismatch|en-US:err_password_mismatch) printf 'The passwords are empty or do not match.' ;;
+        fr-FR:err_password_mismatch) printf 'Les mots de passe sont vides ou ne correspondent pas.' ;;
+        de-DE:err_password_mismatch) printf 'Die Passwörter sind leer oder stimmen nicht überein.' ;;
+        es-ES:err_password_mismatch) printf 'Las contraseñas están vacías o no coinciden.' ;;
+        ja-JP:err_password_mismatch) printf 'パスワードが空であるか一致しません。' ;;
+
+        en-GB:warn_weak_password|en-US:warn_weak_password) printf 'This password is easy to guess.' ;;
+        fr-FR:warn_weak_password) printf 'Ce mot de passe est facile à deviner.' ;;
+        de-DE:warn_weak_password) printf 'Dieses Passwort ist leicht zu erraten.' ;;
+        es-ES:warn_weak_password) printf 'Esta contraseña es fácil de adivinar.' ;;
+        ja-JP:warn_weak_password) printf 'このパスワードは推測されやすいです。' ;;
+
+        en-GB:account_created|en-US:account_created) printf '%s' 'Account %s created. Sign in at the next screen.' ;;
+        fr-FR:account_created) printf '%s' 'Compte %s créé. Connectez-vous sur l'\''écran suivant.' ;;
+        de-DE:account_created) printf '%s' 'Konto %s erstellt. Melden Sie sich auf dem nächsten Bildschirm an.' ;;
+        es-ES:account_created) printf '%s' 'Cuenta %s creada. Inicia sesión en la siguiente pantalla.' ;;
+        ja-JP:account_created) printf '%s' 'アカウント %s を作成しました。次の画面でサインインしてください。' ;;
+
+        *) return 1 ;;
+    esac
+}
+
+# An account belongs to a person when its UID is in the range
+# useradd gives people (1000 to 59999).
+has_person_account() {
+    getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 { found = 1 } END { exit !found }'
+}
+
+# "Ana Moreno" gives "ana": the first word, lower case, accents dropped,
+# letters and digits only.
+derive_account_name() {
+    local ascii
+    ascii="$(printf '%s' "$1" | iconv -f UTF-8 -t ASCII//TRANSLIT 2>/dev/null || printf '%s' "$1")"
+    printf '%s' "$ascii" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9 \n' |
+        awk '{ print $1; exit }'
+}
+
+valid_account_name() {
+    [[ "$1" =~ ^[a-z][a-z0-9_-]{0,31}$ ]]
+}
+
+# Weak passwords are warned about, never refused (WB p29).
+warn_if_weak() {
+    command -v pwscore >/dev/null 2>&1 || return 0
+    if ! printf '%s\n' "$1" | pwscore >/dev/null 2>&1; then
+        printf '%s\n' "$(i18n_msg warn_weak_password)"
+    fi
+}
+
+ask_name() {
+    local full="" prompt
+    prompt="$(i18n_msg prompt_name)"
+    while [ -z "$full" ]; do
+        if ! read -r -p "$prompt" full; then
+            [ -t 0 ] || return 1
+            sleep 0.2
+            continue
+        fi
+        full="${full//[:,]/}"
+    done
+    printf '%s' "$full"
+}
+
+ask_account_name() {
+    local suggested="$1" name prompt
+    # shellcheck disable=SC2059
+    prompt="$(printf "$(i18n_msg prompt_account)" "$suggested")"
+    while :; do
+        read -r -p "$prompt" name
+        name="${name:-$suggested}"
+        if ! valid_account_name "$name"; then
+            printf '%s\n' "$(i18n_msg err_account_invalid)" >&2
+        elif getent passwd "$name" >/dev/null; then
+            printf '%s\n' "$(i18n_msg err_account_taken)" >&2
+        else
+            printf '%s' "$name"
+            return 0
+        fi
+    done
+}
+
+ask_password() {
+    local first second p1 p2
+    p1="$(i18n_msg prompt_password)"
+    p2="$(i18n_msg prompt_password_again)"
+    while :; do
+        read -r -s -p "$p1" first
+        echo >&2
+        read -r -s -p "$p2" second
+        echo >&2
+        if [ -n "$first" ] && [ "$first" = "$second" ]; then
+            printf '%s' "$first"
+            return 0
+        fi
+        printf '%s\n' "$(i18n_msg err_password_mismatch)" >&2
+    done
+}
+
+# The first account is an administrator: wheel, plus the device groups
+# the image used to give its default user, where they exist.
+admin_groups() {
+    local groups=() group
+    for group in wheel video input audio render; do
+        getent group "$group" >/dev/null && groups+=("$group")
+    done
+    local IFS=,
+    printf '%s' "${groups[*]}"
+}
+
+main() {
+    has_person_account && exit 0
+    [ -t 1 ] && printf '\033[2J\033[H'
+
+    printf '%s\n\n' "$(i18n_msg welcome)"
+    local full name password
+    full="$(ask_name)"
+    name="$(ask_account_name "$(derive_account_name "$full")")"
+    password="$(ask_password)"
+    warn_if_weak "$password"
+
+    useradd --create-home --comment "$full" --groups "$(admin_groups)" \
+        --shell /usr/bin/zsh "$name"
+    printf '%s:%s\n' "$name" "$password" | chpasswd
+    # shellcheck disable=SC2059
+    printf "$(i18n_msg account_created)\n" "$name"
+}
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    main "$@"
+fi

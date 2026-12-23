@@ -1,0 +1,9 @@
+[terminal]
+vt = 1
+
+[default_session]
+# The greeter asks for a password; nothing signs in on its own. greetd's
+# own agreety is the fallback when the image has no dux-greeter, which
+# mkosi.postinst then writes here instead.
+command = "agreety --cmd niri-session"
+user = "greeter"

@@ -1,0 +1,20 @@
+/* Beonux Dusk GTK4/libadwaita colour tokens (tokens.json v2 / Workbook 0.0.2) */
+@define-color accent_bg_color #5357C6;
+@define-color accent_color #9CA2FF;
+@define-color accent_fg_color #FFFFFF;
+@define-color window_bg_color #16172A;
+@define-color window_fg_color #F1F0F8;
+@define-color view_bg_color #16172A;
+@define-color view_fg_color #F1F0F8;
+@define-color headerbar_bg_color #16172A;
+@define-color headerbar_fg_color #F1F0F8;
+@define-color headerbar_border_color rgba(168, 172, 230, 0.16);
+@define-color card_bg_color #1F2036;
+@define-color card_fg_color #F1F0F8;
+@define-color popover_bg_color #1F2036;
+@define-color popover_fg_color #F1F0F8;
+@define-color destructive_bg_color #B8261C;
+@define-color destructive_fg_color #FFFFFF;
+@define-color success_color #5AD08F;
+@define-color warning_color #F2B451;
+@define-color error_color #FF7A6B;

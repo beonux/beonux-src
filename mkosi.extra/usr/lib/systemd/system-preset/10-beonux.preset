@@ -1,0 +1,21 @@
+# Beonux systemd service presets (applied automatically by mkosi and systemd-firstboot)
+enable beonux-create-account.service
+enable greetd.service
+enable systemd-networkd.service
+enable systemd-resolved.service
+enable iwd.service
+enable bluetooth.service
+enable nftables.service
+enable apparmor.service
+enable ntpd-rs.service
+enable power-profiles-daemon.service
+enable ananicy-cpp.service
+enable systemd-bless-boot.service
+enable beonux-health.service
+enable systemd-sysupdate-update.timer
+enable systemd-repart.service
+
+disable getty@tty1.service
+disable systemd-timesyncd.service
+disable systemd-networkd-wait-online.service
+disable sshd.service

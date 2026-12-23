@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Beonux
+Description=Beonux Dusk BGRT boot continuity theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/beonux
+ScriptFile=/usr/share/plymouth/themes/beonux/beonux.script
