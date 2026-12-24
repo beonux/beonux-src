@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/beonux/beonux-src/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-src/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
-  <a href="https://github.com/beonux/beonux-src/tree/feat/v0.0.1"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
+  <a href="https://github.com/beonux/beonux-src/tree/main"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
   <a href="docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/docs-guide-4349C8?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-src"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-src?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg?style=for-the-badge" alt="Original code licence: MIT OR Apache-2.0" height="28" /></a>
@@ -59,7 +59,7 @@
 
 ## Install
 
-**New to Beonux?** [See the workspace](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1#see-it-in-action) or [read the live USB guide](https://github.com/beonux/beonux-iso/tree/feat/v0.0.1). This repository builds the installed system. Version 0.0.1 is a source preview.
+**New to Beonux?** [See the workspace](https://github.com/beonux/beonux-shell/tree/main#see-it-in-action) or [read the live USB guide](https://github.com/beonux/beonux-iso/tree/main). This repository builds the installed system. Version 0.0.1 is a source preview.
 
 **Try the installed system in a VM.** Open a successful [v3 image build](https://github.com/beonux/beonux-src/actions/workflows/build-release.yml?query=branch%3Afeat%2Fv0.0.1) and download the `beonux-x86-64-v3` artefact. The [user manual](docs/USER-MANUAL.md) takes you from verifying the download to creating your first account on a disposable disk.
 
@@ -98,14 +98,23 @@ Start with the policy checks and tests. They inspect the recipe without installi
 
 ## The beonux-src ecosystem
 
-| Component | Purpose | Use case |
-| :--- | :--- | :--- |
-| [beonux-src](https://github.com/beonux/beonux-src/tree/feat/v0.0.1) | System image | Choose a CPU profile and inspect the protected system files |
-| [beonux-iso](https://github.com/beonux/beonux-iso/tree/feat/v0.0.1) | Live USB | Try the desktop before choosing a disk |
-| [beonux-upgrade](https://github.com/beonux/beonux-upgrade/tree/feat/v0.0.1) | Updates | Check the running version and the next boot |
-| [beonux-settings](https://github.com/beonux/beonux-settings/tree/feat/v0.0.1) | First login | Start with familiar shortcuts and keep your own changes |
-| [beonux-shell](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1) | Desktop | Find an app or switch between Dusk and Porcelain |
-| [beonux-icons](https://github.com/beonux/beonux-icons/tree/feat/v0.0.1) | Icons | Recognise the same controls in either palette |
+Start with the [Beonux website](https://beonux.github.io/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
+
+| Area | Repository | What you’ll find |
+| --- | --- | --- |
+| Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
+| Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
+| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Build live USB media and try the desktop. |
+| Install | [beonux-src](https://github.com/beonux/beonux-src) | Inspect the CachyOS image, CPU profiles and verified system files. |
+| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Find the configuration and themes for the graphical installer. |
+| Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
+| Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
+| Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
+| Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
+| Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
+| Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
+| Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |
+| Project | [.github](https://github.com/beonux/.github) | Visit the organization profile and find the community guidelines. |
 
 ---
 
@@ -248,7 +257,7 @@ Use [private security reporting](https://github.com/beonux/beonux-src/security) 
 - [Architecture](docs/ARCHITECTURE.md) and [decision records](docs/adr/README.md)
 - [Release verification](docs/RELEASE-CHECKS.md)
 - [Implementation plan](docs/IMPLEMENTATION-PLAN.md) and [design system](docs/DESIGN-SYSTEM.md)
-- [Desktop tour and full-size screenshots](https://github.com/beonux/beonux-shell/tree/feat/v0.0.1#see-it-in-action)
+- [Desktop tour and full-size screenshots](https://github.com/beonux/beonux-shell/tree/main#see-it-in-action)
 - [Beonux organisation](https://github.com/beonux)
 
 ---
