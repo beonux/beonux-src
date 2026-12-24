@@ -4,7 +4,7 @@
 
 Start with x86-64-v3 on a compatible Intel or AMD PC. Choose znver4 for the AMD Zen 4 and Zen 5 reference tier. An Intel Mac also needs model-specific keyboard, graphics, storage and wireless testing. Apple silicon can emulate an x86 guest for development.
 
-The Core artefact is a system disk image. For a live desktop on USB, follow the [Beonux ISO guide](https://github.com/beonux/beonux-iso/blob/feat/v0.0.1/docs/LIVE-ISO.md). Confirming installation replaces the selected drive.
+The Core artefact is a system disk image. For a live desktop on USB, follow the [Beonux ISO guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md). Confirming installation replaces the selected drive.
 
 ## Verify a development build
 
@@ -47,4 +47,4 @@ Use a disposable guest with persistent test data for recovery trials. Record the
 
 ## Get help
 
-Include the commit, image ID, CPU model, firmware version, observed behaviour and reproduction steps in an [issue](https://github.com/beonux/beonux-src/issues). Keep credentials and private keys out of logs. Use the [private reporting guidance](https://github.com/beonux/beonux-src/blob/feat/v0.0.1/SECURITY.md) for a security concern.
+Include the commit, image ID, CPU model, firmware version, observed behaviour and reproduction steps in an [issue](https://github.com/beonux/beonux-src/issues). Keep credentials and private keys out of logs. Use the [private reporting guidance](https://github.com/beonux/beonux-src/blob/main/SECURITY.md) for a security concern.

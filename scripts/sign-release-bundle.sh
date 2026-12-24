@@ -32,6 +32,8 @@ done
     sha256sum -- *.raw.zst *.efi *.manifest *.cdx.json *.gpt.json > SHA256SUMS
     gpg --batch --armor --local-user "$fingerprint" --detach-sign --output SHA256SUMS.asc SHA256SUMS
     gpg --batch --export "$fingerprint" > signer.gpg
+    gpg --batch --yes --dearmor --output SHA256SUMS.gpg SHA256SUMS.asc
+    gpgv --keyring "$stage/signer.gpg" SHA256SUMS.gpg SHA256SUMS
     gpgv --keyring "$stage/signer.gpg" SHA256SUMS.asc SHA256SUMS
     rm signer.gpg
     sha256sum -c SHA256SUMS
