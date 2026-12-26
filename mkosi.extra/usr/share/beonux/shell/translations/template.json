@@ -287,13 +287,6 @@
     "comment": "release counts, %1 is a number"
   },
   {
-    "term": "%1 found problems in its config.",
-    "translation": "",
-    "context": "%1 found problems in its config.",
-    "reference": "",
-    "comment": "Dux Forge toast, %1 is niri, Hyprland or Mango"
-  },
-  {
     "term": "%1 h %2 m left",
     "translation": "",
     "context": "%1 h %2 m left",
@@ -376,13 +369,6 @@
     "context": "%1 is inactive",
     "reference": "",
     "comment": "firewall status, %1 is the backend name"
-  },
-  {
-    "term": "%1 is not installed, so the config cannot be checked",
-    "translation": "",
-    "context": "%1 is not installed, so the config cannot be checked",
-    "reference": "",
-    "comment": "Dux Forge panel status, %1 is niri, Hyprland or Mango"
   },
   {
     "term": "%1 is not installed. Install the package to manage the greeter.",
@@ -522,7 +508,7 @@
     "translation": "",
     "context": "%1 not found",
     "reference": "",
-    "comment": "Dux Forge status bar item, %1 is niri, Hyprland or Mango | missing program, %1 is a program name | plugin dependency missing, %1 is a program name"
+    "comment": "missing program, %1 is a program name | plugin dependency missing, %1 is a program name"
   },
   {
     "term": "%1 not removed",
@@ -602,13 +588,6 @@
     "comment": "plural, %1 is a count of printers"
   },
   {
-    "term": "%1 problems",
-    "translation": "",
-    "context": "%1 problems",
-    "reference": "",
-    "comment": "Dux Forge status bar item"
-  },
-  {
     "term": "%1 process",
     "translation": "",
     "context": "%1 process",
@@ -621,13 +600,6 @@
     "context": "%1 processes",
     "reference": "",
     "comment": "process count, plural, %1 is a number"
-  },
-  {
-    "term": "%1 rejects this config",
-    "translation": "",
-    "context": "%1 rejects this config",
-    "reference": "",
-    "comment": "Dux Forge panel status, %1 is niri, Hyprland or Mango"
   },
   {
     "term": "%1 second",
@@ -756,11 +728,11 @@
     "comment": "duration in years, %1 is a number"
   },
   {
-    "term": "%1, line %2",
+    "term": "%1 · %2",
     "translation": "",
-    "context": "%1, line %2",
+    "context": "%1 · %2",
     "reference": "",
-    "comment": "Dux Forge problem location"
+    "comment": "air quality index scale abbreviation, then its category, e.g. EAQI · Good"
   },
   {
     "term": "%1: %2",
@@ -810,6 +782,13 @@
     "context": "%1m ago",
     "reference": "",
     "comment": "Tailscale peer last seen time, %1 is a number of minutes | notification relative time, %1 is a number of minutes"
+  },
+  {
+    "term": "%1× guideline",
+    "translation": "",
+    "context": "%1× guideline",
+    "reference": "",
+    "comment": "WHO air quality reading as a multiple of the guideline value"
   },
   {
     "term": "'Alternative' lets the key unlock on its own. 'Second factor' requires password or fingerprint first, then the key.",
@@ -873,13 +852,6 @@
     "context": "1 notification",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "1 problem",
-    "translation": "",
-    "context": "1 problem",
-    "reference": "",
-    "comment": "Dux Forge status bar item"
   },
   {
     "term": "1 task",
@@ -966,13 +938,6 @@
     "comment": "avatar shape"
   },
   {
-    "term": "A custom seed color overrides this",
-    "translation": "",
-    "context": "A custom seed color overrides this",
-    "reference": "",
-    "comment": "Material seed card status"
-  },
-  {
     "term": "A floating companion that works alongside any bar layout",
     "translation": "",
     "context": "A floating companion that works alongside any bar layout",
@@ -1048,6 +1013,13 @@
     "context": "AM",
     "reference": "",
     "comment": "12 hour clock suffix before noon in time setting"
+  },
+  {
+    "term": "AQI",
+    "translation": "",
+    "context": "AQI",
+    "reference": "",
+    "comment": "US Air Quality Index abbreviation"
   },
   {
     "term": "AUR helpers are interactive — see the terminal window for prompts. This popout will return to idle when the upgrade exits.",
@@ -1694,6 +1666,13 @@
     "comment": "time of day period name in weather view"
   },
   {
+    "term": "Air Quality",
+    "translation": "",
+    "context": "Air Quality",
+    "reference": "",
+    "comment": "weather air quality index metric label"
+  },
+  {
     "term": "Airplane mode",
     "translation": "",
     "context": "Airplane mode",
@@ -2195,7 +2174,7 @@
     "translation": "",
     "context": "App color",
     "reference": "",
-    "comment": "Dux Icons setting, how the tile color is picked from an app's icon | Dux Icons tile color option, each tile takes a color from its app's icon"
+    "comment": "Beonux Icons setting, how the tile color is picked from an app's icon | Beonux Icons tile color option, each tile takes a color from its app's icon"
   },
   {
     "term": "App customizations",
@@ -2209,7 +2188,7 @@
     "translation": "",
     "context": "App icon style",
     "reference": "",
-    "comment": "Dux Icons setting, how app icons are colored"
+    "comment": "Beonux Icons setting, how app icons are colored"
   },
   {
     "term": "App launcher",
@@ -3325,6 +3304,13 @@
     "comment": "island settings: behavior card title | settings card title: config profile picker options"
   },
   {
+    "term": "Below",
+    "translation": "",
+    "context": "Below",
+    "reference": "",
+    "comment": "island settings: the island sits under the camera notch"
+  },
+  {
     "term": "Bento style only",
     "translation": "",
     "context": "Bento style only",
@@ -3332,11 +3318,39 @@
     "comment": "Hint under a media player option that only affects the Bento player style"
   },
   {
+    "term": "Beonux Dusk / Porcelain Neovim theme via %1",
+    "translation": "",
+    "context": "Beonux Dusk / Porcelain Neovim theme via %1",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Beonux GitHub",
+    "translation": "",
+    "context": "Beonux GitHub",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Beonux OS",
+    "translation": "",
+    "context": "Beonux OS",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Beonux is an immutable, verified CachyOS + niri workstation designed with Dusk & Porcelain glass-and-ceramic materials.<br/><br/>Built with %1 and %2, it pairs dm-verity verified /usr images with Beonux Ceramic icons and Golden-Ratio Fold wallpapers.",
+    "translation": "",
+    "context": "Beonux is an immutable, verified CachyOS + niri workstation designed with Dusk & Porcelain glass-and-ceramic materials.<br/><br/>Built with %1 and %2, it pairs dm-verity verified /usr images with Beonux Ceramic icons and Golden-Ratio Fold wallpapers.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Best match",
     "translation": "",
     "context": "Best match",
     "reference": "",
-    "comment": "Dux Icons app color source option, picks the color the way the wallpaper's theme color is picked"
+    "comment": "Beonux Icons app color source option, picks the color the way the wallpaper's theme color is picked"
   },
   {
     "term": "Bind keys to region, screen, window and scroll captures",
@@ -3770,7 +3784,7 @@
     "translation": "",
     "context": "Browse",
     "reference": "",
-    "comment": "Browse | theme category option | wallpaper folder menu option"
+    "comment": "Browse | wallpaper folder menu option"
   },
   {
     "term": "Browse Files",
@@ -3784,7 +3798,7 @@
     "translation": "",
     "context": "Browse Themes",
     "reference": "",
-    "comment": "browse themes button | theme browser window title"
+    "comment": "theme browser window title"
   },
   {
     "term": "Browse and set wallpapers",
@@ -3988,6 +4002,13 @@
     "context": "Camera",
     "reference": "",
     "comment": "toggle for the camera indicator icon"
+  },
+  {
+    "term": "Camera notch",
+    "translation": "",
+    "context": "Camera notch",
+    "reference": "",
+    "comment": "island settings: how the island meets a MacBook camera notch"
   },
   {
     "term": "Cancel",
@@ -4438,13 +4459,6 @@
     "comment": "button opening the keybinds cheatsheet overlay"
   },
   {
-    "term": "Check Config",
-    "translation": "",
-    "context": "Check Config",
-    "reference": "",
-    "comment": "Dux Forge command that validates the compositor config"
-  },
-  {
     "term": "Check for system updates",
     "translation": "",
     "context": "Check for system updates",
@@ -4466,13 +4480,6 @@
     "comment": ""
   },
   {
-    "term": "Check on Save",
-    "translation": "",
-    "context": "Check on Save",
-    "reference": "",
-    "comment": "Dux Forge setting"
-  },
-  {
     "term": "Check on startup",
     "translation": "",
     "context": "Check on startup",
@@ -4485,6 +4492,20 @@
     "context": "Check status",
     "reference": "",
     "comment": "greeter settings button, runs dms-greeter status"
+  },
+  {
+    "term": "Check that Umbriel accepts the generated config",
+    "translation": "",
+    "context": "Check that Umbriel accepts the generated config",
+    "reference": "",
+    "comment": "warning toast when a generated Umbriel config could not be written"
+  },
+  {
+    "term": "Check your compositor config and try again.",
+    "translation": "",
+    "context": "Check your compositor config and try again.",
+    "reference": "",
+    "comment": "setup failed toast body"
   },
   {
     "term": "Check your custom command in Settings → Dock → Trash.",
@@ -4501,13 +4522,6 @@
     "comment": ""
   },
   {
-    "term": "Checking the %1 config…",
-    "translation": "",
-    "context": "Checking the %1 config…",
-    "reference": "",
-    "comment": "Dux Forge panel status, %1 is niri, Hyprland or Mango"
-  },
-  {
     "term": "Checking whether sudo authentication is needed...",
     "translation": "",
     "context": "Checking whether sudo authentication is needed...",
@@ -4519,7 +4533,7 @@
     "translation": "",
     "context": "Checking...",
     "reference": "",
-    "comment": "Dux Forge status bar item | greeter status loading"
+    "comment": "greeter status loading"
   },
   {
     "term": "Checks in the background at the check interval. Notifies only when the count grows.",
@@ -4534,6 +4548,13 @@
     "context": "Chip",
     "reference": "",
     "comment": "surface role"
+  },
+  {
+    "term": "Choose Dusk or Porcelain, adjust contrast and transparency, and switch workspaces from the compact bar.",
+    "translation": "",
+    "context": "Choose Dusk or Porcelain, adjust contrast and transparency, and switch workspaces from the compact bar.",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Choose Launcher Logo Color",
@@ -4830,13 +4851,6 @@
     "comment": "cheatsheet action tooltip suffix"
   },
   {
-    "term": "Click to select a custom theme JSON file",
-    "translation": "",
-    "context": "Click to select a custom theme JSON file",
-    "reference": "",
-    "comment": "custom theme file hint"
-  },
-  {
     "term": "Clickfinger",
     "translation": "",
     "context": "Clickfinger",
@@ -5072,7 +5086,7 @@
     "translation": "",
     "context": "Color",
     "reference": "",
-    "comment": "Dux Icons app icon style option, each app keeps its own colors | Dux Icons files and folders option, colored folders and a color for each file type, like Papirus | battery bar widget: how the battery is colored | noun, settings label for choosing a border, shadow or frame color"
+    "comment": "Beonux Icons app icon style option, each app keeps its own colors | Beonux Icons files and folders option, colored folders and a color for each file type, like Papirus | battery bar widget: how the battery is colored | noun, settings label for choosing a border, shadow or frame color"
   },
   {
     "term": "Color %1 copied",
@@ -5131,25 +5145,11 @@
     "comment": ""
   },
   {
-    "term": "Color previews unavailable",
-    "translation": "",
-    "context": "Color previews unavailable",
-    "reference": "",
-    "comment": "Material seed card status"
-  },
-  {
     "term": "Color space",
     "translation": "",
     "context": "Color space",
     "reference": "",
     "comment": "ICC profile color space"
-  },
-  {
-    "term": "Color theme from DMS registry",
-    "translation": "",
-    "context": "Color theme from DMS registry",
-    "reference": "",
-    "comment": "registry theme description"
   },
   {
     "term": "Colorful",
@@ -5185,13 +5185,6 @@
     "context": "Colors from wallpaper",
     "reference": "",
     "comment": "greeter feature card description"
-  },
-  {
-    "term": "Colors in This File",
-    "translation": "",
-    "context": "Colors in This File",
-    "reference": "",
-    "comment": "Dux Forge panel section"
   },
   {
     "term": "Column Display",
@@ -5667,7 +5660,7 @@
     "translation": "",
     "context": "Contrast",
     "reference": "",
-    "comment": "noun, slider label for color or display contrast"
+    "comment": ""
   },
   {
     "term": "Contributor",
@@ -5915,6 +5908,20 @@
     "comment": "firewall info message"
   },
   {
+    "term": "Could not update %1",
+    "translation": "",
+    "context": "Could not update %1",
+    "reference": "",
+    "comment": "setup failed toast title, %1 is a dms config file"
+  },
+  {
+    "term": "Could not update the generated %1 config",
+    "translation": "",
+    "context": "Could not update the generated %1 config",
+    "reference": "",
+    "comment": "warning toast when a generated Umbriel config could not be written, %1 is layout or cursor"
+  },
+  {
     "term": "Couldn't load hotspot password",
     "translation": "",
     "context": "Couldn't load hotspot password",
@@ -6076,13 +6083,6 @@
     "comment": "plugin list setting: header above the entries already added"
   },
   {
-    "term": "Current Theme: %1",
-    "translation": "",
-    "context": "Current Theme: %1",
-    "reference": "",
-    "comment": "current theme label"
-  },
-  {
     "term": "Current conditions",
     "translation": "",
     "context": "Current conditions",
@@ -6192,7 +6192,7 @@
     "translation": "",
     "context": "Custom",
     "reference": "",
-    "comment": "bar length option, the bar spans a percentage of the edge | custom PAM authentication source option | date format option | dropdown option that opens a custom value input | shadow color option | surface border color | surface color option | theme category option | wallpaper source tab, the user's own wallpaper images and folders | widget background color option | workspace color option"
+    "comment": "bar length option, the bar spans a percentage of the edge | custom PAM authentication source option | date format option | dropdown option that opens a custom value input | shadow color option | surface border color | surface color option | wallpaper source tab, the user's own wallpaper images and folders | widget background color option | workspace color option"
   },
   {
     "term": "Custom / None",
@@ -6207,13 +6207,6 @@
     "context": "Custom blend",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Custom builds the palette from a color you pick",
-    "translation": "",
-    "context": "Custom builds the palette from a color you pick",
-    "reference": "",
-    "comment": "matugen derived color dropdown description"
   },
   {
     "term": "Custom color",
@@ -6293,13 +6286,6 @@
     "comment": "info message when a firewall rule is custom"
   },
   {
-    "term": "Custom theme loaded from JSON file",
-    "translation": "",
-    "context": "Custom theme loaded from JSON file",
-    "reference": "",
-    "comment": "custom theme description"
-  },
-  {
     "term": "Custom update command",
     "translation": "",
     "context": "Custom update command",
@@ -6377,13 +6363,6 @@
     "comment": "settings sidebar hint for the software updates page"
   },
   {
-    "term": "DMS can keep this config's colors in sync with your wallpaper.",
-    "translation": "",
-    "context": "DMS can keep this config's colors in sync with your wallpaper.",
-    "reference": "",
-    "comment": "Dux Forge panel note"
-  },
-  {
     "term": "DMS chooser",
     "translation": "",
     "context": "DMS chooser",
@@ -6396,13 +6375,6 @@
     "context": "DMS follows input method changes through this tray icon, so the input method OSD and indicators stop updating. To only remove the icon from the tray, cancel and turn on \"Hide fcitx5 tray icon\" instead.",
     "reference": "",
     "comment": "fcitx5 settings: warning when disabling the notificationitem plugin"
-  },
-  {
-    "term": "DMS is a modern, highly customizable desktop shell that looks great out of the box, without sacrificing the freedom to make it your own.<br/><br/>Built with %1 and %2, it brings together panels, widgets, system controls, and more into a cohesive desktop experience.",
-    "translation": "",
-    "context": "DMS is a modern, highly customizable desktop shell that looks great out of the box, without sacrificing the freedom to make it your own.<br/><br/>Built with %1 and %2, it brings together panels, widgets, system controls, and more into a cohesive desktop experience.",
-    "reference": "",
-    "comment": "about page blurb, %1 is a Quickshell link, %2 is a Go link"
   },
   {
     "term": "DMS out of date",
@@ -6452,13 +6424,6 @@
     "context": "DMS will then manage %1 animations and override animation settings in your config.",
     "reference": "",
     "comment": "animations include setup warning, %1 is the compositor name"
-  },
-  {
-    "term": "DMS writes this file. Your changes are replaced the next time the theme or settings change.",
-    "translation": "",
-    "context": "DMS writes this file. Your changes are replaced the next time the theme or settings change.",
-    "reference": "",
-    "comment": "Dux Forge panel warning on a generated file"
   },
   {
     "term": "Daemon",
@@ -6762,6 +6727,13 @@
     "comment": ""
   },
   {
+    "term": "Default leaves it to Umbriel, which floats dialogs and tiles the rest",
+    "translation": "",
+    "context": "Default leaves it to Umbriel, which floats dialogs and tiles the rest",
+    "reference": "",
+    "comment": "window rule float option, explains the Default choice"
+  },
+  {
     "term": "Default leaves it to niri, which floats dialogs and fixed-size windows and tiles the rest",
     "translation": "",
     "context": "Default leaves it to niri, which floats dialogs and fixed-size windows and tiles the rest",
@@ -6928,13 +6900,6 @@
     "context": "Depth",
     "reference": "",
     "comment": "noun, panel motion effect option"
-  },
-  {
-    "term": "Derived color",
-    "translation": "",
-    "context": "Derived color",
-    "reference": "",
-    "comment": "matugen dropdown label, which color the palette is derived from"
   },
   {
     "term": "Derives colors that closely match the underlying image.",
@@ -7236,6 +7201,13 @@
     "context": "Disabled (%1)",
     "reference": "",
     "comment": "count of disabled audio output cards"
+  },
+  {
+    "term": "Disabled by %1",
+    "translation": "",
+    "context": "Disabled by %1",
+    "reference": "",
+    "comment": "reason a setting is greyed out, %1 is a setting label or environment variable name"
   },
   {
     "term": "Disabled by Auto",
@@ -7987,18 +7959,18 @@
     "comment": "greeter theme description"
   },
   {
-    "term": "Dynamic theme is off",
-    "translation": "",
-    "context": "Dynamic theme is off",
-    "reference": "",
-    "comment": "Material seed card status"
-  },
-  {
     "term": "E",
     "translation": "",
     "context": "E",
     "reference": "",
     "comment": "East compass direction"
+  },
+  {
+    "term": "EAQI",
+    "translation": "",
+    "context": "EAQI",
+    "reference": "",
+    "comment": "European Air Quality Index abbreviation"
   },
   {
     "term": "Edge",
@@ -8012,7 +7984,7 @@
     "translation": "",
     "context": "Edge Match",
     "reference": "",
-    "comment": "Dux Icons tile color option, each tile takes the color of the app icon's own background, and the icon grows to fill it without touching the edge"
+    "comment": "Beonux Icons tile color option, each tile takes the color of the app icon's own background, and the icon grows to fill it without touching the edge"
   },
   {
     "term": "Edge around popups and modals",
@@ -8055,13 +8027,6 @@
     "context": "Edit",
     "reference": "",
     "comment": "edit hotspot action"
-  },
-  {
-    "term": "Edit %1",
-    "translation": "",
-    "context": "Edit %1",
-    "reference": "",
-    "comment": "Dux Forge color tooltip, %1 is the color as written"
   },
   {
     "term": "Edit App",
@@ -8467,7 +8432,7 @@
     "translation": "",
     "context": "Error",
     "reference": "",
-    "comment": "theme color role | workspace color option"
+    "comment": "workspace color option"
   },
   {
     "term": "Errors",
@@ -8489,6 +8454,20 @@
     "context": "Ethernet",
     "reference": "",
     "comment": "network status"
+  },
+  {
+    "term": "European (EAQI)",
+    "translation": "",
+    "context": "European (EAQI)",
+    "reference": "",
+    "comment": "air quality index scale option"
+  },
+  {
+    "term": "European Air Quality Index. The highlighted marker shows the category: good, fair, moderate, poor, very poor, or extremely poor.",
+    "translation": "",
+    "context": "European Air Quality Index. The highlighted marker shows the category: good, fair, moderate, poor, very poor, or extremely poor.",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Evenly space tabs",
@@ -8715,18 +8694,18 @@
     "comment": ""
   },
   {
-    "term": "Extract theme to JSON",
-    "translation": "",
-    "context": "Extract theme to JSON",
-    "reference": "",
-    "comment": "extract theme tooltip"
-  },
-  {
     "term": "Extreme",
     "translation": "",
     "context": "Extreme",
     "reference": "",
     "comment": "uv index category"
+  },
+  {
+    "term": "Extremely poor",
+    "translation": "",
+    "context": "Extremely poor",
+    "reference": "",
+    "comment": "air quality category"
   },
   {
     "term": "Fade",
@@ -8993,13 +8972,6 @@
     "context": "Failed to export profile",
     "reference": "",
     "comment": "toast title, config profile archive"
-  },
-  {
-    "term": "Failed to extract theme",
-    "translation": "",
-    "context": "Failed to extract theme",
-    "reference": "",
-    "comment": "extract theme error"
   },
   {
     "term": "Failed to fetch network QR code: %1",
@@ -9471,6 +9443,13 @@
     "comment": "surface layer outline toggle description"
   },
   {
+    "term": "Fair",
+    "translation": "",
+    "context": "Fair",
+    "reference": "",
+    "comment": "air quality category"
+  },
+  {
     "term": "Family",
     "translation": "",
     "context": "Family",
@@ -9541,11 +9520,11 @@
     "comment": ""
   },
   {
-    "term": "File search requires %1\nInstall from %2",
+    "term": "File search uses %1 or %2 in Files / kitty",
     "translation": "",
-    "context": "File search requires %1\nInstall from %2",
+    "context": "File search uses %1 or %2 in Files / kitty",
     "reference": "",
-    "comment": "launcher file search empty state, %1 is the dsearch binary, %2 is its repository"
+    "comment": ""
   },
   {
     "term": "File the command writes; leave empty to read stdout",
@@ -9573,7 +9552,7 @@
     "translation": "",
     "context": "Files & folders",
     "reference": "",
-    "comment": "Dux Icons setting, how file and folder icons are drawn"
+    "comment": "Beonux Icons setting, how file and folder icons are drawn"
   },
   {
     "term": "Filesystem usage monitoring",
@@ -9623,13 +9602,6 @@
     "context": "Find in note...",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Fine-tune the seed around the color wheel",
-    "translation": "",
-    "context": "Fine-tune the seed around the color wheel",
-    "reference": "",
-    "comment": "Material seed hue slider description"
   },
   {
     "term": "Fingerprint",
@@ -9692,7 +9664,7 @@
     "translation": "",
     "context": "Finish strength",
     "reference": "",
-    "comment": "Dux Icons setting, how strong the tile shading and highlight are"
+    "comment": "Beonux Icons setting, how strong the tile shading and highlight are"
   },
   {
     "term": "Firefox and Zen profiles",
@@ -9811,7 +9783,7 @@
     "translation": "",
     "context": "Flat",
     "reference": "",
-    "comment": "Dux Icons tile finish option, plain tiles | adjective, bar widget style option"
+    "comment": "Beonux Icons tile finish option, plain tiles | adjective, bar widget style option"
   },
   {
     "term": "Flat",
@@ -10381,13 +10353,6 @@
     "comment": "source IP address for a firewall rule"
   },
   {
-    "term": "From wallpaper",
-    "translation": "",
-    "context": "From wallpaper",
-    "reference": "",
-    "comment": "matugen seed color option"
-  },
-  {
     "term": "Frost",
     "translation": "",
     "context": "Frost",
@@ -10647,16 +10612,9 @@
     "comment": "create a new WireGuard key pair"
   },
   {
-    "term": "Generate Theme at Startup",
+    "term": "Generate baseline GTK3/4, QT5/QT6, or qtengine configurations to follow Beonux Dusk & Porcelain colors. Only needed once.<br /><br />It is recommended to configure %1 prior to applying GTK themes.",
     "translation": "",
-    "context": "Generate Theme at Startup",
-    "reference": "",
-    "comment": "theme settings toggle, rerun matugen on every shell start"
-  },
-  {
-    "term": "Generate baseline GTK3/4, QT5/QT6, or qtengine configurations to follow DMS colors (only qt6ct requires qt6ct-kde). Only needed once.<br /><br />It is recommended to configure %1 prior to applying GTK themes.",
-    "translation": "",
-    "context": "Generate baseline GTK3/4, QT5/QT6, or qtengine configurations to follow DMS colors (only qt6ct requires qt6ct-kde). Only needed once.<br /><br />It is recommended to configure %1 prior to applying GTK themes.",
+    "context": "Generate baseline GTK3/4, QT5/QT6, or qtengine configurations to follow Beonux Dusk & Porcelain colors. Only needed once.<br /><br />It is recommended to configure %1 prior to applying GTK themes.",
     "reference": "",
     "comment": "app theming help text, %1 is a link to adw-gtk3"
   },
@@ -10666,13 +10624,6 @@
     "context": "Generate override",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Generic",
-    "translation": "",
-    "context": "Generic",
-    "reference": "",
-    "comment": "theme category option"
   },
   {
     "term": "Geometric centering",
@@ -10693,14 +10644,14 @@
     "translation": "",
     "context": "Glass",
     "reference": "",
-    "comment": "Dux Icons app icon style option, every app icon is a frosted glyph on a see-through tinted glass tile"
+    "comment": "Beonux Icons app icon style option, every app icon is a frosted glyph on a see-through tinted glass tile"
   },
   {
     "term": "Glass app tiles keep their own sheen and rim",
     "translation": "",
     "context": "Glass app tiles keep their own sheen and rim",
     "reference": "",
-    "comment": "Dux Icons tile finish description when the Glass app style is picked"
+    "comment": "Beonux Icons tile finish description when the Glass app style is picked"
   },
   {
     "term": "Global shortcuts",
@@ -10731,25 +10682,18 @@
     "comment": "Hyprland slider, higher values fade the glow faster"
   },
   {
-    "term": "Go to Line",
-    "translation": "",
-    "context": "Go to Line",
-    "reference": "",
-    "comment": "dialog title"
-  },
-  {
-    "term": "Go to line %1",
-    "translation": "",
-    "context": "Go to line %1",
-    "reference": "",
-    "comment": "Dux Forge problem tooltip"
-  },
-  {
     "term": "Golden Hour",
     "translation": "",
     "context": "Golden Hour",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Good",
+    "translation": "",
+    "context": "Good",
+    "reference": "",
+    "comment": "air quality category"
   },
   {
     "term": "Goth corners",
@@ -10995,6 +10939,13 @@
     "context": "Hardware",
     "reference": "",
     "comment": "system info section"
+  },
+  {
+    "term": "Hazardous",
+    "translation": "",
+    "context": "Hazardous",
+    "reference": "",
+    "comment": "air quality category"
   },
   {
     "term": "Haze",
@@ -11372,7 +11323,7 @@
     "translation": "",
     "context": "Highlight",
     "reference": "",
-    "comment": "Dux Icons tile finish option, a thin lit rim just inside each tile edge"
+    "comment": "Beonux Icons tile finish option, a thin lit rim just inside each tile edge"
   },
   {
     "term": "Highlight focused app",
@@ -11613,13 +11564,6 @@
     "comment": "media widget title duration description"
   },
   {
-    "term": "How much of the wallpaper's color backgrounds take, in the shell and themed apps",
-    "translation": "",
-    "context": "How much of the wallpaper's color backgrounds take, in the shell and themed apps",
-    "reference": "",
-    "comment": "surface tint setting description"
-  },
-  {
     "term": "Hue",
     "translation": "",
     "context": "Hue",
@@ -11792,7 +11736,7 @@
     "translation": "",
     "context": "Icon shape",
     "reference": "",
-    "comment": "Dux Icons setting, the outline of the tile behind every icon"
+    "comment": "Beonux Icons setting, the outline of the tile behind every icon"
   },
   {
     "term": "Icon size",
@@ -12117,6 +12061,13 @@
     "comment": "Accessible name for a button that increases a numeric value"
   },
   {
+    "term": "Increase contrast",
+    "translation": "",
+    "context": "Increase contrast",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Increase font size",
     "translation": "",
     "context": "Increase font size",
@@ -12136,6 +12087,13 @@
     "context": "Index numbers",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Index scale",
+    "translation": "",
+    "context": "Index scale",
+    "reference": "",
+    "comment": "weather air quality widget option label for the air quality index scale"
   },
   {
     "term": "Indicator style",
@@ -12311,13 +12269,6 @@
     "context": "Input method settings",
     "reference": "",
     "comment": "button in the input method bar popout"
-  },
-  {
-    "term": "Insert %1 (%2)",
-    "translation": "",
-    "context": "Insert %1 (%2)",
-    "reference": "",
-    "comment": "Dux Forge theme color tooltip, %1 is the color role, %2 a hex color"
   },
   {
     "term": "Insert your security key...",
@@ -14301,6 +14252,13 @@
     "comment": "icon theme toggle, recolors the picked icon pack's folders with the theme colors"
   },
   {
+    "term": "Match notch color",
+    "translation": "",
+    "context": "Match notch color",
+    "reference": "",
+    "comment": "island settings toggle: paint the compact island black around the camera notch"
+  },
+  {
     "term": "Match type",
     "translation": "",
     "context": "Match type",
@@ -14327,27 +14285,6 @@
     "context": "Material",
     "reference": "",
     "comment": "corner style: Material shape scale with a strength slider | wallpaper type"
-  },
-  {
-    "term": "Material Design inspired color themes",
-    "translation": "",
-    "context": "Material Design inspired color themes",
-    "reference": "",
-    "comment": "generic theme description"
-  },
-  {
-    "term": "Material colors generated from wallpaper",
-    "translation": "",
-    "context": "Material colors generated from wallpaper",
-    "reference": "",
-    "comment": "dynamic theme description"
-  },
-  {
-    "term": "Matugen palette",
-    "translation": "",
-    "context": "Matugen palette",
-    "reference": "",
-    "comment": ""
   },
   {
     "term": "Matugen source display",
@@ -14537,6 +14474,13 @@
     "context": "Maximum title width",
     "reference": "",
     "comment": "media widget settings"
+  },
+  {
+    "term": "Mean PM2.5 of the past 24 hours in µg/m³",
+    "translation": "",
+    "context": "Mean PM2.5 of the past 24 hours in µg/m³",
+    "reference": "",
+    "comment": "unit of the WHO air quality reading"
   },
   {
     "term": "Media",
@@ -14882,6 +14826,13 @@
     "comment": "uv index category"
   },
   {
+    "term": "Moderate",
+    "translation": "",
+    "context": "air quality category",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Modes this display does not report support for are hidden",
     "translation": "",
     "context": "Modes this display does not report support for are hidden",
@@ -14942,7 +14893,7 @@
     "translation": "",
     "context": "Monochrome",
     "reference": "",
-    "comment": "Dux Icons app icon style option, every app icon is drawn in near-gray tones | matugen color scheme option"
+    "comment": "Beonux Icons app icon style option, every app icon is drawn in near-gray tones | matugen color scheme option"
   },
   {
     "term": "Monocle",
@@ -15061,7 +15012,7 @@
     "translation": "",
     "context": "Most common",
     "reference": "",
-    "comment": "Dux Icons app color source option, picks the color that covers most of the icon"
+    "comment": "Beonux Icons app color source option, picks the color that covers most of the icon"
   },
   {
     "term": "Most used apps",
@@ -15311,7 +15262,7 @@
   {
     "term": "Muted",
     "translation": "",
-    "context": "Dux Icons tile style option, a near-gray tint of the app's color",
+    "context": "Beonux Icons tile style option, a near-gray tint of the app's color",
     "reference": "",
     "comment": ""
   },
@@ -15587,13 +15538,6 @@
     "context": "Next",
     "reference": "",
     "comment": "greeter next button"
-  },
-  {
-    "term": "Next Problem",
-    "translation": "",
-    "context": "Next Problem",
-    "reference": "",
-    "comment": "Dux Forge command that jumps to the next config problem"
   },
   {
     "term": "Next Transition",
@@ -15904,20 +15848,6 @@
     "comment": ""
   },
   {
-    "term": "No colors found",
-    "translation": "",
-    "context": "No colors found",
-    "reference": "",
-    "comment": "Dux Forge panel hint"
-  },
-  {
-    "term": "No config open",
-    "translation": "",
-    "context": "No config open",
-    "reference": "",
-    "comment": "Dux Forge panel status"
-  },
-  {
     "term": "No configurable settings",
     "translation": "",
     "context": "No configurable settings",
@@ -15930,13 +15860,6 @@
     "context": "No cursor theme found there",
     "reference": "",
     "comment": "cursor theme install error, the picked archive or folder holds no theme"
-  },
-  {
-    "term": "No custom theme file",
-    "translation": "",
-    "context": "No custom theme file",
-    "reference": "",
-    "comment": "no custom theme file status"
   },
   {
     "term": "No devices",
@@ -16275,13 +16198,6 @@
     "comment": ""
   },
   {
-    "term": "No problems to show",
-    "translation": "",
-    "context": "No problems to show",
-    "reference": "",
-    "comment": "Dux Forge toast"
-  },
-  {
     "term": "No profile",
     "translation": "",
     "context": "No profile",
@@ -16413,13 +16329,6 @@
     "context": "No themes found",
     "reference": "",
     "comment": "empty theme list"
-  },
-  {
-    "term": "No themes installed. Browse themes to install from the registry.",
-    "translation": "",
-    "context": "No themes installed. Browse themes to install from the registry.",
-    "reference": "",
-    "comment": "no registry themes installed hint"
   },
   {
     "term": "No tooltip time zones",
@@ -16566,7 +16475,7 @@
     "translation": "",
     "context": "None",
     "reference": "",
-    "comment": "Tailscale exit node: none selected | bar click action | bar system monitor widget label: nothing | desktop widget background option | island activity settings | no secondary time zone selected | wallpaper transition option | workspace color option"
+    "comment": "Tailscale exit node: none selected | bar click action | bar system monitor widget label: nothing | desktop widget background option | icon shape, app icons drawn without a tile | island activity settings | no secondary time zone selected | wallpaper transition option | workspace color option"
   },
   {
     "term": "None active",
@@ -17003,13 +16912,6 @@
     "comment": "adjective, enabled state"
   },
   {
-    "term": "On Surface",
-    "translation": "",
-    "context": "On Surface",
-    "reference": "",
-    "comment": "theme color role"
-  },
-  {
     "term": "On activation",
     "translation": "",
     "context": "On activation",
@@ -17227,20 +17129,6 @@
     "comment": ""
   },
   {
-    "term": "Open a niri, Hyprland or Mango config to check it.",
-    "translation": "",
-    "context": "Open a niri, Hyprland or Mango config to check it.",
-    "reference": "",
-    "comment": "Dux Forge toast"
-  },
-  {
-    "term": "Open a niri, Hyprland or Mango config. It is checked when you open it and every time you save.",
-    "translation": "",
-    "context": "Open a niri, Hyprland or Mango config. It is checked when you open it and every time you save.",
-    "reference": "",
-    "comment": "Dux Forge panel hint"
-  },
-  {
     "term": "Open and close",
     "translation": "",
     "context": "Open and close",
@@ -17316,13 +17204,6 @@
     "context": "Open network",
     "reference": "",
     "comment": "hotspot security summary"
-  },
-  {
-    "term": "Open the Dux Forge panel when a save finds problems, instead of a notification",
-    "translation": "",
-    "context": "Open the Dux Forge panel when a save finds problems, instead of a notification",
-    "reference": "",
-    "comment": "Dux Forge setting description"
   },
   {
     "term": "Open widgets",
@@ -17560,7 +17441,7 @@
     "translation": "",
     "context": "Outline",
     "reference": "",
-    "comment": "island settings: outlined battery meter style | outline color | surface border color | theme color role"
+    "comment": "island settings: outlined battery meter style | outline color | surface border color"
   },
   {
     "term": "Output",
@@ -17724,6 +17605,13 @@
     "comment": ""
   },
   {
+    "term": "Override frame radius",
+    "translation": "",
+    "context": "Override frame radius",
+    "reference": "",
+    "comment": "toggle: stop the frame radius following the window radius"
+  },
+  {
     "term": "Override global window opacity",
     "translation": "",
     "context": "Override global window opacity",
@@ -17822,6 +17710,13 @@
     "comment": "12 hour clock suffix after noon in time setting"
   },
   {
+    "term": "PM2.5 %1 µg/m³",
+    "translation": "",
+    "context": "PM2.5 %1 µg/m³",
+    "reference": "",
+    "comment": "fine particulate matter concentration"
+  },
+  {
     "term": "Package name (e.g., docker)",
     "translation": "",
     "context": "Package name (e.g., docker)",
@@ -17876,6 +17771,13 @@
     "context": "Paged grid",
     "reference": "",
     "comment": "wallpaper tab layout option"
+  },
+  {
+    "term": "Paints the compact island black so it blends with the camera notch",
+    "translation": "",
+    "context": "Paints the compact island black so it blends with the camera notch",
+    "reference": "",
+    "comment": "island settings: match notch color toggle description"
   },
   {
     "term": "Pair",
@@ -18284,25 +18186,11 @@
     "comment": ""
   },
   {
-    "term": "Pick Color from Screen",
-    "translation": "",
-    "context": "Pick Color from Screen",
-    "reference": "",
-    "comment": "Dux Forge command"
-  },
-  {
     "term": "Pick a different file manager in Settings → Dock → Trash.",
     "translation": "",
     "context": "Pick a different file manager in Settings → Dock → Trash.",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Pick from Screen",
-    "translation": "",
-    "context": "Pick from Screen",
-    "reference": "",
-    "comment": "Dux Forge panel button"
   },
   {
     "term": "Pick how long to pause notifications",
@@ -18338,13 +18226,6 @@
     "context": "Pick on map",
     "reference": "",
     "comment": "button to open the location map picker"
-  },
-  {
-    "term": "Picking a color needs the dms command.",
-    "translation": "",
-    "context": "Picking a color needs the dms command.",
-    "reference": "",
-    "comment": "Dux Forge toast"
   },
   {
     "term": "Pill",
@@ -18688,6 +18569,13 @@
     "context": "Polkit integration is disabled. User management requires Polkit to elevate privileges.",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Poor",
+    "translation": "",
+    "context": "Poor",
+    "reference": "",
+    "comment": "air quality category"
   },
   {
     "term": "Popout",
@@ -19205,7 +19093,7 @@
     "translation": "",
     "context": "Primary",
     "reference": "",
-    "comment": "battery settings: color option, accent color, red when low, green while charging | button color option | color option | primary color | shadow color option | surface border color | theme color role | tile color option | workspace color option"
+    "comment": "battery settings: color option, accent color, red when low, green while charging | button color option | color option | primary color | shadow color option | surface border color | tile color option | workspace color option"
   },
   {
     "term": "Primary",
@@ -19219,7 +19107,7 @@
     "translation": "",
     "context": "Primary Container",
     "reference": "",
-    "comment": "button color option | surface color option | theme color role | tile color option | widget background color option | workspace color option"
+    "comment": "button color option | surface color option | tile color option | widget background color option | workspace color option"
   },
   {
     "term": "Print Server Management",
@@ -19950,6 +19838,13 @@
     "comment": ""
   },
   {
+    "term": "Reduce transparency",
+    "translation": "",
+    "context": "Reduce transparency",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Refraction",
     "translation": "",
     "context": "Refraction",
@@ -19976,13 +19871,6 @@
     "context": "Refreshing...",
     "reference": "",
     "comment": "status row while the user list reloads"
-  },
-  {
-    "term": "Regenerate matugen colors when DMS starts, even if nothing changed.",
-    "translation": "",
-    "context": "Regenerate matugen colors when DMS starts, even if nothing changed.",
-    "reference": "",
-    "comment": "generate theme at startup toggle description"
   },
   {
     "term": "Regex",
@@ -20039,13 +19927,6 @@
     "context": "Release notes",
     "reference": "",
     "comment": "settings page and card title, notes for a DMS release"
-  },
-  {
-    "term": "Release notes are unavailable",
-    "translation": "",
-    "context": "Release notes are unavailable",
-    "reference": "",
-    "comment": "empty state title when no release notes are loaded"
   },
   {
     "term": "Release to confirm",
@@ -20272,13 +20153,6 @@
     "comment": ""
   },
   {
-    "term": "Remove override",
-    "translation": "",
-    "context": "Remove override",
-    "reference": "",
-    "comment": "clear the custom matugen seed color"
-  },
-  {
     "term": "Remove the shortcut %1?",
     "translation": "",
     "context": "Remove the shortcut %1?",
@@ -20409,14 +20283,7 @@
     "translation": "",
     "context": "Replace",
     "reference": "",
-    "comment": "Dux Forge color editor button"
-  },
-  {
-    "term": "Replace All",
-    "translation": "",
-    "context": "Replace All",
-    "reference": "",
-    "comment": "Dux Forge color editor button"
+    "comment": ""
   },
   {
     "term": "Replace a displayed layout label with custom text, e.g. \"am-phonetic-alt\" → \"am\"",
@@ -20447,13 +20314,6 @@
     "comment": "confirm dialog message, %1 is the config profile name"
   },
   {
-    "term": "Replace with %1",
-    "translation": "",
-    "context": "Replace with %1",
-    "reference": "",
-    "comment": "Dux Forge fix tooltip, %1 is a value the compositor accepts"
-  },
-  {
     "term": "Replacement",
     "translation": "",
     "context": "Replacement",
@@ -20475,18 +20335,11 @@
     "comment": "connection fails if this IP version can't be configured"
   },
   {
-    "term": "Required plugin: %1",
-    "translation": "",
-    "context": "Required plugin: %1",
-    "reference": "",
-    "comment": "%1 is a repository URL"
-  },
-  {
     "term": "Requires %1",
     "translation": "",
     "context": "Requires %1",
     "reference": "",
-    "comment": "missing program | version requirement"
+    "comment": "missing program | reason a setting is greyed out, %1 is a setting label | version requirement"
   },
   {
     "term": "Requires %1",
@@ -20668,7 +20521,7 @@
     "translation": "",
     "context": "Restart",
     "reference": "",
-    "comment": "fcitx5 settings: restart fcitx5 to apply addon changes | process action: start the process again"
+    "comment": "fcitx5 settings: restart fcitx5 to apply addon changes | process action: start the process again | verb, power menu action"
   },
   {
     "term": "Restart DMS",
@@ -20836,7 +20689,7 @@
     "translation": "",
     "context": "Ring",
     "reference": "",
-    "comment": "Dux Icons tile color option, a neutral tile with a ring in the app's color | noun, battery widget ring gauge style option | system monitor tile style option"
+    "comment": "Beonux Icons tile color option, a neutral tile with a ring in the app's color | noun, battery widget ring gauge style option | system monitor tile style option"
   },
   {
     "term": "Ripple",
@@ -21049,13 +20902,6 @@
     "comment": "greeter advanced action"
   },
   {
-    "term": "Run the compositor's own config check every time a niri, Hyprland or Mango config is saved",
-    "translation": "",
-    "context": "Run the compositor's own config check every time a niri, Hyprland or Mango config is saved",
-    "reference": "",
-    "comment": "Dux Forge setting description"
-  },
-  {
     "term": "Run user templates",
     "translation": "",
     "context": "Run user templates",
@@ -21182,13 +21028,6 @@
     "comment": "Hyprland cursor warp option, follow the workspace change warp setting"
   },
   {
-    "term": "Same keys as %1",
-    "translation": "",
-    "context": "Same keys as %1",
-    "reference": "",
-    "comment": "Dux Forge key binding conflict, %1 lists the other bindings"
-  },
-  {
     "term": "Satellites",
     "translation": "",
     "context": "Satellites",
@@ -21215,13 +21054,6 @@
     "context": "Save & Start",
     "reference": "",
     "comment": "save and start hotspot action"
-  },
-  {
-    "term": "Save Extracted Theme",
-    "translation": "",
-    "context": "Save Extracted Theme",
-    "reference": "",
-    "comment": "extract theme save dialog title"
   },
   {
     "term": "Save Notepad File",
@@ -21389,7 +21221,7 @@
     "translation": "",
     "context": "Scale",
     "reference": "",
-    "comment": "noun, font scale slider and display scale setting label"
+    "comment": "noun, font scale slider and display scale setting label | wallpaper zoom scale slider"
   },
   {
     "term": "Scale battery level to charge limit",
@@ -21746,14 +21578,14 @@
     "translation": "",
     "context": "Secondary",
     "reference": "",
-    "comment": "button color option | color option | secondary color | surface border color | theme color role | tile color option | workspace color option"
+    "comment": "button color option | color option | secondary color | surface border color | tile color option | workspace color option"
   },
   {
     "term": "Secondary Container",
     "translation": "",
     "context": "Secondary Container",
     "reference": "",
-    "comment": "surface color option | theme color role | widget background color option | workspace color option"
+    "comment": "surface color option | widget background color option | workspace color option"
   },
   {
     "term": "Secondary time zone",
@@ -21861,13 +21693,6 @@
     "comment": "security key setting status"
   },
   {
-    "term": "Seed color",
-    "translation": "",
-    "context": "Seed color",
-    "reference": "",
-    "comment": "color picker title, the color the dynamic palette is built from"
-  },
-  {
     "term": "Segments",
     "translation": "",
     "context": "Segments",
@@ -21901,13 +21726,6 @@
     "context": "Select Application",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Select Custom Theme",
-    "translation": "",
-    "context": "Select Custom Theme",
-    "reference": "",
-    "comment": "custom theme file browser title"
   },
   {
     "term": "Select Dot Icon",
@@ -22313,14 +22131,14 @@
     "translation": "",
     "context": "Shaded",
     "reference": "",
-    "comment": "Dux Icons tile finish option, tiles shaded from lighter at the top to darker at the bottom"
+    "comment": "Beonux Icons tile finish option, tiles shaded from lighter at the top to darker at the bottom"
   },
   {
     "term": "Shaded + highlight",
     "translation": "",
     "context": "Shaded + highlight",
     "reference": "",
-    "comment": "Dux Icons tile finish option, shaded tiles with a lit rim"
+    "comment": "Beonux Icons tile finish option, shaded tiles with a lit rim"
   },
   {
     "term": "Shadow",
@@ -22587,13 +22405,6 @@
     "context": "Show Line Numbers",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Show Problems",
-    "translation": "",
-    "context": "Show Problems",
-    "reference": "",
-    "comment": "Dux Forge setting"
   },
   {
     "term": "Show QR Code",
@@ -23184,6 +22995,13 @@
     "comment": "Shuffle media playback"
   },
   {
+    "term": "Shut down",
+    "translation": "",
+    "context": "Shut down",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Shutdown",
     "translation": "",
     "context": "Shutdown",
@@ -23196,6 +23014,13 @@
     "context": "Sidebar background",
     "reference": "",
     "comment": "settings window option: whether the sidebar has its own surface"
+  },
+  {
+    "term": "Sign out",
+    "translation": "",
+    "context": "Sign out",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Signal",
@@ -23294,6 +23119,13 @@
     "context": "Slanted",
     "reference": "",
     "comment": "Album artwork shape"
+  },
+  {
+    "term": "Sleep",
+    "translation": "",
+    "context": "Sleep",
+    "reference": "",
+    "comment": "verb, power menu action"
   },
   {
     "term": "Sleeping",
@@ -23539,13 +23371,6 @@
     "context": "Source (optional)",
     "reference": "",
     "comment": "firewall rule field"
-  },
-  {
-    "term": "Source color",
-    "translation": "",
-    "context": "Source color",
-    "reference": "",
-    "comment": ""
   },
   {
     "term": "Source: %1",
@@ -23797,7 +23622,7 @@
     "translation": "",
     "context": "Standard",
     "reference": "",
-    "comment": "Dux Icons files and folders option, files and folders sit on the theme tile like every other icon | adjective, panel motion option and bar layout mode option | dark theme style option"
+    "comment": "Beonux Icons files and folders option, files and folders sit on the theme tile like every other icon | adjective, panel motion option and bar layout mode option | dark theme style option"
   },
   {
     "term": "Start",
@@ -23889,13 +23714,6 @@
     "context": "Starts up to 3x faster than 2.1 and uses up to 40% less memory and 35% less GPU memory.",
     "reference": "",
     "comment": "release highlight description"
-  },
-  {
-    "term": "Startup Behavior",
-    "translation": "",
-    "context": "Startup Behavior",
-    "reference": "",
-    "comment": "theme settings card title, what happens to the dynamic theme when DMS starts"
   },
   {
     "term": "Startup cache",
@@ -24171,13 +23989,6 @@
     "comment": "sunset time label, also time of day period name"
   },
   {
-    "term": "Support DMS",
-    "translation": "",
-    "context": "Support DMS",
-    "reference": "",
-    "comment": "about page hero button, opens the Ko-fi donation page"
-  },
-  {
     "term": "Suppress duplicates",
     "translation": "",
     "context": "Suppress duplicates",
@@ -24210,7 +24021,7 @@
     "translation": "",
     "context": "Surface",
     "reference": "",
-    "comment": "color option | shadow color option | surface color option | theme color role | widget background color option | workspace color option"
+    "comment": "color option | shadow color option | surface color option | widget background color option | workspace color option"
   },
   {
     "term": "Surface Border Color",
@@ -24252,7 +24063,7 @@
     "translation": "",
     "context": "Surface Variant",
     "reference": "",
-    "comment": "button color option | shadow color option | theme color role | tile color option"
+    "comment": "button color option | shadow color option | tile color option"
   },
   {
     "term": "Surface opacity",
@@ -24260,13 +24071,6 @@
     "context": "Surface opacity",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Surface tint",
-    "translation": "",
-    "context": "Surface tint",
-    "reference": "",
-    "comment": "theme setting, how much of the palette's hue backgrounds take"
   },
   {
     "term": "Surfaces",
@@ -24280,7 +24084,7 @@
     "translation": "",
     "context": "Suspend",
     "reference": "",
-    "comment": "verb, power menu action"
+    "comment": ""
   },
   {
     "term": "Suspend behavior",
@@ -24316,13 +24120,6 @@
     "context": "Swap",
     "reference": "",
     "comment": "swap memory label in system monitor"
-  },
-  {
-    "term": "Swatches show the seed color itself",
-    "translation": "",
-    "context": "Swatches show the seed color itself",
-    "reference": "",
-    "comment": "Material seed card status"
   },
   {
     "term": "Sway website",
@@ -24826,14 +24623,14 @@
     "translation": "",
     "context": "Tertiary",
     "reference": "",
-    "comment": "theme color role | workspace color option"
+    "comment": "workspace color option"
   },
   {
     "term": "Tertiary Container",
     "translation": "",
     "context": "Tertiary Container",
     "reference": "",
-    "comment": "surface color option | theme color role | widget background color option | workspace color option"
+    "comment": "surface color option | widget background color option | workspace color option"
   },
   {
     "term": "Test alert sound",
@@ -24913,13 +24710,6 @@
     "comment": ""
   },
   {
-    "term": "The %1 config is valid",
-    "translation": "",
-    "context": "The %1 config is valid",
-    "reference": "",
-    "comment": "Dux Forge panel status, %1 is niri, Hyprland or Mango"
-  },
-  {
     "term": "The %1 environment variable is not set or the socket is unavailable. Automated plugin management requires it.",
     "translation": "",
     "context": "The %1 environment variable is not set or the socket is unavailable. Automated plugin management requires it.",
@@ -24976,13 +24766,6 @@
     "comment": "theme apps backup note, %1 and %2 are config paths"
   },
   {
-    "term": "The check failed with exit code %1.",
-    "translation": "",
-    "context": "The check failed with exit code %1.",
-    "reference": "",
-    "comment": "Dux Forge status"
-  },
-  {
     "term": "The click that focuses a window does not reach the app",
     "translation": "",
     "context": "The click that focuses a window does not reach the app",
@@ -25032,6 +24815,13 @@
     "comment": ""
   },
   {
+    "term": "The highlighted marker shows the mean PM2.5 of the past 24 hours against the WHO guideline of 15 µg/m³ and its interim targets of 25, 37.5, 50 and 75 µg/m³.",
+    "translation": "",
+    "context": "The highlighted marker shows the mean PM2.5 of the past 24 hours against the WHO guideline of 15 µg/m³ and its interim targets of 25, 37.5, 50 and 75 µg/m³.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "The job queue of this printer is empty",
     "translation": "",
     "context": "The job queue of this printer is empty",
@@ -25044,13 +24834,6 @@
     "context": "The key also reaches the focused window",
     "reference": "",
     "comment": "keybind option tooltip, hyprland non-consuming flag"
-  },
-  {
-    "term": "The line changed since the check. Save to check it again.",
-    "translation": "",
-    "context": "The line changed since the check. Save to check it again.",
-    "reference": "",
-    "comment": "Dux Forge toast"
   },
   {
     "term": "The login screen follows your theme, wallpaper, widgets and behavior live. Only authentication changes need applying.",
@@ -25123,13 +24906,6 @@
     "comment": "Warning shown when a trusted VPN server certificate no longer matches"
   },
   {
-    "term": "The shell palette is built from this color. Shapes take their colors from that palette.",
-    "translation": "",
-    "context": "The shell palette is built from this color. Shapes take their colors from that palette.",
-    "reference": "",
-    "comment": "Material seed picker description"
-  },
-  {
     "term": "The state the app believes it is in",
     "translation": "",
     "context": "The state the app believes it is in",
@@ -25141,7 +24917,7 @@
     "translation": "",
     "context": "Theme",
     "reference": "",
-    "comment": "Dux Icons tile color option, tiles take the theme colors | battery settings: plain widget colors, like other bar widgets | battery settings: theme accent indicator colors"
+    "comment": "Beonux Icons tile color option, tiles take the theme colors | battery settings: plain widget colors, like other bar widgets | battery settings: theme accent indicator colors"
   },
   {
     "term": "Theme & colors",
@@ -25149,20 +24925,6 @@
     "context": "Theme & colors",
     "reference": "",
     "comment": "greeter settings link"
-  },
-  {
-    "term": "Theme Colors",
-    "translation": "",
-    "context": "Theme Colors",
-    "reference": "",
-    "comment": "Dux Forge panel section"
-  },
-  {
-    "term": "Theme color",
-    "translation": "",
-    "context": "Theme color",
-    "reference": "",
-    "comment": "Material wallpaper seed card"
   },
   {
     "term": "Theme color behind the collapsed island",
@@ -25184,13 +24946,6 @@
     "context": "Theme colors come from this display's wallpaper",
     "reference": "",
     "comment": "matugen source display dropdown description"
-  },
-  {
-    "term": "Theme extracted to: %1",
-    "translation": "",
-    "context": "Theme extracted to: %1",
-    "reference": "",
-    "comment": "extract theme success"
   },
   {
     "term": "Theme worker failed (%1)",
@@ -25218,7 +24973,7 @@
     "translation": "",
     "context": "Themed",
     "reference": "",
-    "comment": "Dux Icons app icon style option, every app icon is drawn in tones of the theme color"
+    "comment": "Beonux Icons app icon style option, every app icon is drawn in tones of the theme color"
   },
   {
     "term": "Themes",
@@ -25233,13 +24988,6 @@
     "context": "These add entries to the XDG autostart directory (%1)",
     "reference": "",
     "comment": "autostart note, %1 is a path"
-  },
-  {
-    "term": "They load with the next update check. Release notes are also published on GitHub.",
-    "translation": "",
-    "context": "They load with the next update check. Release notes are also published on GitHub.",
-    "reference": "",
-    "comment": "release notes empty state description"
   },
   {
     "term": "Thickness",
@@ -25298,13 +25046,6 @@
     "comment": "keybind editor notice for a hand-written screenshot bind with extra options"
   },
   {
-    "term": "This config uses the DMS colors, so they follow your wallpaper.",
-    "translation": "",
-    "context": "This config uses the DMS colors, so they follow your wallpaper.",
-    "reference": "",
-    "comment": "Dux Forge panel note"
-  },
-  {
     "term": "This connection is temporary and is lost on reboot.",
     "translation": "",
     "context": "This connection is temporary and is lost on reboot.",
@@ -25331,13 +25072,6 @@
     "context": "This display does not report VRR support",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "This file is not part of a config. Showing the last %1 config checked.",
-    "translation": "",
-    "context": "This file is not part of a config. Showing the last %1 config checked.",
-    "reference": "",
-    "comment": "Dux Forge panel hint, %1 is niri, Hyprland or Mango"
   },
   {
     "term": "This may take a few seconds",
@@ -25470,21 +25204,21 @@
     "translation": "",
     "context": "Tile color",
     "reference": "",
-    "comment": "Dux Icons setting, where the color of the tile behind each app icon comes from | control center tile color dropdown label"
+    "comment": "Beonux Icons setting, where the color of the tile behind each app icon comes from | control center tile color dropdown label"
   },
   {
     "term": "Tile finish",
     "translation": "",
     "context": "Tile finish",
     "reference": "",
-    "comment": "Dux Icons setting, how each icon tile is shaded and lit"
+    "comment": "Beonux Icons setting, how each icon tile is shaded and lit"
   },
   {
     "term": "Tile style",
     "translation": "",
     "context": "Tile style",
     "reference": "",
-    "comment": "Dux Icons setting, how strong the app's own color is on its tile"
+    "comment": "Beonux Icons setting, how strong the app's own color is on its tile"
   },
   {
     "term": "Tiled",
@@ -25582,7 +25316,7 @@
     "translation": "",
     "context": "Tinted",
     "reference": "",
-    "comment": "Dux Icons app icon style option, each app's own icon repainted in two tones of its tile color"
+    "comment": "Beonux Icons app icon style option, each app's own icon repainted in two tones of its tile color"
   },
   {
     "term": "Tinted cards and badges across the shell",
@@ -25757,7 +25491,7 @@
     "translation": "",
     "context": "Tonal",
     "reference": "",
-    "comment": "Dux Icons tile style option, a soft tone of the app's color"
+    "comment": "Beonux Icons tile style option, a soft tone of the app's color"
   },
   {
     "term": "Tonal Spot",
@@ -26145,6 +25879,20 @@
     "comment": "Plugin registry repository address"
   },
   {
+    "term": "US (AQI)",
+    "translation": "",
+    "context": "US (AQI)",
+    "reference": "",
+    "comment": "air quality index scale option"
+  },
+  {
+    "term": "US Air Quality Index. The highlighted marker shows the category: good, moderate, unhealthy for sensitive groups, unhealthy, very unhealthy, or hazardous.",
+    "translation": "",
+    "context": "US Air Quality Index. The highlighted marker shows the category: good, moderate, unhealthy for sensitive groups, unhealthy, very unhealthy, or hazardous.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "UV Index",
     "translation": "",
     "context": "UV Index",
@@ -26170,7 +25918,7 @@
     "translation": "",
     "context": "Undo",
     "reference": "",
-    "comment": "reinstall the plugin that was just uninstalled | screenshot markup, reverts the last edit"
+    "comment": "reinstall the plugin that was just uninstalled | revert last wallpaper position change | screenshot markup, reverts the last edit"
   },
   {
     "term": "Unfocused color",
@@ -26192,6 +25940,20 @@
     "context": "Ungrouped",
     "reference": "",
     "comment": "section header for desktop widgets without a group"
+  },
+  {
+    "term": "Unhealthy",
+    "translation": "",
+    "context": "Unhealthy",
+    "reference": "",
+    "comment": "air quality category"
+  },
+  {
+    "term": "Unhealthy for sensitive groups",
+    "translation": "",
+    "context": "Unhealthy for sensitive groups",
+    "reference": "",
+    "comment": "air quality category"
   },
   {
     "term": "Uninstall",
@@ -26290,13 +26052,6 @@
     "context": "Unknown Track",
     "reference": "",
     "comment": "island media face: fallback title"
-  },
-  {
-    "term": "Unknown value %1",
-    "translation": "",
-    "context": "Unknown value %1",
-    "reference": "",
-    "comment": "Dux Forge problem, %1 is the text from the config"
   },
   {
     "term": "Unlink",
@@ -26642,20 +26397,6 @@
     "comment": "chart legend: CPU or GPU utilization"
   },
   {
-    "term": "Use DMS Colors",
-    "translation": "",
-    "context": "Use DMS Colors",
-    "reference": "",
-    "comment": "Dux Forge panel button"
-  },
-  {
-    "term": "Use Dynamic",
-    "translation": "",
-    "context": "Use Dynamic",
-    "reference": "",
-    "comment": "switch the shell theme to the dynamic palette"
-  },
-  {
     "term": "Use IP Location",
     "translation": "",
     "context": "Use IP Location",
@@ -26815,20 +26556,6 @@
     "context": "Used",
     "reference": "",
     "comment": "disk space in use | memory in use"
-  },
-  {
-    "term": "Used %1 times",
-    "translation": "",
-    "context": "Used %1 times",
-    "reference": "",
-    "comment": "Dux Forge color editor"
-  },
-  {
-    "term": "Used once",
-    "translation": "",
-    "context": "Used once",
-    "reference": "",
-    "comment": "Dux Forge color editor"
   },
   {
     "term": "User",
@@ -27125,6 +26852,20 @@
     "comment": "process priority preset | quality level option"
   },
   {
+    "term": "Very poor",
+    "translation": "",
+    "context": "Very poor",
+    "reference": "",
+    "comment": "air quality category"
+  },
+  {
+    "term": "Very unhealthy",
+    "translation": "",
+    "context": "Very unhealthy",
+    "reference": "",
+    "comment": "air quality category"
+  },
+  {
     "term": "Vibrant",
     "translation": "",
     "context": "Vibrant",
@@ -27269,7 +27010,7 @@
     "translation": "",
     "context": "Vivid",
     "reference": "",
-    "comment": "Dux Icons tile style option, the app's color as strong as in its icon"
+    "comment": "Beonux Icons tile style option, the app's color as strong as in its icon"
   },
   {
     "term": "Volume",
@@ -27335,6 +27076,20 @@
     "comment": ""
   },
   {
+    "term": "WHO",
+    "translation": "",
+    "context": "WHO",
+    "reference": "",
+    "comment": "World Health Organization abbreviation"
+  },
+  {
+    "term": "WHO guideline",
+    "translation": "",
+    "context": "WHO guideline",
+    "reference": "",
+    "comment": "air quality scale option, the World Health Organization's PM2.5 guideline"
+  },
+  {
     "term": "Waiting",
     "translation": "",
     "context": "Waiting",
@@ -27353,7 +27108,7 @@
     "translation": "",
     "context": "Wallpaper",
     "reference": "",
-    "comment": "greeter settings link | island compact face: wallpaper picker label | theme category option"
+    "comment": "greeter settings link | island compact face: wallpaper picker label"
   },
   {
     "term": "Wallpaper & colors",
@@ -27375,13 +27130,6 @@
     "context": "Wallpaper layer",
     "reference": "",
     "comment": "settings card title for how the wallpaper surface is drawn"
-  },
-  {
-    "term": "Wallpaper processing failed",
-    "translation": "",
-    "context": "Wallpaper processing failed",
-    "reference": "",
-    "comment": "wallpaper processing error"
   },
   {
     "term": "Wallpaper processing failed - check wallpaper path",
@@ -27529,13 +27277,6 @@
     "context": "Which displays show the dock, popups, OSDs and wallpaper",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Which wallpaper color the palette is built from",
-    "translation": "",
-    "context": "Which wallpaper color the palette is built from",
-    "reference": "",
-    "comment": "matugen source color dropdown description"
   },
   {
     "term": "While download and upload are both under 1 KB/s",
@@ -27881,6 +27622,13 @@
     "comment": "workspace switcher fill gaps toggle description"
   },
   {
+    "term": "Within guideline",
+    "translation": "",
+    "context": "Within guideline",
+    "reference": "",
+    "comment": "WHO air quality category"
+  },
+  {
     "term": "Wobble damping",
     "translation": "",
     "context": "Wobble damping",
@@ -28019,6 +27767,13 @@
     "context": "Workspaces up to the count are always shown and can be opened",
     "reference": "",
     "comment": "workspace switcher minimum workspaces description on compositors with persistent workspaces"
+  },
+  {
+    "term": "Wrap around",
+    "translation": "",
+    "context": "Wrap around",
+    "reference": "",
+    "comment": "island settings: the island wraps around the camera notch and uses the space beside it"
   },
   {
     "term": "Wrap the app command. %command% is replaced with the actual executable",
@@ -28175,6 +27930,20 @@
     "comment": ""
   },
   {
+    "term": "Your config.toml overrides DMS cursor settings: %1",
+    "translation": "",
+    "context": "Your config.toml overrides DMS cursor settings: %1",
+    "reference": "",
+    "comment": "warning listing keys from Umbriel's config.toml that override DMS-generated cursor settings"
+  },
+  {
+    "term": "Your config.toml overrides DMS layout settings: %1",
+    "translation": "",
+    "context": "Your config.toml overrides DMS layout settings: %1",
+    "reference": "",
+    "comment": "warning listing keys from Umbriel's config.toml that override DMS-generated settings"
+  },
+  {
     "term": "Your greeter slot and any cache links to your home are removed. Administrator access may be required. Set up links them again.",
     "translation": "",
     "context": "Your greeter slot and any cache links to your home are removed. Administrator access may be required. Set up links them again.",
@@ -28257,6 +28026,13 @@
     "context": "attached",
     "reference": "",
     "comment": "multiplexer session state, a client is attached"
+  },
+  {
+    "term": "beonux-shell 0.0.1 — Dusk",
+    "translation": "",
+    "context": "beonux-shell 0.0.1 — Dusk",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "broken",

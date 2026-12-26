@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # First-login bootstrap for Beonux user environment:
-# seeds niri, dms, kitty, starship, fontconfig, gtk, and mise defaults if absent.
+# seeds niri, dms, kitty, yazi, starship, fontconfig, gtk, and mise defaults if absent.
 # It applies no one's dotfiles: a person who wants their own runs
 # `beonux-ctl dotfiles <repository>`.
 set -euo pipefail
@@ -27,6 +27,9 @@ mkdir -p \
 
 [ -f "${HOME}/.config/kitty/kitty.conf" ] || \
     install -Dm0644 /usr/share/beonux/kitty/kitty.conf "${HOME}/.config/kitty/kitty.conf"
+
+[ -f "${HOME}/.config/yazi/theme.toml" ] || \
+    install -Dm0644 /usr/share/beonux/yazi/theme.toml "${HOME}/.config/yazi/theme.toml"
 
 [ -f "${HOME}/.config/starship.toml" ] || \
     install -Dm0644 /usr/share/beonux/theme/starship.toml "${HOME}/.config/starship.toml"

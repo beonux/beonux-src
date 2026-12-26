@@ -5,9 +5,11 @@ import QtQuick
 import Quickshell
 
 Singleton {
-    readonly property bool isRtl: false
+    property var backend: null
 
-    function tr(term, context) {
-        return term;
+    readonly property bool isRtl: backend?.isRtl ?? false
+
+    function tr(term, context, isRealContext) {
+        return backend ? backend.tr(term, context, isRealContext) : term;
     }
 }

@@ -1088,7 +1088,7 @@
     ],
     "page": "notifications",
     "description": "Popups stay on your screen but are left out of screen shares and recordings",
-    "conditionKey": "isNiri"
+    "conditionKey": "isNiriOrUmbriel"
   },
   {
     "section": "notificationHistory",
@@ -1590,11 +1590,13 @@
       "style",
       "tile",
       "tiling",
+      "umbriel",
       "window",
       "windows"
     ],
     "page": "theme_surfaces",
-    "description": "Adds a compositor window rule so DMS windows such as Settings open floating"
+    "description": "Adds a compositor window rule so DMS windows such as Settings open floating",
+    "conditionKey": "windowRulesCapable"
   },
   {
     "section": "notificationOverlayEnabled",
@@ -3232,6 +3234,34 @@
     "parentLabel": "Bar"
   },
   {
+    "section": "islandHardwareNotch",
+    "label": "Camera notch",
+    "tabIndex": 3,
+    "category": "General",
+    "keywords": [
+      "apple",
+      "around",
+      "asahi",
+      "aurora",
+      "bar",
+      "below",
+      "camera",
+      "cutout",
+      "ears",
+      "general",
+      "island",
+      "macbook",
+      "notch",
+      "panel",
+      "statusbar",
+      "taskbar",
+      "topbar",
+      "wrap"
+    ],
+    "parentLabel": "Bar",
+    "conditionKey": "islandNotchDisplay"
+  },
+  {
     "section": "islandChargingPulse",
     "label": "Charging",
     "tabIndex": 3,
@@ -4037,6 +4067,38 @@
     ],
     "parentLabel": "Bar",
     "description": "Off keeps the bar hidden until turned back on or shown over IPC"
+  },
+  {
+    "section": "islandNotchBlend",
+    "label": "Match notch color",
+    "tabIndex": 3,
+    "category": "General",
+    "keywords": [
+      "bar",
+      "black",
+      "blend",
+      "blends",
+      "camera",
+      "color",
+      "colour",
+      "compact",
+      "fill",
+      "general",
+      "hue",
+      "island",
+      "macbook",
+      "match",
+      "notch",
+      "paints",
+      "panel",
+      "statusbar",
+      "taskbar",
+      "tint",
+      "topbar"
+    ],
+    "parentLabel": "Bar",
+    "description": "Paints the compact island black so it blends with the camera notch",
+    "conditionKey": "islandNotchWraps"
   },
   {
     "section": "barMaximizeDetection",
@@ -5854,7 +5916,8 @@
       "taskbar",
       "topbar"
     ],
-    "parentLabel": "Bar"
+    "parentLabel": "Bar",
+    "conditionKey": "frameDisabled"
   },
   {
     "section": "connectedPopoutsSatellites",
@@ -5877,7 +5940,7 @@
       "widgets"
     ],
     "parentLabel": "Bar",
-    "conditionKey": "islandEnabled"
+    "conditionKey": "islandUnframed"
   },
   {
     "section": "barCornerStyle",
@@ -6026,13 +6089,17 @@
       "bar",
       "border",
       "corner",
+      "follow",
       "frame",
+      "match",
       "panel",
       "radius",
       "rounding",
       "statusbar",
+      "strength",
       "taskbar",
-      "topbar"
+      "topbar",
+      "window"
     ],
     "parentLabel": "Bar",
     "icon": "border_outer",
@@ -6420,6 +6487,32 @@
     "conditionKey": "islandEnabled"
   },
   {
+    "section": "frameRounding",
+    "label": "Override frame radius",
+    "tabIndex": 6,
+    "category": "Appearance",
+    "keywords": [
+      "appearance",
+      "bar",
+      "border",
+      "corner",
+      "follow",
+      "frame",
+      "match",
+      "override",
+      "panel",
+      "radius",
+      "rounding",
+      "statusbar",
+      "strength",
+      "taskbar",
+      "topbar",
+      "window"
+    ],
+    "parentLabel": "Bar",
+    "conditionKey": "frameEnabled"
+  },
+  {
     "section": "islandPalette",
     "label": "Palette",
     "tabIndex": 6,
@@ -6528,27 +6621,6 @@
     ],
     "parentLabel": "Bar",
     "conditionKey": "islandEnabled"
-  },
-  {
-    "section": "frameRounding",
-    "label": "Radius",
-    "tabIndex": 6,
-    "category": "Appearance",
-    "keywords": [
-      "appearance",
-      "bar",
-      "border",
-      "corner",
-      "frame",
-      "panel",
-      "radius",
-      "rounding",
-      "statusbar",
-      "taskbar",
-      "topbar"
-    ],
-    "parentLabel": "Bar",
-    "conditionKey": "frameEnabled"
   },
   {
     "section": "islandSatellites",
@@ -7252,6 +7324,7 @@
       "applications",
       "dankisland",
       "default",
+      "dock",
       "drawer",
       "full",
       "island",
@@ -7506,6 +7579,7 @@
       "applications",
       "dankisland",
       "default",
+      "dock",
       "drawer",
       "full",
       "island",
@@ -14272,7 +14346,7 @@
       "integrations",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandBehavior",
@@ -14315,7 +14389,7 @@
       "variant"
     ],
     "description": "Styles outside of Default use more GPU",
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandBlurProportional",
@@ -14337,7 +14411,7 @@
       "transparent"
     ],
     "description": "More transparent areas get less blur",
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandDragCenterWindow",
@@ -14363,7 +14437,7 @@
       "windows"
     ],
     "description": "A tiled or fullscreen window dragged into floating centers on the cursor",
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandBlurAcrylicClarity",
@@ -14378,7 +14452,7 @@
       "integrations",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandScrollingColumnWidth",
@@ -14393,7 +14467,7 @@
       "system",
       "width"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandScrollingDirection",
@@ -14407,7 +14481,7 @@
       "scrolling",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandScrollingFollowFocus",
@@ -14425,7 +14499,7 @@
       "scrolling",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandDwindleForceSplit",
@@ -14441,7 +14515,7 @@
       "split",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandLayoutBarXrayEnabled",
@@ -14509,7 +14583,7 @@
       "single",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandLayoutGapsMode",
@@ -14526,7 +14600,7 @@
       "system",
       "unmanaged"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "mangoLayoutGapsMode",
@@ -14561,7 +14635,7 @@
     "descriptionArgs": [
       "MangoWC"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isMango"
   },
   {
     "section": "niriLayoutGapsMode",
@@ -14593,7 +14667,39 @@
     "descriptionArgs": [
       "niri"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isNiri"
+  },
+  {
+    "section": "umbrielLayoutGapsMode",
+    "label": "Gaps",
+    "tabIndex": 37,
+    "category": "System & integrations",
+    "keywords": [
+      "auto",
+      "config",
+      "follows",
+      "gap",
+      "gaps",
+      "integrations",
+      "keeps",
+      "margin",
+      "margins",
+      "override",
+      "padding",
+      "panel",
+      "spacing",
+      "statusbar",
+      "system",
+      "taskbar",
+      "topbar",
+      "umbriel",
+      "unmanaged"
+    ],
+    "description": "Auto follows bar spacing, Off keeps your %1 config",
+    "descriptionArgs": [
+      "Umbriel"
+    ],
+    "conditionKey": "isUmbriel"
   },
   {
     "section": "hyprlandGlowEnabled",
@@ -14608,7 +14714,7 @@
       "range",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandGlowRenderPower",
@@ -14623,7 +14729,7 @@
       "render_power",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandGroupbarDisableWhenOnly",
@@ -14641,7 +14747,7 @@
       "system",
       "window"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandLayoutGapsOverride",
@@ -14657,7 +14763,7 @@
       "override",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "mangoLayoutGapsOverride",
@@ -14677,7 +14783,7 @@
       "override",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isMango"
   },
   {
     "section": "hyprlandBlurAuroraIntensity",
@@ -14692,7 +14798,7 @@
       "intensity",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandBlurHazeIntensity",
@@ -14708,7 +14814,7 @@
       "sheen",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandBlurHazeIridescence",
@@ -14724,7 +14830,7 @@
       "iridescence",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandExitWindowRetainsFullscreen",
@@ -14743,7 +14849,7 @@
       "retain",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandLayout",
@@ -14806,6 +14912,25 @@
     "conditionKey": "isNiri"
   },
   {
+    "section": "umbrielLayout",
+    "label": "Layout overrides",
+    "tabIndex": 37,
+    "category": "System & integrations",
+    "keywords": [
+      "border",
+      "gaps",
+      "integrations",
+      "layout",
+      "overrides",
+      "radius",
+      "system",
+      "umbriel",
+      "window"
+    ],
+    "icon": "layers",
+    "conditionKey": "isUmbriel"
+  },
+  {
     "section": "hyprlandMasterOrientation",
     "label": "Master position",
     "tabIndex": 37,
@@ -14818,7 +14943,7 @@
       "position",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandMasterSize",
@@ -14834,7 +14959,7 @@
       "size",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandGroupbarMiddleClickClose",
@@ -14851,7 +14976,7 @@
       "middle",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandMotionBlurEnabled",
@@ -14873,7 +14998,7 @@
       "system"
     ],
     "description": "More samples look smoother and cost more GPU",
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandMasterNewStatus",
@@ -14891,7 +15016,7 @@
       "window",
       "windows"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandMasterNewOnTop",
@@ -14908,7 +15033,7 @@
       "top",
       "windows"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "compositorNotifications",
@@ -14944,7 +15069,7 @@
       "override",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "mangoLayoutGapsOutOverride",
@@ -14965,7 +15090,7 @@
       "override",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isMango"
   },
   {
     "section": "hyprlandLayoutBorderSizeEnabled",
@@ -14981,7 +15106,7 @@
       "size",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "mangoLayoutBorderSizeEnabled",
@@ -14999,7 +15124,7 @@
       "size",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isMango"
   },
   {
     "section": "niriLayoutBorderSizeEnabled",
@@ -15015,7 +15140,23 @@
       "size",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isNiri"
+  },
+  {
+    "section": "umbrielLayoutBorderSizeEnabled",
+    "label": "Override border size",
+    "tabIndex": 37,
+    "category": "System & integrations",
+    "keywords": [
+      "border",
+      "focus-ring",
+      "integrations",
+      "override",
+      "size",
+      "system",
+      "umbriel"
+    ],
+    "conditionKey": "isUmbriel"
   },
   {
     "section": "hyprlandDwindlePreserveSplit",
@@ -15036,7 +15177,7 @@
       "system"
     ],
     "description": "Split direction stays fixed when the container resizes",
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandBlurRippleStrength",
@@ -15052,7 +15193,7 @@
       "strength",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandBlurWaterStrength",
@@ -15068,7 +15209,7 @@
       "system",
       "water"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandResizeOnBorder",
@@ -15087,7 +15228,7 @@
       "resize",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "showConfigReloadToast",
@@ -15104,7 +15245,7 @@
       "system",
       "toast"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isNiriOrMango"
   },
   {
     "section": "hyprlandDwindleSmartSplit",
@@ -15125,7 +15266,7 @@
       "window"
     ],
     "description": "Split direction follows the cursor position in the window",
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandBlurAuroraSpeed",
@@ -15141,7 +15282,7 @@
       "speed",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandBlurDropsSpeed",
@@ -15164,7 +15305,7 @@
       "transition"
     ],
     "description": "0 stops the animation and saves GPU",
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandBlurHeatShimmerSpeed",
@@ -15188,7 +15329,7 @@
       "transition"
     ],
     "description": "0 stops the animation and saves GPU",
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandBellSound",
@@ -15205,7 +15346,7 @@
       "sound",
       "system"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandTilingLayout",
@@ -15241,7 +15382,7 @@
       "text_padding",
       "title"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "niriLayoutTransparentBackdrop",
@@ -15299,7 +15440,22 @@
       "system",
       "window"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isNiri"
+  },
+  {
+    "section": "umbrielLayoutGapsOverride",
+    "label": "Window gaps",
+    "tabIndex": 37,
+    "category": "System & integrations",
+    "keywords": [
+      "gaps",
+      "integrations",
+      "override",
+      "system",
+      "umbriel",
+      "window"
+    ],
+    "conditionKey": "isUmbriel"
   },
   {
     "section": "hyprlandGroupbar",
@@ -15332,7 +15488,7 @@
       "transparency",
       "window"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandWobbleDamping",
@@ -15347,7 +15503,7 @@
       "system",
       "wobble"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandWobbleMass",
@@ -15363,7 +15519,7 @@
       "weight",
       "wobble"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandWobbleMesh",
@@ -15386,7 +15542,7 @@
       "wobble"
     ],
     "description": "Higher values flex more smoothly and cost more GPU",
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandWobbleStiffness",
@@ -15401,7 +15557,7 @@
       "system",
       "wobble"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandWobbleEnabled",
@@ -15417,7 +15573,7 @@
       "wobble",
       "wobbly"
     ],
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandWorkspaceBackAndForth",
@@ -15441,7 +15597,7 @@
       "workspace_back_and_forth"
     ],
     "description": "Switching to the current workspace returns to the previous one",
-    "conditionKey": "layoutCapable"
+    "conditionKey": "isHyprland"
   },
   {
     "section": "hyprlandLayoutXrayEnabled",
@@ -16371,7 +16527,7 @@
     ],
     "parentLabel": "Input",
     "description": "Flat turns acceleration off. Adaptive speeds the pointer up as you move faster.",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "touchpadAccelProfile",
@@ -16394,7 +16550,7 @@
     ],
     "parentLabel": "Input",
     "description": "Flat turns acceleration off. Adaptive speeds the pointer up as you move faster.",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "touchpadClickMethod",
@@ -16409,7 +16565,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "touchpadDisableWhileTyping",
@@ -16426,7 +16582,7 @@
       "while"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "touchpadDisableOnExternalMouse",
@@ -16456,7 +16612,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "focusFollowsMouse",
@@ -16492,7 +16648,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "niriTabletLeftHanded",
@@ -16575,7 +16731,7 @@
       "touchscreen"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "mouseMiddleEmulation",
@@ -16607,7 +16763,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "niriFocusFollowsMouseOutputsOnly",
@@ -16683,7 +16839,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "touchpadNaturalScroll",
@@ -16700,7 +16856,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "touchpadPinchSensitivity",
@@ -16734,7 +16890,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "touchpadAccelSpeed",
@@ -16751,7 +16907,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "mouseScrollMethod",
@@ -16766,7 +16922,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "touchpadScrollMethod",
@@ -16781,7 +16937,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "mouseScrollFactor",
@@ -16797,7 +16953,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "touchpadScrollFactor",
@@ -16813,7 +16969,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "hyprlandSwallowFocusClick",
@@ -16887,7 +17043,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "touchpadTapToClick",
@@ -16902,7 +17058,7 @@
       "touchpad"
     ],
     "parentLabel": "Input",
-    "conditionKey": "pointerCapable"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "touchpadSettings",
@@ -17524,7 +17680,7 @@
     "conditionKey": "matugenAvailable"
   },
   {
-    "section": "terminalOpacity",
+    "section": "terminalOpacityEnabled",
     "label": "Opacity",
     "tabIndex": 50,
     "category": "App theming",
@@ -17542,6 +17698,30 @@
       "transparency"
     ],
     "parentLabel": "Appearance"
+  },
+  {
+    "section": "terminalOpacityOverride",
+    "label": "Override",
+    "tabIndex": 50,
+    "category": "App theming",
+    "keywords": [
+      "alacritty",
+      "app",
+      "appearance",
+      "background",
+      "foot",
+      "ghostty",
+      "interface",
+      "kitty",
+      "opacity",
+      "override",
+      "style",
+      "terminal",
+      "theming",
+      "transparency"
+    ],
+    "parentLabel": "Appearance",
+    "description": "Opacity"
   },
   {
     "section": "applications",
@@ -21433,6 +21613,29 @@
     "parentLabel": "Appearance"
   },
   {
+    "section": "wallpaperPosition",
+    "label": "Scale",
+    "tabIndex": 71,
+    "category": "Wallpapers",
+    "keywords": [
+      "align",
+      "appearance",
+      "background",
+      "bg",
+      "center",
+      "crop",
+      "desktop",
+      "image",
+      "offset",
+      "picture",
+      "position",
+      "scale",
+      "wallpapers",
+      "zoom"
+    ],
+    "parentLabel": "Appearance"
+  },
+  {
     "section": "perModeWallpaper",
     "label": "Separate light and dark",
     "tabIndex": 71,
@@ -21777,11 +21980,12 @@
       "opt out",
       "restore",
       "system",
+      "umbriel",
       "unmanage"
     ],
     "parentLabel": "System & integrations",
     "icon": "description",
-    "conditionKey": "isHyprlandOrNiri"
+    "conditionKey": "includesCapable"
   },
   {
     "section": "configProfilePicker",
@@ -23148,6 +23352,8 @@
       "hexagon",
       "icon",
       "icons",
+      "none",
+      "original",
       "plate",
       "rounded",
       "shape",
@@ -23359,7 +23565,7 @@
       "touch"
     ],
     "parentLabel": "Appearance",
-    "conditionKey": "isHyprland"
+    "conditionKey": "isHyprlandOrUmbriel"
   },
   {
     "section": "cursorHideWhenTyping",
@@ -23374,7 +23580,7 @@
       "typing"
     ],
     "parentLabel": "Appearance",
-    "conditionKey": "isHyprlandOrNiri"
+    "conditionKey": "isNiriOrHyprlandOrUmbriel"
   },
   {
     "section": "cursorSize",

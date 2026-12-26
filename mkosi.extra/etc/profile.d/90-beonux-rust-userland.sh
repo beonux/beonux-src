@@ -5,7 +5,7 @@ export TERMINAL="kitty"
 
 case "$-" in
     *i*)
-        command -v eza >/dev/null 2>&1 && alias ls='eza --icons=auto' ll='eza -la --icons=auto' la='eza -a --icons=auto' lt='eza --tree --icons=auto'
+        command -v eza >/dev/null 2>&1 && alias ls='eza' ll='eza -la' la='eza -a' lt='eza --tree'
         command -v bat >/dev/null 2>&1 && alias cat='bat --paging=never'
         command -v rg >/dev/null 2>&1 && alias grep='rg'
         command -v fd >/dev/null 2>&1 && alias find='fd'

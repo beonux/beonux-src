@@ -48,6 +48,7 @@ required_files=(
     "mkosi.extra/etc/ntpd-rs/ntp.toml"
     "mkosi.extra/usr/share/beonux/niri/config.kdl"
     "mkosi.extra/usr/share/beonux/kitty/kitty.conf"
+    "mkosi.extra/usr/share/beonux/yazi/theme.toml"
     "mkosi.extra/usr/share/beonux/theme/kitty-beonux.conf"
     "mkosi.extra/usr/share/beonux/theme/starship.toml"
     "mkosi.extra/usr/share/beonux/mise/config.toml"

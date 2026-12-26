@@ -111,7 +111,7 @@ RegistryBrowserWindow {
     }
 
     function themePreviewUrl(theme) {
-        const base = "https://raw.githubusercontent.com/sebastienrousseau/beonux-shell/feat/v0.0.1/theme/" + (theme.sourceDir || theme.id) + "/";
+        const base = "https://raw.githubusercontent.com/beonux/beonux-shell/feat/v0.0.1/theme/" + (theme.sourceDir || theme.id) + "/";
         const variants = theme.variants || null;
         if (!variants)
             return base + "preview.svg";

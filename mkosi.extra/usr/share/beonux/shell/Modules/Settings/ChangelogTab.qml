@@ -37,7 +37,7 @@ Item {
                         iconName: "open_in_new"
                         backgroundColor: SettingsMetrics.controlSurface
                         textColor: Theme.surfaceText
-                        onClicked: Qt.openUrlExternally("https://github.com/sebastienrousseau/beonux-shell/releases")
+                        onClicked: Qt.openUrlExternally("https://github.com/beonux/beonux-shell/releases")
                     }
                 }
 

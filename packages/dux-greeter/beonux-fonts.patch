@@ -1,28 +1,39 @@
 --- a/dux-qml-common/DCommon/Common/Fonts.qml
 +++ b/dux-qml-common/DCommon/Common/Fonts.qml
-@@ -5,14 +5,12 @@
+@@ -5,14 +5,10 @@ import QtQuick
  import Quickshell
  
  Singleton {
 -    readonly property string sans: googleSansFont.name || "Google Sans Flex"
 -    readonly property string mono: firaCodeFont.name || "Fira Code"
-+    readonly property string sans: "Beonux Sans"
-+    readonly property string mono: "Beonux Sans Mono"
-     readonly property string icons: materialSymbolsFont.name || "DCommon Material Symbols Rounded"
-     readonly property string nerd: firaCodeFont.name || "FiraCode Nerd Font"
+-    readonly property string icons: materialSymbolsFont.name || "DCommon Material Symbols Rounded"
+-    readonly property string nerd: firaCodeFont.name || "FiraCode Nerd Font"
 -    readonly property string display: dmSerifDisplayFont.name || "DM Serif Display"
 -    readonly property string notable: notableFont.name || "Notable"
 -    readonly property string gochiHand: gochiHandFont.name || "Gochi Hand"
 -    readonly property var bundledFamilies: [display, notable, gochiHand]
++    readonly property string sans: "Beonux Sans"
++    readonly property string mono: "Beonux Sans Mono"
 +    readonly property string display: sans
 +    readonly property var bundledFamilies: [sans, mono]
      readonly property string system: Qt.application.font.family
      readonly property string systemMono: "monospace"
  
-@@ -57,36 +55,8 @@
-     }
+@@ -47,7 +43,7 @@ Singleton {
  
-     FontLoader {
+     function selectableFamilies(defaultFamily) {
+         const bundled = bundledFamilies.filter(f => f !== defaultFamily);
+-        const installed = Qt.fontFamilies().filter(f => !f.startsWith(".") && f !== defaultFamily && f !== icons && !bundled.includes(f));
++        const installed = Qt.fontFamilies().filter(f => !f.startsWith(".") && f !== defaultFamily && !bundled.includes(f));
+         installed.sort();
+         return bundled.concat(installed);
+     }
+@@ -55,42 +51,4 @@ Singleton {
+     FontMetrics {
+         id: metrics
+     }
+-
+-    FontLoader {
 -        id: googleSansFont
 -        source: Qt.resolvedUrl("../assets/fonts/google-sans-flex/GoogleSansFlex.ttf")
 -    }
@@ -36,8 +47,8 @@
 -    }
 -
 -    FontLoader {
-         id: firaCodeFont
-         source: Qt.resolvedUrl("../assets/fonts/nerd-fonts/FiraCodeNerdFont-Regular.ttf")
+-        id: firaCodeFont
+-        source: Qt.resolvedUrl("../assets/fonts/nerd-fonts/FiraCodeNerdFont-Regular.ttf")
 -    }
 -
 -    FontLoader {
@@ -53,12 +64,16 @@
 -    FontLoader {
 -        id: gochiHandFont
 -        source: Qt.resolvedUrl("../assets/fonts/gochi-hand/GochiHand-Regular.ttf")
-     }
- 
-     FontLoader {
+-    }
+-
+-    FontLoader {
+-        id: materialSymbolsFont
+-        source: Qt.resolvedUrl("../assets/fonts/material-design-icons/variablefont/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf")
+-    }
+ }
 --- a/dux-qml-common/DCommon/Common/Style.qml
 +++ b/dux-qml-common/DCommon/Common/Style.qml
-@@ -297,7 +297,7 @@
+@@ -297,7 +297,7 @@ Singleton {
      readonly property real fontSizeXXLarge: theme?.fontSizeXXLarge ?? 28
      readonly property real fontSizeDisplay: theme?.fontSizeDisplay ?? 36
      readonly property real fontSizeDisplayLarge: theme?.fontSizeDisplayLarge ?? 57
@@ -69,7 +84,7 @@
      readonly property real iconSizeMedium: theme?.iconSizeMedium ?? 20
 --- a/dux-qml-common/DCommon/Common/settings/SharedSettingsSpec.js
 +++ b/dux-qml-common/DCommon/Common/settings/SharedSettingsSpec.js
-@@ -197,13 +197,13 @@
+@@ -197,13 +197,13 @@ var SPEC = {
          def: true
      },
      fontFamily: {
@@ -86,3 +101,510 @@
      },
      fontWeight: {
          def: 400
+--- a/dux-qml-common/DCommon/Widgets/DIcon.qml
++++ b/dux-qml-common/DCommon/Widgets/DIcon.qml
+@@ -1,141 +1,35 @@
+ import QtQuick
++import Qt5Compat.GraphicalEffects
++import "Symbols.js" as Symbols
+ import qs.DCommon.Common
+ 
++// A Beonux drawing by name, in one colour. A name without a drawing shows a puzzle piece.
+ Item {
+     id: root
+ 
+-    property alias name: icon.text
+-    property alias size: icon.font.pixelSize
+-    property alias color: icon.color
++    property string name: ""
++    property int size: Math.round(Style.fontSizeMedium)
++    property color color: Style.surfaceText
++    property bool smoothTransform: false
++    // Accepted from plugins written for the icon font; the drawings have one weight.
+     property bool filled: false
+     property real fill: filled ? 1.0 : 0.0
+-    property int grade: Style.isLightMode ? 0 : -25
+-    property int weight: filled ? 500 : 400
+-    property bool smoothTransform: false
++    property int grade: 0
++    property int weight: 400
+ 
+-    property real _shownFill: fill
+-    property int _shownWeight: weight
+-    property bool _ready: false
+-    property Loader _incoming: null
++    implicitWidth: size
++    implicitHeight: size
+ 
+-    implicitWidth: Math.round(size)
+-    implicitHeight: Math.round(size)
+-
+-    // Qt rendering keeps the font's fractional baseline, which leaves the glyph off its em center by this much
+-    function emCenterShift() {
+-        return height / 2 + size / 2 - icon.baselineOffset;
+-    }
+-
+-    onFillChanged: retarget()
+-    onWeightChanged: retarget()
+-
+-    function retarget() {
+-        if (!_ready || !visible || Style.reduceMotion) {
+-            settle();
+-            return;
+-        }
+-        if (fill === _shownFill && weight === _shownWeight) {
+-            settle();
+-            return;
+-        }
+-        if (!_incoming)
+-            _incoming = incomingComponent.createObject(root);
+-        _incoming.fadeIn();
+-    }
+-
+-    function settle() {
+-        _incoming?.stopFade();
+-        _shownFill = fill;
+-        _shownWeight = weight;
+-        if (!_incoming)
+-            return;
+-        icon.opacity = 1;
+-        _incoming.active = false;
+-    }
+-
+-    Component.onCompleted: {
+-        _shownFill = fill;
+-        _shownWeight = weight;
+-        _ready = true;
+-    }
+-
+-    DIconGlyph {
+-        id: icon
+-
+-        anchors.fill: parent
+-
+-        font.pixelSize: Math.round(Style.fontSizeMedium)
+-        font.weight: root._shownWeight
+-        color: Style.surfaceText
+-        renderType: root.smoothTransform ? Text.QtRendering : Text.NativeRendering
+-
+-        font.variableAxes: {
+-            "FILL": root._shownFill,
+-            "GRAD": root.grade,
+-            "opsz": 24,
+-            "wght": root._shownWeight
+-        }
+-    }
+-
+-    Component {
+-        id: incomingComponent
+-
+-        Loader {
+-            id: incoming
+-
+-            function fadeIn() {
+-                active = true;
+-                crossfade.restart();
+-            }
+-
+-            function stopFade() {
+-                crossfade.stop();
+-            }
+-
+-            anchors.fill: parent
+-            active: false
+-            opacity: 0
+-
+-            sourceComponent: DIconGlyph {
+-                text: icon.text
+-                font.pixelSize: icon.font.pixelSize
+-                font.weight: root.weight
+-                color: icon.color
+-                renderType: icon.renderType
+-
+-                font.variableAxes: {
+-                    "FILL": root.fill,
+-                    "GRAD": root.grade,
+-                    "opsz": 24,
+-                    "wght": root.weight
+-                }
+-            }
+-
+-            // In parallel: an outlined glyph under a fully faded-in filled one fills its cut-outs.
+-            ParallelAnimation {
+-                id: crossfade
+-
+-                NumberAnimation {
+-                    target: incoming
+-                    property: "opacity"
+-                    from: 0
+-                    to: 1
+-                    duration: Style.expressiveDurations.expressiveFastEffects
+-                    easing.type: Easing.BezierSpline
+-                    easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
+-                }
+-                NumberAnimation {
+-                    target: icon
+-                    property: "opacity"
+-                    from: 1
+-                    to: 0
+-                    duration: Style.expressiveDurations.expressiveFastEffects
+-                    easing.type: Easing.BezierSpline
+-                    easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
+-                }
+-
+-                onFinished: root.settle()
+-            }
++    Image {
++        anchors.centerIn: parent
++        width: root.size
++        height: width
++        sourceSize: Qt.size(width, height)
++        source: Symbols.path(root.name) || (root.name ? Symbols.path("extension") : "")
++        layer.enabled: status === Image.Ready
++        layer.smooth: root.smoothTransform
++        layer.effect: ColorOverlay {
++            color: root.color
+         }
+     }
+ }
+--- a/dux-qml-common/DCommon/Widgets/DIconGlyph.qml
++++ b/dux-qml-common/DCommon/Widgets/DIconGlyph.qml
+@@ -1,26 +0,0 @@
+-import QtQuick
+-import qs.DCommon.Common
+-
+-Text {
+-    font.family: Fonts.icons
+-    font.hintingPreference: Font.PreferNoHinting
+-    textFormat: Text.PlainText
+-    wrapMode: Text.WordWrap
+-    elide: Text.ElideRight
+-    verticalAlignment: Text.AlignVCenter
+-    horizontalAlignment: Text.AlignHCenter
+-    renderTypeQuality: {
+-        switch (Style.textRenderQuality) {
+-        case Style.TextRenderQuality.Low:
+-            return Text.LowRenderTypeQuality;
+-        case Style.TextRenderQuality.Normal:
+-            return Text.NormalRenderTypeQuality;
+-        case Style.TextRenderQuality.High:
+-            return Text.HighRenderTypeQuality;
+-        case Style.TextRenderQuality.VeryHigh:
+-            return Text.VeryHighRenderTypeQuality;
+-        default:
+-            return Text.DefaultRenderTypeQuality;
+-        }
+-    }
+-}
+--- a/dux-qml-common/DCommon/Widgets/DIconPicker.qml
++++ b/dux-qml-common/DCommon/Widgets/DIconPicker.qml
+@@ -35,10 +35,6 @@ Rectangle {
+     }
+ 
+     property var iconCategories: [
+-        {
+-            "name": I18n.tr("Numbers"),
+-            "icons": ["looks_one", "looks_two", "looks_3", "looks_4", "looks_5", "looks_6", "filter_1", "filter_2", "filter_3", "filter_4", "filter_5", "filter_6", "filter_7", "filter_8", "filter_9", "filter_9_plus", "plus_one", "exposure_plus_1", "exposure_plus_2"]
+-        },
+         {
+             "name": I18n.tr("Workspace"),
+             "icons": ["work", "laptop", "desktop_windows", "folder", "view_module", "dashboard", "apps", "grid_view"]
+--- a/dux-qml-common/DCommon/Widgets/DNFIcon.qml
++++ b/dux-qml-common/DCommon/Widgets/DNFIcon.qml
+@@ -1,163 +1,94 @@
+ import QtQuick
+ import qs.DCommon.Common
+ 
++// A Beonux drawing for a kind of file, or for the sun and moon.
+ Item {
+     id: root
+ 
+     property string name: ""
+     property int size: Style.fontSizeMedium
+-    property alias color: icon.color
++    property color color: Style.surfaceText
+     property bool smoothTransform: false
+ 
+     width: size
+     height: size
+-    visible: text.length > 0
++    visible: name.length > 0
+ 
+-    // This is for file browser, particularly - might want another map later for app IDs
+-    readonly property var iconMap: ({
+-            // --- Distribution logos ---
+-            "debian": "\u{f08da}",
+-            "arch": "\u{f08c7}",
+-            "archcraft": "\u{f345}",
+-            "guix": "\u{f325}",
+-            "fedora": "\u{f08db}",
+-            "freebsd": "\u{f08e0}",
+-            "nixos": "\u{f1105}",
+-            "ubuntu": "\u{f0548}",
+-            "linuxmint": "\u{f30e}",
+-            "gentoo": "\u{f08e8}",
+-            "endeavouros": "\u{f322}",
+-            "manjaro": "\u{f160a}",
+-            "opensuse": "\u{f314}",
+-            "artix": "\u{f31f}",
+-            "void": "\u{f32e}",
+-
+-            // --- special types ---
+-            "folder": "\u{F024B}",
+-            "file": "\u{F0214}",
+-
+-            // --- special filenames (no extension) ---
+-            "docker": "\u{F0868}",
+-            "makefile": "\u{F09EE}",
+-            "license": "\u{F09EE}",
+-            "readme": "\u{F0354}",
+-
+-            // --- programming languages ---
+-            "rs": "\u{F1617}",
+-            "dart": "\u{e798}",
+-            "go": "\u{F07D3}",
+-            "py": "\u{F0320}",
+-            "js": "\u{F031E}",
+-            "jsx": "\u{F031E}",
+-            "ts": "\u{F06E6}",
+-            "tsx": "\u{F06E6}",
+-            "java": "\u{F0B37}",
+-            "c": "\u{F0671}",
+-            "cpp": "\u{F0672}",
+-            "cxx": "\u{F0672}",
+-            "h": "\u{F0672}",
+-            "hpp": "\u{F0672}",
+-            "cs": "\u{F031B}",
+-            "html": "\u{e60e}",
+-            "htm": "\u{e60e}",
+-            "css": "\u{E6b8}",
+-            "scss": "\u{F031C}",
+-            "less": "\u{F031C}",
+-            "md": "\u{F0354}",
+-            "markdown": "\u{F0354}",
+-            "json": "\u{eb0f}",
+-            "jsonc": "\u{eb0f}",
+-            "yaml": "\u{e8eb}",
+-            "yml": "\u{e8eb}",
+-            "xml": "\u{F09EE}",
+-            "sql": "\u{f1c0}",
+-
+-            // --- scripts / shells ---
+-            "sh": "\u{f0bc1}",
+-            "bash": "\u{f0bc1}",
+-            "zsh": "\u{f0bc1}",
+-            "fish": "\u{f0bc1}",
+-            "ps1": "\u{f0bc1}",
+-            "bat": "\u{f0bc1}",
+-
+-            // --- data / config ---
+-            "toml": "\u{e6b2}",
+-            "ini": "\u{F09EE}",
+-            "conf": "\u{F09EE}",
+-            "cfg": "\u{F09EE}",
+-            "csv": "\u{eefc}",
+-            "tsv": "\u{F021C}",
+-
+-            // --- docs / office ---
+-            "pdf": "\u{F0226}",
+-            "doc": "\u{F09EE}",
+-            "docx": "\u{F09EE}",
+-            "rtf": "\u{F09EE}",
+-            "ppt": "\u{F09EE}",
+-            "pptx": "\u{F09EE}",
+-            "log": "\u{F09EE}",
+-            "xls": "\u{F021C}",
+-            "xlsx": "\u{F021C}",
+-
+-            // --- images ---
+-            "ico": "\u{F021F}",
+-
+-            // --- audio / video ---
+-            "mp3": "\u{e638}",
+-            "wav": "\u{e638}",
+-            "flac": "\u{e638}",
+-            "ogg": "\u{e638}",
+-            "mp4": "\u{f0567}",
+-            "mkv": "\u{f0567}",
+-            "webm": "\u{f0567}",
+-            "mov": "\u{f0567}",
+-
+-            // --- archives / packages ---
+-            "zip": "\u{e6aa}",
+-            "tar": "\u{f003c}",
+-            "gz": "\u{f003c}",
+-            "bz2": "\u{f003c}",
+-            "7z": "\u{f003c}",
+-
+-            // --- containers / infra / cloud ---
+-            "dockerfile": "\u{F0868}",
+-            "yml.k8s": "\u{F09EE}",
+-            "yaml.k8s": "\u{F09EE}",
+-            "tf": "\u{F09EE}",
+-            "tfvars": "\u{F09EE}",
+-            "sunrise": "\u{F059C}",
+-            "sunset": "\u{F059B}",
+-            "moon_new": "\u{F0F64}",
+-            "moon_waxing_crescent": "\u{F0F67}",
+-            "moon_first_quarter": "\u{F0F61}",
+-            "moon_waxing_gibbous": "\u{F0F68}",
+-            "moon_full": "\u{F0F62}",
+-            "moon_waning_gibbous": "\u{F0F66}",
+-            "moon_last_quarter": "\u{F0F63}",
+-            "moon_waning_crescent": "\u{F0F65}"
++    readonly property var kinds: ({
++            "rs": "code",
++            "dart": "code",
++            "go": "code",
++            "py": "code",
++            "js": "code",
++            "jsx": "code",
++            "ts": "code",
++            "tsx": "code",
++            "java": "code",
++            "c": "code",
++            "cpp": "code",
++            "cxx": "code",
++            "h": "code",
++            "hpp": "code",
++            "cs": "code",
++            "html": "code",
++            "htm": "code",
++            "css": "code",
++            "scss": "code",
++            "less": "code",
++            "json": "code",
++            "jsonc": "code",
++            "xml": "code",
++            "makefile": "code",
++            "yaml": "settings",
++            "yml": "settings",
++            "toml": "settings",
++            "ini": "settings",
++            "conf": "settings",
++            "cfg": "settings",
++            "tf": "settings",
++            "tfvars": "settings",
++            "sh": "terminal",
++            "bash": "terminal",
++            "zsh": "terminal",
++            "fish": "terminal",
++            "ps1": "terminal",
++            "bat": "terminal",
++            "sql": "storage",
++            "csv": "view_module",
++            "tsv": "view_module",
++            "xls": "view_module",
++            "xlsx": "view_module",
++            "ico": "image",
++            "mp3": "music_note",
++            "wav": "music_note",
++            "flac": "music_note",
++            "ogg": "music_note",
++            "mp4": "movie",
++            "mkv": "movie",
++            "webm": "movie",
++            "mov": "movie",
++            "zip": "folder_zip",
++            "tar": "folder_zip",
++            "gz": "folder_zip",
++            "bz2": "folder_zip",
++            "7z": "folder_zip",
++            "docker": "deployed_code",
++            "dockerfile": "deployed_code",
++            "folder": "folder"
+         })
+-
+-    readonly property string text: iconMap[name] || iconMap["file"] || ""
++    readonly property bool sky: name === "sunrise" || name === "sunset" || name.startsWith("moon_")
+ 
+     function getIconForFile(fileName) {
+-        const lowerName = fileName.toLowerCase();
+-        if (lowerName.startsWith("dockerfile")) {
++        if (fileName.toLowerCase().startsWith("dockerfile"))
+             return "docker";
+-        }
+-        const ext = fileName.split('.').pop();
+-        return ext || "";
++        return fileName.split('.').pop() || "";
+     }
+ 
+-    StyledText {
+-        id: icon
+-
++    DIcon {
+         anchors.centerIn: parent
+-
+-        font.family: Fonts.nerd
+-        font.pixelSize: root.size
+-        color: Style.surfaceText
+-        text: root.text
+-        antialiasing: true
+-        renderType: root.smoothTransform ? Text.QtRendering : resolvedRenderType
++        name: root.sky ? root.name : root.kinds[root.name] ?? "description"
++        size: root.size
++        color: root.color
++        smoothTransform: root.smoothTransform
+     }
+ }
+--- a/dux-qml-common/DCommon/Widgets/DToggle.qml
++++ b/dux-qml-common/DCommon/Widgets/DToggle.qml
+@@ -212,7 +212,6 @@ FocusScope {
+             DIcon {
+                 anchors.centerIn: parent
+                 anchors.alignWhenCentered: false
+-                anchors.verticalCenterOffset: emCenterShift()
+                 smoothTransform: true
+                 name: toggle.thumbIcon
+                 size: Style.iconSizeSmall
+--- a/dux-qml-common/DCommon/Widgets/SystemLogo.qml
++++ b/dux-qml-common/DCommon/Widgets/SystemLogo.qml
+@@ -14,8 +14,6 @@ Item {
+ 
+     readonly property bool hasColorOverride: colorOverride !== ""
+ 
+-    property bool useNerdFont: false
+-    property string nerdFontIcon: ""
+     property string themeLogo: ""
+     property real visualCenterDrop: 0
+     readonly property real visualCenterLift: Math.round(height * visualCenterDrop * Screen.devicePixelRatio) / Screen.devicePixelRatio
+@@ -25,7 +23,6 @@ Item {
+         anchors.fill: parent
+         anchors.topMargin: -root.visualCenterLift
+         anchors.bottomMargin: root.visualCenterLift
+-        visible: !root.useNerdFont
+         source: Paths.themeIconUrl(root.themeLogo)
+         backer.sourceSize: {
+             const size = root.loadScale > 1 ? Paths.iconSourceSize(iconImage.source, iconImage.actualSize, Screen.devicePixelRatio, root.loadScale) : Paths.iconLoadSize(iconImage.source, iconImage.actualSize, Screen.devicePixelRatio);
+@@ -45,16 +42,6 @@ Item {
+         }
+     }
+ 
+-    DNFIcon {
+-        id: nfIcon
+-        anchors.centerIn: parent
+-        visible: root.useNerdFont
+-        name: root.nerdFontIcon
+-        size: Math.min(root.width, root.height)
+-        smoothTransform: root.loadScale > 1
+-        color: hasColorOverride ? colorOverride : Style.surfaceText
+-    }
+-
+     Component.onCompleted: {
+         Proc.runCommand(null, ["sh", "-c", ". /etc/os-release && echo $ID"], (output, exitCode) => {
+             if (!root || exitCode !== 0 || !output)
+@@ -62,14 +49,6 @@ Item {
+             const distroId = output.trim();
+             if (!distroId)
+                 return;
+-            const supportedDistroNFs = ["debian", "arch", "archcraft", "fedora", "freebsd", "nixos", "ubuntu", "linuxmint", "guix", "gentoo", "endeavouros", "manjaro", "opensuse", "void"];
+-            if (supportedDistroNFs.includes(distroId)) {
+-                if (!root)
+-                    return;
+-                root.useNerdFont = true;
+-                root.nerdFontIcon = distroId;
+-                return;
+-            }
+             if (distroId === "aerynos") {
+                 // The triangle fills its canvas edge to edge, so its centre sits below the canvas centre.
+                 root.visualCenterDrop = 0.144;

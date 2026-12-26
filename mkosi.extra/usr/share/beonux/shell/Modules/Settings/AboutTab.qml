@@ -16,7 +16,7 @@ Item {
     LayoutMirroring.childrenInherit: true
 
     readonly property string assetsDir: "file://" + Theme.shellDir + "/assets/"
-    readonly property string githubUrl: "https://github.com/sebastienrousseau/beonux-shell"
+    readonly property string githubUrl: "https://github.com/beonux/beonux-shell"
     readonly property string kofiUrl: "https://github.com/sebastienrousseau/beonux"
     readonly property string discordUrl: "https://github.com/sebastienrousseau/beonux/discussions"
     readonly property string redditUrl: "https://github.com/sebastienrousseau/beonux/issues"

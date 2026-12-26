@@ -33,7 +33,7 @@ class TestFonts(unittest.TestCase):
         self.assertIn("beonux-fonts", packages)
         recipe = (ROOT / "packages/beonux-fonts/PKGBUILD").read_text(encoding="utf-8")
         self.assertIn("conflicts=('adwaita-fonts')", recipe)
-        self.assertEqual({p for p in packages if p.startswith(("noto-", "inter-", "ttf-jetbrains"))}, set())
+        self.assertEqual({p for p in packages if p.startswith(("noto-", "inter-", "ttf-", "otf-"))}, set())
         self.assertFalse((ROOT / "mkosi.extra/usr/share/fonts").exists())
 
     def test_the_login_screen_uses_beonux_fonts(self):
@@ -41,7 +41,20 @@ class TestFonts(unittest.TestCase):
         recipe = (ROOT / "packages/dux-greeter/PKGBUILD").read_text(encoding="utf-8")
         patch = (ROOT / "packages/dux-greeter/beonux-fonts.patch").read_bytes()
         self.assertIn(hashlib.sha256(patch).hexdigest(), recipe)
-        self.assertIn("rm -r dux-qml-common/DCommon/assets/fonts/{google-sans-flex,dm-serif-display,notable,gochi-hand}", recipe)
+        self.assertRegex(recipe, r"(?m)^    rm -r dux-qml-common/DCommon/assets/fonts$")
+        self.assertRegex(recipe, r"(?m)^_shell=[0-9a-f]{40}$")
+        self.assertNotRegex(patch.decode(), r"(?m)^\+.*(FontLoader|Nerd Font|Material Symbols)")
+
+    def test_no_symbol_font_is_left(self):
+        """kitty's own symbol font is removed, and no terminal tool asks for its characters."""
+        self.assertIn("    /usr/lib/kitty/fonts/SymbolsNerdFontMono-Regular.ttf\n", (ROOT / "mkosi.conf").read_text(encoding="utf-8"))
+        extra = ROOT / "mkosi.extra"
+        fonts = {path.name for ending in ("ttf", "otf", "woff2") for path in extra.rglob(f"*.{ending}")}
+        self.assertEqual({name for name in fonts if not name.lower().startswith("beonux")}, set())
+        self.assertNotIn("--icons", (extra / "etc/profile.d/90-beonux-rust-userland.sh").read_text(encoding="utf-8"))
+        theme = (extra / "usr/share/beonux/yazi/theme.toml").read_text(encoding="utf-8")
+        for rule in ("globs = []", "dirs  = []", "files = []", "exts  = []", "conds = []"):
+            self.assertIn(rule, theme)
 
 
 if __name__ == "__main__":

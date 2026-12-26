@@ -264,5 +264,17 @@ class TestLoginScreen(unittest.TestCase):
             self.assertIn('command = "dux-greeter --command niri"\n', f.read())
 
 
+class TestCodeName(unittest.TestCase):
+    """Test suite `TestCodeName`."""
+
+    def test_the_system_and_the_shell_share_one_code_name(self):
+        """os-release names the release the way its format asks, and the shell shows the same name."""
+        with open(os.path.join(ROOT, "mkosi.postinst"), encoding="utf-8") as f:
+            system = f.read()
+        self.assertIn('VERSION="${IMAGE_VERSION:-0.0.1} (Prodigy)"\nVERSION_CODENAME=prodigy\n', system)
+        with open(os.path.join(ROOT, "mkosi.extra/usr/share/beonux/shell/CODENAME"), encoding="utf-8") as f:
+            self.assertEqual(f.read().strip(), "Prodigy")
+
+
 if __name__ == "__main__":
     unittest.main()
