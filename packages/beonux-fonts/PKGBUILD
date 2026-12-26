@@ -2,26 +2,24 @@
 pkgname=beonux-fonts
 pkgver=0.0.1
 pkgrel=1
-pkgdesc="Beonux Sans for other writing systems, symbols and emoji"
+pkgdesc="Beonux Sans, its terminal cut, and fonts for other languages, symbols and emoji"
 arch=('any')
-url="https://github.com/beonux/beonux-src/blob/main/docs/TYPOGRAPHY.md"
+url="https://github.com/beonux/beonux-fonts"
 license=('OFL-1.1')
-provides=('ttf-font' 'emoji-font')
-makedepends=('git' 'python')
-_tool=fonttools-4.69.1-py3-none-any.whl
-source=("https://files.pythonhosted.org/packages/43/ef/3575cacafe63d7d78b639e815bb3637cd0a66c6365efc5aed636a92cdb12/fonttools-4.69.1-py3-none-any.whl")
-noextract=("$_tool")
-sha256sums=('20e9dfac71694d9eeae48bb53c877bdf43b914794d69a769940728a1929cc835')
+# GTK and Plymouth require adwaita-fonts. Beonux Sans takes its place.
+provides=('ttf-font' 'emoji-font' 'adwaita-fonts')
+conflicts=('adwaita-fonts')
+makedepends=('git' 'make')
+_fonts=ad3216e74958889ef588dd7522894449d8c0e78a
+source=("fonts::git+https://github.com/beonux/beonux-fonts.git#commit=${_fonts}")
+sha256sums=('SKIP')
 
-build() {
-    # The designs are pinned by digest in script-fonts.tsv. The tool runs from its checked archive.
-    local script="$startdir/../../scripts/build-script-fonts.py"
-    PYTHONPATH="$srcdir/$_tool" python3 "$script" fetch "$srcdir/designs"
-    PYTHONPATH="$srcdir/$_tool" python3 "$script" build "$srcdir/designs" "$srcdir/fonts"
+prepare() {
+    cd "$srcdir/fonts"
+    test "$(git rev-parse HEAD)" = "$_fonts"
+    (cd fonts && sha256sum --quiet -c SHA256SUMS)
 }
 
 package() {
-    install -Dm644 -t "$pkgdir/usr/share/fonts/beonux-sans-languages" "$srcdir"/fonts/*.ttf
-    install -Dm644 "$startdir/../../mkosi.extra/usr/share/licenses/beonux-sans-languages/OFL.txt" \
-        "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+    make -C "$srcdir/fonts" install DESTDIR="$pkgdir"
 }

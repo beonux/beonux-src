@@ -47,7 +47,7 @@ Item {
             width: parent.width
             text: I18n.tr("No media found.", "Media player empty state when no player is running")
             color: root.inkColor
-            fontToken: DCommon.Fonts.gochiHand
+            fontToken: DCommon.Fonts.display
             font.pixelSize: root.textSize
             horizontalAlignment: Text.AlignHCenter
         }

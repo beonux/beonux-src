@@ -1,0 +1,88 @@
+--- a/dux-qml-common/DCommon/Common/Fonts.qml
++++ b/dux-qml-common/DCommon/Common/Fonts.qml
+@@ -5,14 +5,12 @@
+ import Quickshell
+ 
+ Singleton {
+-    readonly property string sans: googleSansFont.name || "Google Sans Flex"
+-    readonly property string mono: firaCodeFont.name || "Fira Code"
++    readonly property string sans: "Beonux Sans"
++    readonly property string mono: "Beonux Sans Mono"
+     readonly property string icons: materialSymbolsFont.name || "DCommon Material Symbols Rounded"
+     readonly property string nerd: firaCodeFont.name || "FiraCode Nerd Font"
+-    readonly property string display: dmSerifDisplayFont.name || "DM Serif Display"
+-    readonly property string notable: notableFont.name || "Notable"
+-    readonly property string gochiHand: gochiHandFont.name || "Gochi Hand"
+-    readonly property var bundledFamilies: [display, notable, gochiHand]
++    readonly property string display: sans
++    readonly property var bundledFamilies: [sans, mono]
+     readonly property string system: Qt.application.font.family
+     readonly property string systemMono: "monospace"
+ 
+@@ -57,36 +55,8 @@
+     }
+ 
+     FontLoader {
+-        id: googleSansFont
+-        source: Qt.resolvedUrl("../assets/fonts/google-sans-flex/GoogleSansFlex.ttf")
+-    }
+-
+-    Instantiator {
+-        model: [100, 200, 300, 500, 600, 700, 800, 900]
+-        delegate: FontLoader {
+-            required property int modelData
+-            source: Qt.resolvedUrl(`../assets/fonts/google-sans-flex/GoogleSansFlex-${modelData}.ttf`)
+-        }
+-    }
+-
+-    FontLoader {
+         id: firaCodeFont
+         source: Qt.resolvedUrl("../assets/fonts/nerd-fonts/FiraCodeNerdFont-Regular.ttf")
+-    }
+-
+-    FontLoader {
+-        id: dmSerifDisplayFont
+-        source: Qt.resolvedUrl("../assets/fonts/dm-serif-display/DMSerifDisplay-Regular.ttf")
+-    }
+-
+-    FontLoader {
+-        id: notableFont
+-        source: Qt.resolvedUrl("../assets/fonts/notable/Notable-Regular.ttf")
+-    }
+-
+-    FontLoader {
+-        id: gochiHandFont
+-        source: Qt.resolvedUrl("../assets/fonts/gochi-hand/GochiHand-Regular.ttf")
+     }
+ 
+     FontLoader {
+--- a/dux-qml-common/DCommon/Common/Style.qml
++++ b/dux-qml-common/DCommon/Common/Style.qml
+@@ -297,7 +297,7 @@
+     readonly property real fontSizeXXLarge: theme?.fontSizeXXLarge ?? 28
+     readonly property real fontSizeDisplay: theme?.fontSizeDisplay ?? 36
+     readonly property real fontSizeDisplayLarge: theme?.fontSizeDisplayLarge ?? 57
+-    readonly property string defaultFontFamily: theme?.defaultFontFamily ?? "Google Sans Flex"
++    readonly property string defaultFontFamily: theme?.defaultFontFamily ?? "Beonux Sans"
+     readonly property real iconSize: theme?.iconSize ?? 24
+     readonly property real iconSizeSmall: theme?.iconSizeSmall ?? 16
+     readonly property real iconSizeMedium: theme?.iconSizeMedium ?? 20
+--- a/dux-qml-common/DCommon/Common/settings/SharedSettingsSpec.js
++++ b/dux-qml-common/DCommon/Common/settings/SharedSettingsSpec.js
+@@ -197,13 +197,13 @@
+         def: true
+     },
+     fontFamily: {
+-        def: "Google Sans Flex"
++        def: "Beonux Sans"
+     },
+     monoFontFamily: {
+-        def: "Fira Code"
++        def: "Beonux Sans Mono"
+     },
+     displayFontFamily: {
+-        def: "DM Serif Display"
++        def: "Beonux Sans"
+     },
+     fontWeight: {
+         def: 400

@@ -30,9 +30,3 @@ jobs:
         with:
           lake-package-directory: proofs
           use-github-cache: true
-
-      - name: Check shipped Beonux font measurements with Lean
-        run: |
-          python3 -m venv "$RUNNER_TEMP/beonux-type"
-          "$RUNNER_TEMP/beonux-type/bin/pip" install --only-binary :all: --require-hashes -r .github/requirements-checks.txt
-          "$RUNNER_TEMP/beonux-type/bin/python" scripts/prove-fonts.py

@@ -7,16 +7,25 @@ pkgdesc="Material 3 greetd login greeter from Dux Labs for Wayland compositors"
 arch=('x86_64')
 url="https://github.com/duxlabs-dev/dux-greeter"
 license=('MIT')
-depends=('greetd' 'quickshell' 'niri')
-makedepends=('git' 'go')
+depends=('greetd' 'quickshell' 'niri' 'beonux-fonts')
+makedepends=('git' 'go' 'patch')
 _commit=afa12bf298d96fce4d3111aa435167534d0220a1
-source=("${pkgname}::git+https://github.com/duxlabs-dev/dux-greeter.git#commit=${_commit}")
-sha256sums=('SKIP')
+source=("${pkgname}::git+https://github.com/duxlabs-dev/dux-greeter.git#commit=${_commit}"
+        "beonux-fonts.patch")
+sha256sums=('SKIP'
+            '82c19e922d07ece52e107d1dff6a5dd24003d76f250b65f49925bd2243baf6d2')
 
-build() {
+prepare() {
     cd "${srcdir}/${pkgname}"
     test "$(git rev-parse HEAD)" = "$_commit"
     git submodule update --init --recursive
+    # The login screen uses the installed Beonux fonts, so the bundled typefaces stay out.
+    patch -p1 -i "${srcdir}/beonux-fonts.patch"
+    rm -r dux-qml-common/DCommon/assets/fonts/{google-sans-flex,dm-serif-display,notable,gochi-hand}
+}
+
+build() {
+    cd "${srcdir}/${pkgname}"
     export CGO_CPPFLAGS="${CPPFLAGS:-}"
     export CGO_CFLAGS="${CFLAGS:-}"
     export CGO_CXXFLAGS="${CXXFLAGS:-}"

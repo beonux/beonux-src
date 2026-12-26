@@ -218,7 +218,7 @@ class TestBeonuxGenerators(unittest.TestCase):
         with open(os.path.join(ROOT, "mkosi.extra/usr/share/beonux/shell/Common/Theme.qml"), encoding="utf-8") as f:
             theme_qml = f.read()
         self.assertIn('defaultFontFamily: "Beonux Sans"', theme_qml)
-        self.assertIn('defaultMonoFontFamily: "JetBrains Mono"', theme_qml)
+        self.assertIn('defaultMonoFontFamily: "Beonux Sans Mono"', theme_qml)
         self.assertIn('defaultDisplayFontFamily: defaultFontFamily', theme_qml)
         self.assertIn("osdHeight: 36", theme_qml)
         self.assertIn("osdLevelWidth: 220", theme_qml)

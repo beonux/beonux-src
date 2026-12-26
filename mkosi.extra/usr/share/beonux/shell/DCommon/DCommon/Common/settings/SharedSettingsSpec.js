@@ -200,7 +200,7 @@ var SPEC = {
         def: "Beonux Sans"
     },
     monoFontFamily: {
-        def: "Fira Code"
+        def: "Beonux Sans Mono"
     },
     displayFontFamily: {
         def: "Beonux Sans"

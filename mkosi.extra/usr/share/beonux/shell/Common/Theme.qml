@@ -27,7 +27,7 @@ Singleton {
     readonly property string stateDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.GenericCacheLocation).toString()) + "/dms"
     readonly property bool envDisableMatugen: Quickshell.env("DMS_DISABLE_MATUGEN") === "1" || Quickshell.env("DMS_DISABLE_MATUGEN") === "true"
     readonly property string defaultFontFamily: "Beonux Sans"
-    readonly property string defaultMonoFontFamily: "JetBrains Mono"
+    readonly property string defaultMonoFontFamily: "Beonux Sans Mono"
     readonly property string defaultDisplayFontFamily: defaultFontFamily
     readonly property FontLoader systemFace: FontLoader {
         source: Qt.resolvedUrl("../assets/fonts/beonux-sans/beonux-sans.ttf")
@@ -35,8 +35,8 @@ Singleton {
     readonly property FontLoader italicFace: FontLoader {
         source: Qt.resolvedUrl("../assets/fonts/beonux-sans/beonux-sans-italic.ttf")
     }
-    readonly property FontLoader brandFace: FontLoader {
-        source: Qt.resolvedUrl("../assets/fonts/beonux-edition/beonux-edition.ttf")
+    readonly property FontLoader monoFace: FontLoader {
+        source: Qt.resolvedUrl("../assets/fonts/beonux-sans-mono/BeonuxSansMono-Regular.ttf")
     }
 
     readonly property real popupDistance: {
