@@ -197,13 +197,13 @@ var SPEC = {
         def: true
     },
     fontFamily: {
-        def: "Google Sans Flex"
+        def: "Beonux Sans"
     },
     monoFontFamily: {
         def: "Fira Code"
     },
     displayFontFamily: {
-        def: "DM Serif Display"
+        def: "Beonux Sans"
     },
     fontWeight: {
         def: 400

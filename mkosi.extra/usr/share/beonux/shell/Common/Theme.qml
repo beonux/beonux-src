@@ -26,9 +26,18 @@ Singleton {
 
     readonly property string stateDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.GenericCacheLocation).toString()) + "/dms"
     readonly property bool envDisableMatugen: Quickshell.env("DMS_DISABLE_MATUGEN") === "1" || Quickshell.env("DMS_DISABLE_MATUGEN") === "true"
-    readonly property string defaultFontFamily: "Inter"
+    readonly property string defaultFontFamily: "Beonux Sans"
     readonly property string defaultMonoFontFamily: "JetBrains Mono"
-    readonly property string defaultDisplayFontFamily: "beonux Display"
+    readonly property string defaultDisplayFontFamily: defaultFontFamily
+    readonly property FontLoader systemFace: FontLoader {
+        source: Qt.resolvedUrl("../assets/fonts/beonux-sans/beonux-sans.ttf")
+    }
+    readonly property FontLoader italicFace: FontLoader {
+        source: Qt.resolvedUrl("../assets/fonts/beonux-sans/beonux-sans-italic.ttf")
+    }
+    readonly property FontLoader brandFace: FontLoader {
+        source: Qt.resolvedUrl("../assets/fonts/beonux-edition/beonux-edition.ttf")
+    }
 
     readonly property real popupDistance: {
         if (typeof SettingsData === "undefined")
@@ -1235,10 +1244,10 @@ Singleton {
     readonly property real groupedListInnerRadius: innerRadius("xs")
     readonly property real groupedListOuterRadius: cornerRadiusL
 
-    property string fontFamily: typeof SettingsData !== "undefined" ? resolvedFontFamily(SettingsData.fontFamily) : DCommon.Fonts.sans
+    property string fontFamily: typeof SettingsData !== "undefined" ? resolvedFontFamily(SettingsData.fontFamily) : resolvedFontFamily(defaultFontFamily)
 
     property string monoFontFamily: typeof SettingsData !== "undefined" ? resolvedMonoFontFamily(SettingsData.monoFontFamily) : DCommon.Fonts.mono
-    property string displayFontFamily: typeof SettingsData !== "undefined" ? resolvedDisplayFontFamily(SettingsData.displayFontFamily) : DCommon.Fonts.display
+    property string displayFontFamily: typeof SettingsData !== "undefined" ? resolvedDisplayFontFamily(SettingsData.displayFontFamily) : resolvedDisplayFontFamily(defaultDisplayFontFamily)
     readonly property string passwordMaskCharacter: DCommon.Style.passwordMaskCharacter
 
     readonly property var fontChoices: [
@@ -1256,8 +1265,8 @@ Singleton {
             })))
 
     function resolvedFontFamily(family) {
-        if (family === defaultFontFamily)
-            return DCommon.Fonts.sans;
+        if (!family || family === defaultFontFamily)
+            return systemFace.name || defaultFontFamily;
         return family;
     }
 
@@ -1268,8 +1277,8 @@ Singleton {
     }
 
     function resolvedDisplayFontFamily(family) {
-        if (family === defaultDisplayFontFamily)
-            return DCommon.Fonts.display;
+        if (!family || family === defaultDisplayFontFamily)
+            return resolvedFontFamily(defaultFontFamily);
         return family;
     }
 

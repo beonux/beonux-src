@@ -100,6 +100,8 @@ Item {
                     NumericText {
                         required property int index
                         text: line.cells[index] ?? ""
+                        font.family: root.fontSize <= Theme.fontSizeSmall ? DenseType.caption : Theme.fontFamily
+                        font.features: ({ "tnum": 1 })
                         color: stack.color
                         font.pixelSize: root.fontSize
                     }
@@ -148,6 +150,7 @@ Item {
             visible: timeBlock.zoneText.length > 0
             width: root.vertical ? root.availableWidth : implicitWidth
             text: timeBlock.zoneText
+            font.family: DenseType.caption
             color: Theme.surfaceVariantText
             font.pixelSize: Math.round(root.fontSize * 0.75)
             horizontalAlignment: root.vertical ? Text.AlignHCenter : Text.AlignLeft

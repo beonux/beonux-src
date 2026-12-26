@@ -8,3 +8,4 @@ import BeonuxProofs.PowerMode
 import BeonuxProofs.Version
 import BeonuxProofs.Security
 import BeonuxProofs.I18n
+import BeonuxProofs.Typography

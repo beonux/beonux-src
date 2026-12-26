@@ -7,7 +7,7 @@
 ## 1. Naming, Licensing & Identity
 
 - **Icon System Name:** **Beonux Symbols** (monoline symbolic icons) and **Beonux Ceramic** (dimensional app icons). All artwork is 100% original and MIT-licenced.
-- **Typography:** **Inter Display** for large headings (tight tracking `-0.025em`), **Inter** for UI chrome (`10.5pt`, tabular numerals in the bar), and **JetBrainsMono Nerd Font** for terminals and editors.
+- **Typography:** [**Beonux Sans**](TYPOGRAPHY.md) for editorial headings (tracking `-0.02em`), **Beonux Sans** for UI chrome (`10.5pt`, tabular numerals in the bar), and **JetBrainsMono Nerd Font** for terminals and editors.
 - **Window Chrome:** `niri` runs with `prefer-no-csd`. Beonux never copies macOS traffic-light buttons; window focus is communicated through a clean `1.5px` translucent focus ring, `14px` corners, and soft elevation shadows.
 
 ---

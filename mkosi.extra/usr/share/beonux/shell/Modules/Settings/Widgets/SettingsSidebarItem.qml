@@ -152,6 +152,7 @@ Rectangle {
         StyledText {
             width: parent.width
             text: root.title
+            font.family: DenseType.compact
             font.pixelSize: Theme.fontSizeMedium
             font.weight: Theme.fontWeightMedium
             color: root.active ? Theme.onSelectedContainer : Theme.surfaceText
@@ -162,6 +163,7 @@ Rectangle {
         StyledText {
             width: parent.width
             text: root.hint
+            font.family: DenseType.caption
             font.pixelSize: Theme.fontSizeSmall
             color: root.active ? Theme.onSelectedContainer : Theme.surfaceVariantText
             wrapMode: Text.WordWrap

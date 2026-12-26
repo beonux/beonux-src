@@ -72,3 +72,7 @@ release-image:
 
 release-bundle:
 	@bash scripts/sign-release-bundle.sh "$(VERSION)" "$(V3_OUTPUT)" "$(ZEN_OUTPUT)" "$(OUTPUT)"
+
+.PHONY: prove-fonts
+prove-fonts:
+	@python3 scripts/prove-fonts.py

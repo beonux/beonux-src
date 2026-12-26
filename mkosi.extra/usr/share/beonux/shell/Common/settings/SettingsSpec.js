@@ -47,6 +47,12 @@ var SETTINGS_WINDOW_SIDEBAR_TONES = ["one", "two"];
 var DARK_SURFACE_STYLES = ["standard", "black"];
 
 var LOCAL_SPEC = {
+    fontFamily: {
+        def: "Beonux Sans"
+    },
+    displayFontFamily: {
+        def: "Beonux Sans"
+    },
     dockConfigs: {
         def: [Object.assign(DockConfig.create("dock", "Dock"), {
             iconSize: 44, bottomGap: 12, smartAutoHide: false,

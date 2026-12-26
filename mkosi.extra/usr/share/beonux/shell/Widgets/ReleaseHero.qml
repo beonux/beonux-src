@@ -15,7 +15,7 @@ DShapeHero {
     }
     readonly property real titleBaseSize: Theme.fontSizeDisplayLarge * 0.8
     readonly property real lockupWidth: availableWidth - bear.width - Theme.spacingL
-    readonly property real titleSize: titleBaseSize * Math.min(1, lockupWidth / Math.max(1, titleMetrics.width))
+    readonly property real titleSize: titleBaseSize * Math.min(1, lockupWidth / Math.max(1, titleMetrics.width + root.titleBaseSize * 0.25 + versionMetrics.width))
 
     width: parent?.width ?? 0
     accentSize: titleBaseSize * 2
@@ -23,8 +23,16 @@ DShapeHero {
 
     StyledTextMetrics {
         id: titleMetrics
-        text: "beonux " + root.version
-        font.family: "beonux Display"
+        text: "beonux"
+        font.family: Theme.brandFace.name || "beonux Display"
+        font.pixelSize: root.titleBaseSize
+        font.weight: Theme.fontWeightBold
+    }
+
+    StyledTextMetrics {
+        id: versionMetrics
+        text: root.version
+        font.family: Theme.displayFontFamily
         font.pixelSize: root.titleBaseSize
         font.weight: Theme.fontWeightBold
     }
@@ -49,7 +57,7 @@ DShapeHero {
 
                 StyledText {
                     text: "beonux"
-                    font.family: "beonux Display"
+                    font.family: Theme.brandFace.name || "beonux Display"
                     font.pixelSize: root.titleSize
                     font.weight: Theme.fontWeightBold
                     color: root.contentColor
@@ -57,7 +65,7 @@ DShapeHero {
 
                 StyledText {
                     text: root.version
-                    font.family: "beonux Display"
+                    font.family: Theme.displayFontFamily
                     font.pixelSize: root.titleSize
                     font.weight: Theme.fontWeightBold
                     color: root.accentColor

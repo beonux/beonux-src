@@ -60,7 +60,7 @@ AbstractButton {
             anchors.bottomMargin: 14
             anchors.horizontalCenter: parent.horizontalCenter
             text: root.text
-            font.family: "Inter"
+            font.family: "Beonux Sans"
             font.pixelSize: 15
             font.weight: Font.DemiBold
             color: root.tones.surfaceText

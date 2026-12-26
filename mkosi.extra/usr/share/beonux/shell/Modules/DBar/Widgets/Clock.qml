@@ -136,6 +136,8 @@ BasePill {
                     Layout.alignment: isTime ? Qt.AlignRight : Qt.AlignLeft
                     Layout.maximumWidth: isTime ? -1 : Theme.tooltipMaxWidth * 0.65
                     text: isTime ? (entry.time ?? "") : (entry.label ?? "")
+                    font.family: DenseType.caption
+                    font.features: isTime ? ({ "tnum": 1 }) : ({})
                     font.pixelSize: Theme.fontSizeSmall
                     font.weight: isTime ? Theme.fontWeightMedium : Theme.fontWeight
                     color: Theme.tooltipText
