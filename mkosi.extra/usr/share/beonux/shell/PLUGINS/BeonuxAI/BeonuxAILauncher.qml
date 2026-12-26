@@ -85,15 +85,6 @@ Item {
                 categories: ["Beonux AI"]
             })
         }
-        if (!q || ql.includes("squad") || ql.includes("agent") || ql.includes("tmux") || ql.includes("code")) {
-            items.push({
-                name: "Open Claude Squad (Multi-Agent TUI)",
-                icon: "material:terminal",
-                comment: "Orchestrate parallel AI coding sessions with tmux & git worktree",
-                action: "exec:kitty -e cs",
-                categories: ["Beonux AI"]
-            })
-        }
         if (!q || ql.includes("setup") || ql.includes("model") || ql.includes("qwen") || ql.includes("download")) {
             items.push({
                 name: "Setup Offline AI Model (Qwen 2.5 1.5B)",
