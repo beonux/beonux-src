@@ -1,9 +1,9 @@
-# Operations Runbook: Beonux OS Core (`beonux-src`)
+# Operations Runbook: Beonux OS Core (`beonux-core`)
 
 ## Purpose
 
 This runbook defines deterministic verification, release readiness,
-observability, and rollback procedures for `beonux/beonux-src`.
+observability, and rollback procedures for `beonux/beonux-core`.
 
 ## Local Verification Checklist
 

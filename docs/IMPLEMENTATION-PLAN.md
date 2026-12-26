@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
 <!-- SPDX-License-Identifier: MIT -->
 
-# beonux-src - Plan
+# beonux-core - Plan
 
 **The image builds, verifies its own `/usr` and boots to the account prompt, but the Rust `beonux-ctl` that is tested, fuzzed and modelled in Lean never ships: users get a bash one, among 1,836 lines of first-party shell and Python.**
 
@@ -11,8 +11,8 @@ This plan audits `feat/v0.0.1` on 2026-12-26 with the other 12 repositories of t
 | --- | --- |
 | Status | Draft |
 | As of | 2026-12-26 |
-| Baseline | `beonux/beonux-src` at `498263d` (feat/v0.0.1, PR #8; main `48fdd03`, empty), no release |
-| Family | beonux-src (lead) and 12 members, section 12 |
+| Baseline | `beonux/beonux-core` at `498263d` (feat/v0.0.1, PR #8; main `48fdd03`, empty), no release |
+| Family | beonux-core (lead) and 14 members, section 12 |
 | Owner | Sebastien Rousseau |
 | Next review | 2027-01-25 |
 | Plan version | 3 (history in section 14) |
@@ -40,7 +40,7 @@ This plan audits `feat/v0.0.1` on 2026-12-26 with the other 12 repositories of t
 | Product, DX and Observability | 4 | 6 |
 | **Average** | **4.2** | |
 
-Scored by Claude on 2026-12-26 for `beonux/beonux-src` at `498263d`; not re-scored by the maintainer.
+Scored by Claude on 2026-12-26 for `beonux/beonux-core` at `498263d`; not re-scored by the maintainer.
 
 ## 1. Status
 
@@ -52,13 +52,13 @@ The critical findings of plan version 2 (default root password, default user, au
 | --- | --- | --- |
 | Release | none in any repository | `gh release list` |
 | CI | PR #8 all green; one 24-hour image run on main cancelled for want of a runner | `gh pr checks 8`, `gh run list` |
-| Open alerts | 0 Dependabot, 0 secret scanning, 7 code scanning (all Scorecard rules) | `gh api`, after the scanners were enabled on beonux-src on 2026-12-26 |
+| Open alerts | 0 Dependabot, 0 secret scanning, 7 code scanning (all Scorecard rules) | `gh api`, after the scanners were enabled on beonux-core on 2026-12-26 |
 | Open issues and PRs | 0 issues; 1 PR per repository (the release PR) | `gh issue list`, `gh pr list` |
 | OpenSSF Scorecard | 6.8 | Scorecard workflow |
 | Rust | 12 tests pass, clippy and rustdoc clean, `cargo audit` clean, 0 dependencies | local runs, section 11 |
 | Python | 40 tests pass | `python3 -m unittest discover -s tests` |
 
-**Hygiene.** Dependabot alerts, secret scanning and push protection were off on beonux-src and were turned on during this audit; both show 0 alerts. Since 2026-12-26 they are on for every member except beonux-iso (P0.19). No repository except beonux-icons has a ruleset.
+**Hygiene.** Dependabot alerts, secret scanning and push protection were off on beonux-core and were turned on during this audit; both show 0 alerts. Since 2026-12-26 they are on for every member except beonux-iso (P0.19). No repository except beonux-icons has a ruleset.
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
@@ -68,8 +68,8 @@ The critical findings of plan version 2 (default root password, default user, au
 | P0.15 Green CI, protected main | Partial | PR #8 green | the ruleset |
 | P0.8 Updates | Partial | transfers now name usr, usr-verity and usr-verity-sig | an update that has been run |
 | P0.7 Signing | Partial | `build-release-image.sh` and `sign-release-bundle.sh` exist, run by hand | a tag-triggered release; Secure Boot enrolment |
-| P0.24 Rust core | Partial | `beonux-core` at `aa5bb47` holds version order and rollback choice; beonux-upgrade `0d32a0d` calls both | health, image match, disk and policy decisions; their callers |
-| P1.31 Anneal | Partial | Anneal reports `CRATE VERIFIED (2/2)` for `beonux-core` ([CI run](https://github.com/beonux/beonux-core/actions/runs/51963690404), 2026-12-26) | the same for each new decision |
+| P0.24 Rust core | Partial | `beonux-decisions` at `66e9335` holds version order, rollback choice and the trial decision; beonux-upgrade `0d32a0d` calls the first two | image match, disk and policy decisions; a caller for the trial decision |
+| P1.31 Anneal | Partial | Anneal reports `CRATE VERIFIED (3/3)` for `beonux-decisions` ([CI run](https://github.com/beonux/beonux-decisions/actions/runs/51966291233), 2026-12-26) | the same for each new decision |
 
 **Next:** two lines of work that do not wait for each other: the rest of the Rust core (P0.24), each decision proved as it is added (P1.31); and the virtual machine (P0.11), then encryption (P0.6), updates (P0.8) and rollback (P0.9). P0.19, P0.21, P0.16, P0.22 and P0.10 are small and run beside it.
 
@@ -99,7 +99,7 @@ The critical findings of plan version 2 (default root password, default user, au
 
 | ID | Decision | Date | Effect on the Plan |
 | --- | --- | --- | --- |
-| D1 | Hermetic `/usr` image (EROFS + dm-verity); writable state seeded from `/usr/share/factory` | 2026-12-18 | P0.4 ([docs/adr/README.md](https://github.com/beonux/beonux-src/blob/feat/v0.0.1/docs/adr/README.md)) |
+| D1 | Hermetic `/usr` image (EROFS + dm-verity); writable state seeded from `/usr/share/factory` | 2026-12-18 | P0.4 ([docs/adr/README.md](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/adr/README.md)) |
 | D2 | Two `/usr` slots of 4 GiB, ESP 1 GiB (matches WB p99) | 2026-12-18 | P0.4 |
 | D3 | TPM2 unlock bound to PCR 7 plus a signed PCR 11 policy | 2026-12-18 | P0.23; the preview uses a passphrase and recovery key first (D34) |
 | D4 | A slot is blessed only after a health check of greeter and shell | 2026-12-18 | P0.9 |
@@ -109,7 +109,7 @@ The critical findings of plan version 2 (default root password, default user, au
 | D9 | Default terminal: kitty | 2026-12-18 | P1.2 |
 | D10 | Updates on Cloudflare R2 behind updates.beonux.org, GitHub Releases as mirror | 2026-12-18 | P0.8; not built (D12) |
 | D11 | Versioning per AGENTS.md section 3: v0.0.1, steps of 0.0.1 | 2026-12-18 | every release |
-| D15 | Original Beonux code uses MIT OR Apache-2.0. Artwork and third-party components retain their own terms. | 2026-12-20 | P1.8 implementation starts in beonux-src |
+| D15 | Original Beonux code uses MIT OR Apache-2.0. Artwork and third-party components retain their own terms. | 2026-12-20 | P1.8 implementation starts in beonux-core |
 | D18 | Icon themes take the guide's lower-case names, `Inherits=Papirus,Adwaita,hicolor` | 2026-12-19 | P1.3, P1.12 |
 | D19 | Ceramic glyph ink reaches 3:1 on both tile stops, against the guide's hue map | 2026-12-19 | P1.3; recorded in beonux-icons docs/DESIGN-DELTA.md |
 | D20 | The Design Guidelines 0.0.4 and the Build Workbook 0.0.2 rule every beonux visual and how beonux is built | 2026-12-19 | every item; conformance audited in section 6 |
@@ -121,18 +121,19 @@ The critical findings of plan version 2 (default root password, default user, au
 | D34 | 0.0.1 is a preview, and it has disk encryption and tested rollback | 2026-12-26 | P0.6, P0.8, P0.9 and P0.11 move into 0.0.1 |
 | D35 | First-party Rust is validated in Lean and must be green in [google/anneal](https://github.com/google/anneal) | 2026-12-26 | P1.31; approves `cargo-anneal` as a check tool, not a dependency of any program |
 | D28 | The product name is "beonux", in lower case, everywhere | 2026-12-26 | P1.14, moved into 0.0.1 so that no release carries the other spelling |
-| D24 | The Rust core lives in its own repository, `beonux-core` | 2026-12-26 | P0.24, P0.20, P1.17. Programs pin it by commit, so a change to the core needs one more commit in each repository that uses it (P1.21) |
+| D24 | The Rust core lives in its own repository, `beonux-decisions` | 2026-12-26 | P0.24, P0.20, P1.17. Programs pin it by commit, so a change to the core needs one more commit in each repository that uses it (P1.21) |
 | D16 | Security problems are reported through GitHub's private form | 2026-12-26 | P0.16; on for all 15 repositories; SECURITY.md here names only the form |
 | D26 | The local model listens on a private Unix socket, never a port | 2026-12-26 | P0.21; whether the packaged `llama-server` supports one is its first test |
 | D38 | claude-squad leaves the image | 2026-12-26 | done under P0.3: the package and its line in `mkosi.conf` are gone |
 | D39 | A rollback never moves to a newer version | 2026-12-26 | P0.24; done in beonux-upgrade `0d32a0d` (F109) |
-| D40 | Each release series is named after a band, in alphabetical order from Prodigy: `beonux-src 0.0.1 (Prodigy)`. No adjective. Tags and branches keep the version number | 2026-12-26 | the rule is in `AGENTS.md`; the name changes with each minor or major version, so 0.0.1 to 0.0.999 are all Prodigy |
+| D40 | Each release series is named after a band, in alphabetical order from Prodigy: `beonux-core 0.0.1 (Prodigy)`. No adjective. Tags and branches keep the version number | 2026-12-26 | the rule is in `AGENTS.md`; the name changes with each minor or major version, so 0.0.1 to 0.0.999 are all Prodigy |
+| D41 | The image repository is called `beonux-core`, and the library of proved decisions `beonux-decisions` | 2026-12-26 | renamed from `beonux-src` and `beonux-core` on that day, before any release; commit hashes are unchanged. This plan uses the new names throughout |
 | D37 | Anneal is required for the preview, and the Rust core must exist first | 2026-12-26 | P0.24 and P1.31 move into 0.0.1; the image waits for both |
 | D36 | One design, one written language and one programming language across the family | 2026-12-26 | P1.32, P1.2, P1.14, P1.17 |
 
 ## 3. Snapshot
 
-**What it does.** beonux-src builds a Linux workstation as one read-only disk image: Arch and CachyOS packages assembled by mkosi 27.1 into an EROFS `/usr` under dm-verity, booted as a unified kernel image, with two slots for systemd-sysupdate and niri with a fork of DankMaterialShell as the desktop.
+**What it does.** beonux-core builds a Linux workstation as one read-only disk image: Arch and CachyOS packages assembled by mkosi 27.1 into an EROFS `/usr` under dm-verity, booted as a unified kernel image, with two slots for systemd-sysupdate and niri with a fork of DankMaterialShell as the desktop.
 
 **Data model.** One release is a set of files that share a version: the usr image, its verity tree, its signature and a UKI carrying the root hash. A machine holds two such sets, one booted and one idle, plus one writable `/var`. An update writes the idle set and changes nothing else.
 
@@ -154,7 +155,7 @@ The critical findings of plan version 2 (default root password, default user, au
 
 | Plan or Document Says | Code or Repository Says | Action |
 | --- | --- | --- |
-| Plan 2: lead is `sebastienrousseau/beonux`, four repositories | `beonux/beonux-src`, 15 repositories | Resolved by this plan |
+| Plan 2: lead is `sebastienrousseau/beonux`, four repositories | `beonux/beonux-core`, 15 repositories | Resolved by this plan |
 | THREAT_MODEL.md names five Lean theorems as evidence | none is in this repository; all five are in 10 siblings | P1.18 |
 | README and AGENTS.md: zero listening ports | `beonux-ai.service`, when enabled, listens on 127.0.0.1:11434 | P0.21 |
 | `offline_only: true` in the assistant's policy | the value is never read | P0.21 |
@@ -406,7 +407,7 @@ F1 to F63 keep their IDs. "State" is the finding's state on 2026-12-26. Findings
 | F68 | Medium | Security and Supply Chain | The search index keeps up to 4,096 bytes of each text file, in a database created with mode 0644 under the usual umask | `beonux-search`; `ls -l search.db` | Verified | Open | P0.21 |
 | F69 | High | Security and Supply Chain | claude-squad is in the image from an unpinned source with `SKIP`, under a "Pinned-source" comment | `packages/claude-squad/PKGBUILD` and `mkosi.conf:191` at `546cce3`; removed, and `tests/test_package_sources.py` now rejects a source without a commit | Verified | Done | P0.3 |
 | F70 | High | Security and Supply Chain | Dependabot alerts and secret scanning were off on 10 of 13 repositories (only beonux-iso since 2026-12-26); 12 have no ruleset | `gh api repos/beonux/<repo>` | Verified | Partial | P0.19 |
-| F71 | High | Security and Supply Chain | Private vulnerability reporting is off on beonux-src and beonux-iso, though their SECURITY.md sends reporters there | `gh api .../private-vulnerability-reporting`; on for all 15 repositories since 2026-12-26; some SECURITY.md files still name a mailbox | Verified | Partial | P0.16 |
+| F71 | High | Security and Supply Chain | Private vulnerability reporting is off on beonux-core and beonux-iso, though their SECURITY.md sends reporters there | `gh api .../private-vulnerability-reporting`; on for all 15 repositories since 2026-12-26; some SECURITY.md files still name a mailbox | Verified | Partial | P0.16 |
 | F72 | High | Performance and Resources | The default profile is znver4, which no CI run has built; 0 runners are registered | `gh run list`; runners API | Verified | Open | P0.22 |
 | F73 | High | Verification and Reliability | The boot test ends at the account prompt, read by OCR; no sign-in, shell, update or rollback is tested | `build-release.yml` | Read | Open | P0.11 |
 | F74 | Medium | Verification and Reliability | Lean `BootHealth.isHealthy` requires the shell; the real unit checks greetd and failed units only | `beonux-health.service`; `Security.lean` | Read | Open | P1.18 |
@@ -418,7 +419,7 @@ F1 to F63 keep their IDs. "State" is the finding's state on 2026-12-26. Findings
 | F80 | Medium | Verification and Reliability | 10 siblings fuzz the same helper scripts with one copied Atheris harness, not their own parsers | sibling `.clusterfuzzlite` | Read | Open | P1.19 |
 | F81 | Medium | Product, DX and Observability | Suggested account names can be invalid or empty: "3D Ana" gives `3d`; a Chinese name gives nothing | `derive_account_name` run from the shipped script | Verified | Open | P1.17 |
 | F82 | Medium | Architecture and Features | `/usr/share/beonux/shell` holds a second copy of the shell: 2,064 files, 51.6 MB. The session uses `/usr/lib/beonux-shell` | file count; `DMS_SHELL_DIR` | Verified | Open | P1.20 |
-| F83 | Medium | Architecture and Features | beonux-settings duplicates at least 11 files of beonux-src; `beonux-create-account`, its unit and the preset have drifted (209 lines here, 115 there). The image does not use the package | `diff` | Verified | Open | P1.20 |
+| F83 | Medium | Architecture and Features | beonux-settings duplicates at least 11 files of beonux-core; `beonux-create-account`, its unit and the preset have drifted (209 lines here, 115 there). The image does not use the package | `diff` | Verified | Open | P1.20 |
 | F84 | High | Architecture and Features | Pins trail their branches by 3 to 8 commits; the beonux-upgrade pin is only on a feature branch; beonux-iso builds from whatever sibling checkouts are on disk | PKGBUILDs; `stage-desktop.sh` | Verified | Open | P1.21 |
 | F85 | High | Architecture and Features | beonux-calamares installs a mutable system with pacstrap, a 2 GiB ESP and no verity or slots | its configuration | Read | Open | P1.22 |
 | F86 | Medium | Performance and Resources | Manifest package sizes are all 0, and the CycloneDX SBOM has no package URLs, licences or hashes | CI artefacts, run 51947762946 | Verified | Open | P1.23 |
@@ -628,7 +629,7 @@ Screen sharing needs a replacement portal, whose size is not subtracted. Intel g
 #### P0.2. Release Machinery
 
 - **Problem:** C4: the scripts exist but only a person runs them.
-- **Change:** A workflow on signed tags that runs preflight, builds, waits for the signing step, writes notes and attests provenance. The title is `beonux-src <version>`.
+- **Change:** A workflow on signed tags that runs preflight, builds, waits for the signing step, writes notes and attests provenance. The title is `beonux-core <version>`.
 - **Files:** `.github/workflows/release.yml`, `scripts/release.py`, `CHANGELOG.md`.
 - **Interface:** tag `v0.0.N`.
 - **Test first:** Preflight on an unsigned tag must fail.
@@ -794,7 +795,7 @@ systemd-cryptenroll --recovery-key <partition>
 - **Change:** A ruleset on main: pull request, signed commits, required checks, no force push, and a check that signing keys, workflows and `family.lock` change only with the owner's approval. The owner applies it after the launch merge or with a bypass for it.
 - **Files:** ruleset JSON in `.github/rulesets/`.
 - **Interface:** none.
-- **Test first:** `gh api repos/beonux/beonux-src/rulesets` lists none today.
+- **Test first:** `gh api repos/beonux/beonux-core/rulesets` lists none today.
 - **Done when:** A PR with a failing check cannot be merged.
 - **Gate:** the ruleset, watched by P0.19.
 - **Breaking:** none.
@@ -807,7 +808,7 @@ systemd-cryptenroll --recovery-key <partition>
 - **Change:** Turn on private vulnerability reporting in every repository. Use one domain: SECURITY.md here now names the form and no mailbox; other members still need the same edit.
 - **Files:** `SECURITY.md`; repository settings.
 - **Interface:** none.
-- **Test first:** The API returned `false` for beonux-src and beonux-iso until 2026-12-26. It now returns `true` for all 15; a SECURITY.md that names a mailbox still fails.
+- **Test first:** The API returned `false` for beonux-core and beonux-iso until 2026-12-26. It now returns `true` for all 15; a SECURITY.md that names a mailbox still fails.
 - **Done when:** It returns `true` for all 15 and no SECURITY.md names a mailbox.
 - **Gate:** P0.19's audit.
 - **Breaking:** none.
@@ -889,13 +890,14 @@ enum Probe<T> { Known(T), Unavailable(String) }
 
 - **Problem:** F93, F107; D37. The decisions are spread over bash, Python and two Rust crates.
 - **Change:** Create `core` with no dependencies, no unsafe code, no `String`, no maps and no input or output. It takes numbers, flags and byte slices and returns a number or yes or no: Anneal's strictest profile cannot check code that builds an enum. It holds what the preview needs: version order, choice of slot, whether to bless or fall back, match of one image to the signed manifest, whether a disk may be erased, and whether the search policy allows a file. beonux-upgrade calls it directly. The bash installer calls it through `beonux-upgrade` subcommands until its own port (P1.5). Delete each old decision in the commit that replaces it.
-- **Files:** beonux-core: `src/lib.rs`, `tests/`, `proofs/anneal/`; beonux-upgrade, `beonux-install`, `beonux-search`.
+- **Files:** beonux-decisions: `src/lib.rs`, `tests/`, `proofs/anneal/`; beonux-upgrade, `beonux-install`, `beonux-search`.
 - **Interface:**
 
 ```text
 pub fn version_rank(major: u32, minor: u32, patch: u32, build: u32) -> u128
 pub fn is_fallback(running: u128, candidate: u128, candidate_good: bool, other: u128, other_good: bool) -> bool
-// to come: may_bless, may_erase, image match, search policy; each returns bool
+pub fn has_passed_trial(failures_known: bool, failed_services: u32, login_running: bool, login_seconds: u32) -> bool
+// to come: may_erase, image match, search policy; each returns bool
 ```
 
 - **Test first:** Two images that match one manifest entry must be refused; the Rust selector takes the first today (F101).
@@ -1136,11 +1138,11 @@ max_mib = 210
 
 - **Problem:** F81, F93.
 - **Change:** The programme above. For each program: record what the old one does on a fixed input set, port it, compare, delete the old one in the same commit. Merge the parsers, versions and translations that beonux-ctl and beonux-upgrade both hold.
-- **Files:** beonux-upgrade as a workspace: `ctl`, `upgrade`, `firstrun`, `install`; decisions come from beonux-core, pinned by commit.
+- **Files:** beonux-upgrade as a workspace: `ctl`, `upgrade`, `firstrun`, `install`; decisions come from beonux-decisions, pinned by commit.
 - **Interface:**
 
 ```text
-beonux-core   version, slot, health, disk and policy decisions; its own repository
+beonux-decisions   version, slot, health, disk and policy decisions; its own repository
 crates/system  manifest reading, account, i18n, SystemOps
 crates/ctl    beonux-ctl
 crates/upgrade, crates/firstrun, crates/install
@@ -1161,7 +1163,7 @@ crates/upgrade, crates/firstrun, crates/install
 - **Interface:**
 
 ```text
--- models: beonux_core::version::compare
+-- models: beonux_decisions::version::compare
 theorem cmp_trans (a b c : Version) :
     a ≤ b → b ≤ c → a ≤ c
 ```
@@ -1213,7 +1215,7 @@ beonux-upgrade <40-character commit>
 
 - **Test first:** A check that every pin is reachable from main fails today for beonux-upgrade.
 - **Done when:** The image and the ISO report the same commits in os-release.
-- **Gate:** `check-family.py` in `make check` of beonux-src and beonux-iso.
+- **Gate:** `check-family.py` in `make check` of beonux-core and beonux-iso.
 - **Breaking:** none.
 - **Rollback:** previous lock file.
 - **Effort:** M · **Depends on:** the launch merge · **Owner:** Sebastien Rousseau
@@ -1339,10 +1341,10 @@ petitcarnets = "=0.0.12"
 #### P1.31. Lean and Anneal on Every Decision
 
 - **Problem:** F107, F74 to F77; D35.
-- **Change:** Verify `core` (P0.24) one function at a time, and the whole crate each time. Version order and rollback choice are done. Split parsing into a thin reader that finds byte ranges and a decision that takes numbers and slices. For each function write the specification first, then the proof. Remaining programs may call `core` but may not decide anything themselves. Pin the Anneal version and the hash of its toolchain. Keep the comparison tests too, because Anneal is alpha.
-- **Files:** beonux-core: `proofs/anneal/{request.json,*.lean}`, `Makefile`, `.github/workflows/ci.yml`, `docs/ASSURANCE.md`.
+- **Change:** Verify `core` (P0.24) one function at a time, and the whole crate each time. Version order, rollback choice and the trial decision are done. Split parsing into a thin reader that finds byte ranges and a decision that takes numbers and slices. For each function write the specification first, then the proof. Remaining programs may call `core` but may not decide anything themselves. Pin the Anneal version and the hash of its toolchain. Keep the comparison tests too, because Anneal is alpha.
+- **Files:** beonux-decisions: `proofs/anneal/{request.json,*.lean}`, `Makefile`, `.github/workflows/ci.yml`, `docs/ASSURANCE.md`.
 - **Interface:** `cargo anneal verify --request proofs/anneal/request.json --receipt-out target/anneal-receipt.json`.
-- **Test first:** Change `<` to `<=` in the version order: the check must fail. Seven such mistakes were tried and refused on 2026-12-26: three in version order, four in rollback choice.
+- **Test first:** Change `<` to `<=` in the version order: the check must fail. Eleven such mistakes were tried and refused on 2026-12-26: three in version order, four in rollback choice, four in the trial decision.
 - **Done when:** The receipt reads `crate_verified`, with no taint, no excluded item and no `sorry`; `docs/ASSURANCE.md` lists each assumption and everything that is not proven.
 - **Gate:** the Lean and Anneal jobs, required from 0.0.1; the receipt is attached to each release.
 - **Breaking:** none.
@@ -1501,9 +1503,9 @@ The launch date is fixed by `AGENTS.md`; targets after it are proposals. Version
 5. Tamper: a changed byte in `/usr` stops the start or is refused on reading.
 6. Core: Anneal verifies the whole `core` crate, with no taint and nothing excluded, at the commit the image was built from.
 
-**If a gate is red on 2027-01-01,** launch the source that day and publish the image when the gate is green. Do not weaken a gate to meet the date. None of the six passes today, the core holds two decisions of six and six days remain, so plan for the image to follow the source. Anneal has now verified one real function, but a simple one: choosing a slot and permitting a disk to be erased will take more. No image date is given until those are proved and one update has been undone in a virtual machine. The preview's bundle is signed by hand with the existing script; the signing pipeline and Secure Boot follow in 0.0.4, and the release page says so.
+**If a gate is red on 2027-01-01,** launch the source that day and publish the image when the gate is green. Do not weaken a gate to meet the date. None of the six passes today, the core holds three decisions of six and six days remain, so plan for the image to follow the source. Anneal has now verified one real function, but a simple one: choosing a slot and permitting a disk to be erased will take more. No image date is given until those are proved and one update has been undone in a virtual machine. The preview's bundle is signed by hand with the existing script; the signing pipeline and Secure Boot follow in 0.0.4, and the release page says so.
 
-**This week:** version order and rollback choice are done; next in P0.24, whether to bless a boot; P0.11, then P0.6, P0.8 and P0.9 on top of it; beside them P0.22, P1.14, P0.10's keyboard fix, P0.21, P0.16, P0.19 and P1.25. No answer is needed from the owner for these.
+**This week:** version order, rollback choice and the trial decision are done; next in P0.24, the boot check that calls the last one; P0.11, then P0.6, P0.8 and P0.9 on top of it; beside them P0.22, P1.14, P0.10's keyboard fix, P0.21, P0.16, P0.19 and P1.25. No answer is needed from the owner for these.
 
 ## 8. Risks and Trade-offs
 
@@ -1561,11 +1563,11 @@ Budgets. The first three rows have measurements; the others are goals from versi
 
 ## 11. Method and Evidence
 
-- **Read:** beonux-src at `498263d`: configuration, shipped programs, Rust, Lean, fuzz targets, workflows, scripts, tests and documents. The other 12 repositories: packaging, proofs, fuzzing, duplicated files and settings, from local checkouts; 10 of the 11 member folders checked had uncommitted changes, which were left alone, so some comparisons may include unpublished edits.
+- **Read:** beonux-core at `498263d`: configuration, shipped programs, Rust, Lean, fuzz targets, workflows, scripts, tests and documents. The other 12 repositories: packaging, proofs, fuzzing, duplicated files and settings, from local checkouts; 10 of the 11 member folders checked had uncommitted changes, which were left alone, so some comparisons may include unpublished edits.
 - **Image evidence:** manifest, SBOM, partition table and checksums of CI run 51947762946 (`beonux-v3_0.0.1-dev.51`). No image was built or booted for this audit.
 - **Package sizes:** dependency closure over that manifest with the Arch `core` and `extra` databases of 2026-12-26. Dependencies of five local packages were entered by hand. Five packages were explained by no root.
 - **External projects:** shallow clones of the five repositories in section 7 and of google/anneal, read, not built or run. petitcarnets was not tried on the Linux console.
-- **Changed during the audit:** Dependabot alerts, secret scanning and push protection were enabled on beonux-src. `tests/test_check_plan.py` was changed to take its dates and average from the plan; it had fixed ones that any newer plan would fail. `beonux-core` was created on the owner's decision (D24). Nothing was merged or released, and no other repository was committed to.
+- **Changed during the audit:** Dependabot alerts, secret scanning and push protection were enabled on beonux-core. `tests/test_check_plan.py` was changed to take its dates and average from the plan; it had fixed ones that any newer plan would fail. `beonux-decisions` was created on the owner's decision (D24). Nothing was merged or released, and no other repository was committed to.
 - **Not done:** `lake build` locally (no `lake`; CI's Lean job is green), coverage, mutation testing, `make bench`, sibling test suites, any measurement on hardware, a new design conformance audit, member scores.
 
 | Command | Result | Date |
@@ -1580,20 +1582,20 @@ Budgets. The first three rows have measurements; the others are goals from versi
 | `beonux-search` with a malformed policy | returned a file the policy meant to deny (F66) | 2026-12-26 |
 | `beonux-ctl doctor --json` with no `ss` | reported 0 sockets (F65) | 2026-12-26 |
 | `gh pr checks 8` | all successful | 2026-12-26 |
-| `make anneal` in beonux-core at `de3f13a` | crate verified, 1 of 1 bodies, no `sorry`; 2 min 22 s for the whole job ([CI run](https://github.com/beonux/beonux-core/actions/runs/51959967160)) | 2026-12-26 |
+| `make anneal` in beonux-decisions at `de3f13a` | crate verified, 1 of 1 bodies, no `sorry`; 2 min 22 s for the whole job ([CI run](https://github.com/beonux/beonux-decisions/actions/runs/51959967160)) | 2026-12-26 |
 | the same proof after three deliberate mistakes in the code | refused each time, by Lean on a transcription of the compiler's output | 2026-12-26 |
 | Anneal on Apple silicon | refuses to run under Rosetta; use CI | 2026-12-26 |
 
 ## 12. Family Members
 
-`beonux-fonts` and `beonux-core` were created on 2026-12-26, during this audit, and are not scored yet. No member has a release. "Behind" counts commits between the pin in beonux-src and the member's `feat/v0.0.1`.
+`beonux-fonts` and `beonux-decisions` were created on 2026-12-26, during this audit, and are not scored yet. No member has a release. "Behind" counts commits between the pin in beonux-core and the member's `feat/v0.0.1`.
 
-| Repository | Role | How beonux-src Uses It | Problem Found | Action |
+| Repository | Role | How beonux-core Uses It | Problem Found | Action |
 | --- | --- | --- | --- | --- |
-| `beonux-src` | lead: the image | itself | sections 5 and 6 | this plan |
+| `beonux-core` | lead: the image | itself | sections 5 and 6 | this plan |
 | `beonux-shell` | desktop shell, fork of DankMaterialShell | package at `e2c4522`, 6 behind; plus a vendored copy | two copies; 2 of the last 8 main runs failed | P1.13, P1.15, P1.20 |
 | `beonux-icons` | icon themes | package at `3fd23ae`, 3 behind | old generator still here | P1.12, P1.16 |
-| `beonux-core` | every decision, in Rust, with proofs | beonux-upgrade, by commit | holds version order and rollback choice | P0.24, P1.31 |
+| `beonux-decisions` | every decision, in Rust, with proofs | beonux-upgrade, by commit | holds version order, rollback choice and the trial decision | P0.24, P1.31 |
 | `beonux-fonts` | all fonts | the image takes its fonts from it since `a2f7f71` | not audited | P1.21 |
 | `beonux-upgrade` | update tool, Rust, 2,691 lines, no dependencies | package at `5dfb88c`, 8 behind, not on main | overlaps beonux-ctl; duplicates transfers and the health unit | P1.17, P1.21 |
 | `beonux-recovery` | recovery tool, bash | package at `b72c56a`, 5 behind | 313 lines of untyped shell for the worst moment | P1.17 |
@@ -1606,7 +1608,7 @@ Budgets. The first three rows have measurements; the others are goals from versi
 | `beonux.github.io` | website | none | template proofs and fuzzing | P1.18, P1.19 |
 | `.github` | organisation defaults | none | no settings file | P0.19 |
 
-**Order of dependency:** beonux-core feeds beonux-upgrade. beonux-fonts, beonux-icons, beonux-shell, beonux-settings, beonux-plymouth, beonux-upgrade and beonux-recovery feed beonux-src; beonux-src feeds beonux-iso; the wiki, press kit and website describe the result. Release in that order.
+**Order of dependency:** beonux-decisions feeds beonux-upgrade. beonux-fonts, beonux-icons, beonux-shell, beonux-settings, beonux-plymouth, beonux-upgrade and beonux-recovery feed beonux-core; beonux-core feeds beonux-iso; the wiki, press kit and website describe the result. Release in that order.
 
 ## 13. Sources
 
@@ -1639,6 +1641,6 @@ Carried from version 2, not reopened:
 
 | Plan Version | Date | Change |
 | --- | --- | --- |
-| 3 | 2026-12-26 | lead moves to `beonux/beonux-src`; 15 repositories, 13 of them audited; Rust, Lean, ClusterFuzzLite, image contents, family pins and five outside projects reviewed; F64 to F109, P0.19 to P0.24, P1.17 to P1.32, P2.6 to P2.8, D23 to D40; the owner made D23, D24, D28, D29 and D33 to D37, which put encryption, rollback, the Rust core and Anneal into 0.0.1 |
+| 3 | 2026-12-26 | lead moves to `beonux/beonux-core`; 15 repositories, 13 of them audited; Rust, Lean, ClusterFuzzLite, image contents, family pins and five outside projects reviewed; F64 to F109, P0.19 to P0.24, P1.17 to P1.32, P2.6 to P2.8, D23 to D41; the owner made D23, D24, D28, D29 and D33 to D37, which put encryption, rollback, the Rust core and Anneal into 0.0.1 |
 | 2 | 2026-12-19 | first audit of code across four repositories; F16 to F63, P0.13 to P0.18, P1.12 to P1.16, D12 to D22 |
 | 1 | 2026-12-18 | first plan, from designs; no repository |

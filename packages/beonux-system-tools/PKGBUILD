@@ -8,13 +8,13 @@ url="https://github.com/beonux/beonux-upgrade"
 license=('MIT OR Apache-2.0')
 depends=('bash' 'systemd' 'python')
 makedepends=('git' 'cargo')
-_upgrade=18aa68381c208a60978069fd9b4d79437a57a0a0
+_upgrade=123111bad8b0742f6e3f74b635d6a8ae5457a2ee
 _recovery=b72c56a3a776c002494807f97e13efa88553fe19
 source=("upgrade::git+https://github.com/beonux/beonux-upgrade.git#commit=${_upgrade}"
         "recovery::git+https://github.com/beonux/beonux-recovery.git#commit=${_recovery}")
 sha256sums=('SKIP' 'SKIP')
 
-# The one dependency, beonux-core, is pinned by commit in Cargo.lock.
+# The one dependency, beonux-decisions, is pinned by commit in Cargo.lock.
 prepare() {
     cd "$srcdir/upgrade"
     cargo fetch --locked

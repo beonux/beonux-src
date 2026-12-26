@@ -1,5 +1,5 @@
 #!/bin/bash -eu
-cd "$SRC/beonux-src"
+cd "$SRC/beonux-core"
 # No Cargo.toml at the repo root, so name the fuzz crate directly.
 cargo fuzz build --fuzz-dir fuzz --release
 for fuzzer in $(cargo fuzz list --fuzz-dir fuzz); do

@@ -1,4 +1,4 @@
-# beonux-src · verification notes
+# beonux-core · verification notes
 
 | Scenario | Result | Environment |
 | :--- | ---: | :--- |
@@ -10,4 +10,4 @@ Record the commit with `git rev-parse HEAD`, the environment and the complete ou
 
 ## Initial v3 image baseline
 
-The GitHub x86-64 runner built `beonux-v3_0.0.1-dev.17` on 20 December 2026. systemd-repart reported a minimum 3.1 GiB EROFS filesystem, 25 MiB verity hash partition and 3.9 GiB disk image. The compressed image occupied 1.2 GiB and the generated UKI occupied 174.2 MiB. These are rounded build-log measurements. The source revision was `7db0143`. [Build log and artefact](https://github.com/beonux/beonux-src/actions/runs/50675353247/job/156368595153).
+The GitHub x86-64 runner built `beonux-v3_0.0.1-dev.17` on 20 December 2026. systemd-repart reported a minimum 3.1 GiB EROFS filesystem, 25 MiB verity hash partition and 3.9 GiB disk image. The compressed image occupied 1.2 GiB and the generated UKI occupied 174.2 MiB. These are rounded build-log measurements. The source revision was `7db0143`. [Build log and artefact](https://github.com/beonux/beonux-core/actions/runs/50675353247/job/156368595153).

@@ -47,4 +47,4 @@ Use a disposable guest with persistent test data for recovery trials. Record the
 
 ## Get help
 
-Include the commit, image ID, CPU model, firmware version, observed behaviour and reproduction steps in an [issue](https://github.com/beonux/beonux-src/issues). Keep credentials and private keys out of logs. Use the [private reporting guidance](https://github.com/beonux/beonux-src/blob/main/SECURITY.md) for a security concern.
+Include the commit, image ID, CPU model, firmware version, observed behaviour and reproduction steps in an [issue](https://github.com/beonux/beonux-core/issues). Keep credentials and private keys out of logs. Use the [private reporting guidance](https://github.com/beonux/beonux-core/blob/main/SECURITY.md) for a security concern.

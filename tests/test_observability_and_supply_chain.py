@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supply-chain, observability, SBOM, i18n, and governance tests for `beonux/beonux-src`."""
+"""Supply-chain, observability, SBOM, i18n, and governance tests for `beonux/beonux-core`."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
         """Verify all Tier-10 telemetry fields are true for this repository."""
         data = observability.collect_telemetry(ROOT)
         self.assertEqual(data["schema"], "beonux.telemetry.v1")
-        self.assertEqual(data["repository"], "beonux-src")
+        self.assertEqual(data["repository"], "beonux-core")
         self.assertTrue(data["lean_sorry_free"])
         self.assertTrue(data["security_proofs"])
         self.assertTrue(data["workflows_sha_pinned"])
@@ -46,7 +46,7 @@ class TestObservabilityAndSupplyChain(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             self.assertEqual(observability.main(["--compact"]), 0)
         parsed = observability.parse_telemetry_json(buf.getvalue())
-        self.assertEqual(parsed["repository"], "beonux-src")
+        self.assertEqual(parsed["repository"], "beonux-core")
         with self.assertRaises(ValueError):
             observability.parse_telemetry_json('{"schema": "invalid"}')
 

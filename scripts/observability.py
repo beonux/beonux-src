@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structured JSON observability and security posture probe for `beonux/beonux-src`."""
+"""Structured JSON observability and security posture probe for `beonux/beonux-core`."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 SCHEMA_VERSION = "beonux.telemetry.v1"
-REPO_NAME = "beonux-src"
+REPO_NAME = "beonux-core"
 SHA_ACTION_RE = re.compile(
     r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?@[0-9a-f]{40}$"
 )

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic SPDX 2.3 JSON SBOM generator for `beonux/beonux-src`."""
+"""Deterministic SPDX 2.3 JSON SBOM generator for `beonux/beonux-core`."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 
 SPDX_VERSION = "SPDX-2.3"
 SCHEMA_VERSION = "beonux.sbom.v1"
-REPO_NAME = "beonux-src"
+REPO_NAME = "beonux-core"
 NAMESPACE_BASE = "https://beonux.org/spdx"
 
 

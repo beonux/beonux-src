@@ -1,13 +1,13 @@
-# Threat Model: Beonux OS Core (`beonux-src`)
+# Threat Model: Beonux OS Core (`beonux-core`)
 
 ## Scope and Trust Boundaries
 
-This document defines the STRIDE threat model for `beonux/beonux-src`.
+This document defines the STRIDE threat model for `beonux/beonux-core`.
 Primary security risks in scope: Tampered `/usr` image, unverified update manifest, malicious CLI arguments, and unauthorized network listeners.
 
 ```mermaid
 flowchart LR
-    EXT["Untrusted Inputs / External Artifacts"] -->|"Strict Parser + Fuzzing"| CORE["beonux-src Core Logic"]
+    EXT["Untrusted Inputs / External Artifacts"] -->|"Strict Parser + Fuzzing"| CORE["beonux-core Core Logic"]
     CORE -->|"Lean 4 Verified Invariants"| OUT["Verified Artifacts & Telemetry"]
     CI["GitHub Actions (40-char SHA Pinned)"] -->|"CodeQL + Scorecard + SBOM"| OUT
 ```

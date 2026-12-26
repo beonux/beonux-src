@@ -1,4 +1,4 @@
-# beonux-src · choosing where to start
+# beonux-core · choosing where to start
 
 | Project | Start here for | What you get | What you need |
 | :--- | :---: | :---: | :---: |
