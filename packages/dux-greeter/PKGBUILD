@@ -1,0 +1,53 @@
+# Maintainer: Sebastien Rousseau <sebastien@beonux.org>
+# Pinned-source reproducible PKGBUILD for dux-greeter (never pulls unverified AUR -bin)
+pkgname=dux-greeter
+pkgver=0.0.1
+pkgrel=1
+pkgdesc="Material 3 greetd login greeter from Dux Labs for Wayland compositors"
+arch=('x86_64')
+url="https://github.com/duxlabs-dev/dux-greeter"
+license=('MIT')
+depends=('greetd' 'quickshell' 'niri' 'beonux-fonts' 'beonux-shell')
+makedepends=('git' 'go' 'patch')
+_commit=afa12bf298d96fce4d3111aa435167534d0220a1
+# The shell commit whose icon list the login screen shares; its package installs the drawings.
+_shell=21033c24c5317ec5fea681b045ffbb7f25c7aac5
+source=("${pkgname}::git+https://github.com/duxlabs-dev/dux-greeter.git#commit=${_commit}"
+        "beonux-fonts.patch"
+        "symbols.json::https://raw.githubusercontent.com/beonux/beonux-shell/${_shell}/overlay/symbols.json")
+sha256sums=('SKIP'
+            '72ec4a232b903584de415089eadf83d048093d2f2f8eba90df9d8c9961caaad1'
+            '441e447a89e1d38ca034f860ae50c6287c69da74ae6025138dc7a931fc93228f')
+
+prepare() {
+    cd "${srcdir}/${pkgname}"
+    test "$(git rev-parse HEAD)" = "$_commit"
+    git submodule update --init --recursive
+    # The login screen uses the installed Beonux fonts and icons, so no typeface is bundled.
+    patch -p1 -i "${srcdir}/beonux-fonts.patch"
+    rm -r dux-qml-common/DCommon/assets/fonts
+    {
+        printf '.pragma library\nvar symbols = '
+        cat "${srcdir}/symbols.json"
+        printf ';\nfunction path(name) { return Object.prototype.hasOwnProperty.call(symbols, name)'
+        printf ' ? "file:///usr/share/icons/beonux/" + symbols[name] : ""; }\n'
+    } > dux-qml-common/DCommon/Widgets/Symbols.js
+}
+
+build() {
+    cd "${srcdir}/${pkgname}"
+    export CGO_CPPFLAGS="${CPPFLAGS:-}"
+    export CGO_CFLAGS="${CFLAGS:-}"
+    export CGO_CXXFLAGS="${CXXFLAGS:-}"
+    export CGO_LDFLAGS="${LDFLAGS:-}"
+    export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+
+    QTRUNTIME=0 make -C core build
+}
+
+package() {
+    cd "${srcdir}/${pkgname}"
+    install -Dm0755 "core/bin/dms-greeter" "${pkgdir}/usr/bin/dms-greeter"
+    ln -sf dms-greeter "${pkgdir}/usr/bin/dux-greeter"
+    install -Dm0644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE" 2>/dev/null || true
+}

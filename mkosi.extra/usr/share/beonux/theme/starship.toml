@@ -1,0 +1,19 @@
+# Beonux minimal Starship prompt (fast, clean, mise-aware)
+format = "$directory$git_branch$git_status$rust$golang$python$nodejs$cmd_duration$line_break$character"
+
+[character]
+success_symbol = "[❯](bold #5ad08f)"
+error_symbol = "[❯](bold #ff7a6b)"
+
+[directory]
+style = "bold #9ca2ff"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+style = "bold #a99bf0"
+format = "[$symbol$branch]($style) "
+
+[cmd_duration]
+min_time = 500
+style = "bold #f2b451"

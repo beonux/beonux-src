@@ -1,0 +1,59 @@
+name: CI — Tests, Lint, Benchmarks & Container Smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check README structure and links
+        run: python3 scripts/check-readme.py
+      - name: Format check
+        run: cargo fmt --manifest-path cli/beonux-ctl/Cargo.toml -- --check
+      - name: Clippy zero warnings
+        run: cargo clippy --manifest-path cli/beonux-ctl/Cargo.toml --all-targets -- -D warnings
+      - name: Install llvm-tools-preview
+        run: rustup component add llvm-tools-preview
+      - name: Rustdoc zero warnings
+        run: RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path cli/beonux-ctl/Cargo.toml --no-deps
+      - name: Unit, integration and doc tests
+        run: cargo test --manifest-path cli/beonux-ctl/Cargo.toml
+      - name: Enforce 100% Rust LLVM coverage
+        run: bash scripts/coverage.sh
+      - name: Native Rust feature benchmarks
+        run: cargo bench --manifest-path cli/beonux-ctl/Cargo.toml --bench beonux_bench
+
+  repo-and-generator-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Python test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc zsh
+          python3 -m pip install --user --only-binary :all: --require-hashes -r .github/requirements-checks.txt
+      - name: Static & security invariant checks
+        run: bash scripts/check.sh
+      - name: Generator unit & WCAG contrast tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Benchmarks
+        run: bash scripts/bench.sh
+      - name: Render the user manual
+        run: make docs
+      - name: Upload the manual for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: beonux-core-manual
+          path: build/manual/index.html
+          if-no-files-found: error

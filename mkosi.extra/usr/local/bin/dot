@@ -1,0 +1,8 @@
+#!/bin/sh
+if [ -x "${HOME}/.dotfiles/bin/dot" ]; then
+    exec "${HOME}/.dotfiles/bin/dot" "$@"
+elif [ -x "${HOME}/.local/bin/dot" ]; then
+    exec "${HOME}/.local/bin/dot" "$@"
+else
+    exec /usr/bin/dot "$@"
+fi

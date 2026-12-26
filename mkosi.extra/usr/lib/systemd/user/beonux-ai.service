@@ -1,0 +1,12 @@
+[Unit]
+Description=Beonux Local Offline AI Inference Server (llama.cpp loopback)
+ConditionPathExists=%h/.local/share/beonux/models/default.gguf
+After=default.target
+
+[Service]
+ExecStart=/usr/bin/llama-server --host 127.0.0.1 --port 11434 -m %h/.local/share/beonux/models/default.gguf
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

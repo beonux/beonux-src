@@ -1,0 +1,20 @@
+# Beonux ntpd-rs configuration using Network Time Security (NTS)
+[observability]
+log-level = "info"
+
+[[source]]
+mode = "nts"
+address = "time.cloudflare.com"
+
+[[source]]
+mode = "nts"
+address = "nts.netnod.se"
+
+[[source]]
+mode = "nts"
+address = "ptbtime1.ptb.de"
+
+[synchronization]
+minimum-agreeing-sources = 2
+single-step-panic-threshold = 1000
+startup-step-panic-threshold = { forward = "inf", backward = 86400 }

@@ -1,0 +1,25 @@
+# Maintainer: Sebastien Rousseau <sebastien@beonux.org>
+pkgname=beonux-fonts
+pkgver=0.0.1
+pkgrel=1
+pkgdesc="Beonux Sans, its terminal cut, and fonts for other languages, symbols and emoji"
+arch=('any')
+url="https://github.com/beonux/beonux-fonts"
+license=('OFL-1.1')
+# GTK and Plymouth require adwaita-fonts. Beonux Sans takes its place.
+provides=('ttf-font' 'emoji-font' 'adwaita-fonts')
+conflicts=('adwaita-fonts')
+makedepends=('git' 'make')
+_fonts=ad3216e74958889ef588dd7522894449d8c0e78a
+source=("fonts::git+https://github.com/beonux/beonux-fonts.git#commit=${_fonts}")
+sha256sums=('SKIP')
+
+prepare() {
+    cd "$srcdir/fonts"
+    test "$(git rev-parse HEAD)" = "$_fonts"
+    (cd fonts && sha256sum --quiet -c SHA256SUMS)
+}
+
+package() {
+    make -C "$srcdir/fonts" install DESTDIR="$pkgdir"
+}
