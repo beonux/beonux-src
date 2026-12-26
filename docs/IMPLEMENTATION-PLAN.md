@@ -447,6 +447,9 @@ F1 to F63 keep their IDs. "State" is the finding's state on 2026-12-26. Findings
 | F108 | Low | Product, DX and Observability | The installer holds six colours typed by hand instead of taken from `tokens.json`, and no glossary fixes the words used across six languages | `beonux-install:29`; repository search | Verified | Open | P1.32 |
 | F109 | High | Verification and Reliability | A second rollback moved forward to the version just left, because beonux-upgrade took any other good copy | `src/slots.rs` at `6f2834f`; four tests failed on that code and pass at `0d32a0d` | Verified | Done | P0.24 |
 | F110 | High | Security and Supply Chain | CachyOS's `dux-greeter` 2.2.1 replaced our pinned one, because every profile listed the local repository last and pacman takes the first match. It has no `dux-greeter` command, so the image also fell back to greetd's text login | `pacman -Q` and a screenshot in the image of CI run 51982432509, 2026-12-26; `tests/test_package_sources.py` failed on all three profiles before the fix | Verified | Partial | P0.3 |
+| F111 | High | Architecture and Features | Update pinning, rollback, status and recovery found no boot entry on a real image: systemd mounts the EFI partition at `/boot`, and the tools look in `/efi`, which was an empty folder | `beonux-upgrade status` said `Boot Slots: 0` in the image of CI run 51982432509; with `/efi` linked to `/boot` it listed the entry | Verified | Partial | P0.11 |
+| F112 | High | Architecture and Features | The first boot entry was named `beonux_<version>.efi`, because mkosi expands `%i` in `mkosi.conf` before a profile sets its own `ImageId`. Updates and rollback only count `beonux-v3_<version>.efi`, so the installed version could never be the one to go back to | the boot partition of the same image; `mkosi summary` before and after | Verified | Partial | P0.11 |
+| F113 | Medium | Architecture and Features | `Profiles=znver4` in `mkosi.conf` is added to every build instead of being a default. The other processor profiles override its repositories; the installer does not, so its packages come from the Zen 4 repositories and may not run on other processors | `mkosi --profile installer summary` lists both profiles, 2026-12-26 | Verified | Open | P0.11 |
 
 ## 7. The Plan
 
@@ -753,7 +756,7 @@ systemd-cryptenroll --recovery-key <partition>
 
 #### P0.11. Virtual Machine Tests
 
-- **Problem:** F35, F73, F91.
+- **Problem:** F35, F73, F91. The first runs of the harness found F110 to F113. F111 and F112 are fixed in the source and wait for an image that shows it.
 - **Change:** One QEMU harness with OVMF and swtpm, driven over a serial console and QMP instead of OCR. Five independent jobs: sign-in and shell; install; update; rollback; tamper. The sign-in job also locks the screen, quits niri and expects the greeter (F106). Remove `|| true` from `mkosi.postinst`. Delete the container script or run it for real.
 - **Files:** `scripts/test-vm.py`, `.github/workflows/build-release.yml`, `mkosi.postinst`.
 - **Interface:** `make test-vm CASE=<signin|install|update|rollback|tamper>`.
@@ -1642,6 +1645,6 @@ Carried from version 2, not reopened:
 
 | Plan Version | Date | Change |
 | --- | --- | --- |
-| 3 | 2026-12-26 | lead moves to `beonux/beonux-core`; 15 repositories, 13 of them audited; Rust, Lean, ClusterFuzzLite, image contents, family pins and five outside projects reviewed; F64 to F110, P0.19 to P0.24, P1.17 to P1.32, P2.6 to P2.8, D23 to D41; the owner made D23, D24, D28, D29 and D33 to D37, which put encryption, rollback, the Rust core and Anneal into 0.0.1 |
+| 3 | 2026-12-26 | lead moves to `beonux/beonux-core`; 15 repositories, 13 of them audited; Rust, Lean, ClusterFuzzLite, image contents, family pins and five outside projects reviewed; F64 to F113, P0.19 to P0.24, P1.17 to P1.32, P2.6 to P2.8, D23 to D41; the owner made D23, D24, D28, D29 and D33 to D37, which put encryption, rollback, the Rust core and Anneal into 0.0.1 |
 | 2 | 2026-12-19 | first audit of code across four repositories; F16 to F63, P0.13 to P0.18, P1.12 to P1.16, D12 to D22 |
 | 1 | 2026-12-18 | first plan, from designs; no repository |

@@ -33,6 +33,25 @@ class BootPolicyTests(unittest.TestCase):
         self.assertEqual(uki["Target"]["PathRelativeTo"], "boot")
         self.assertEqual(uki["Target"]["Path"], "/EFI/Linux")
 
+    def test_first_boot_entry_has_the_name_updates_use(self):
+        """mkosi expands %i in mkosi.conf before a profile sets its own ImageId.
+
+        The entry was then beonux_<version>.efi, which neither an update nor a
+        rollback counts as a copy of beonux-v3.
+        """
+        for profile in ("x86-64-v3", "x86-64-v4", "znver4", "installer"):
+            with self.subTest(profile=profile):
+                text = (ROOT / f"mkosi.profiles/{profile}/mkosi.conf").read_text(encoding="utf-8")
+                self.assertRegex(text, r"(?ms)^ImageId=.*^UnifiedKernelImageFormat=%i_%v$")
+
+    def test_efi_leads_to_the_mounted_partition(self):
+        """systemd mounts the EFI partition at /boot; our tools look in /efi."""
+        root = (ROOT / "mkosi.repart/40-root-rw.conf").read_text(encoding="utf-8")
+        self.assertNotRegex(root, r"(?m)^MakeDirectories=.*/efi")
+        links = (ROOT / "mkosi.extra/usr/lib/tmpfiles.d/beonux-efi.conf")
+        self.assertTrue(links.is_file(), "nothing creates the /efi link")
+        self.assertRegex(links.read_text(encoding="utf-8"), r"(?m)^L /efi - - - - boot$")
+
     def test_boot_approval_waits_for_the_trial(self):
         """Approve a boot only through `beonux-upgrade health`, which may take a minute."""
         unit = (ROOT / "mkosi.extra/usr/lib/systemd/system/beonux-health.service").read_text(encoding="utf-8")
