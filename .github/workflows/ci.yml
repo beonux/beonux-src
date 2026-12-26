@@ -42,7 +42,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y pandoc zsh
-          python3 -m pip install --user numpy pillow
+          python3 -m pip install --user --only-binary :all: --require-hashes -r .github/requirements-checks.txt
       - name: Static & security invariant checks
         run: bash scripts/check.sh
       - name: Generator unit & WCAG contrast tests
