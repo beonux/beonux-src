@@ -8,6 +8,7 @@
   "iconThemePerMode": true,
   "fontFamily": "Inter",
   "monoFontFamily": "JetBrains Mono",
+  "blurEnabled": true,
   "radiusMode": "fixed",
   "fixedRadius": 14,
   "notificationTimeoutLow": 6000,

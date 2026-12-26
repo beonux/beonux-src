@@ -45,12 +45,8 @@ window-rule {
     clip-to-geometry true
 }
 
-layer-rule {
-    match namespace="^dms:(bar|dock|control-center|launcher|notifications)$"
-    background-effect {
-        blur true
-    }
-}
+// The shell blurs its own panels to their exact shape (blurEnabled in dms/settings.json).
+// A rule here would blur the full width of the bar and dock and cover window edges.
 
 animations {
     window-open {
