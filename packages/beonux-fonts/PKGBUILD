@@ -1,0 +1,27 @@
+# Maintainer: Sebastien Rousseau <sebastien@beonux.org>
+pkgname=beonux-fonts
+pkgver=0.0.1
+pkgrel=1
+pkgdesc="Beonux Sans for other writing systems, symbols and emoji"
+arch=('any')
+url="https://github.com/beonux/beonux-src/blob/main/docs/TYPOGRAPHY.md"
+license=('OFL-1.1')
+provides=('ttf-font' 'emoji-font')
+makedepends=('git' 'python')
+_tool=fonttools-4.69.1-py3-none-any.whl
+source=("https://files.pythonhosted.org/packages/43/ef/3575cacafe63d7d78b639e815bb3637cd0a66c6365efc5aed636a92cdb12/fonttools-4.69.1-py3-none-any.whl")
+noextract=("$_tool")
+sha256sums=('20e9dfac71694d9eeae48bb53c877bdf43b914794d69a769940728a1929cc835')
+
+build() {
+    # The designs are pinned by digest in script-fonts.tsv. The tool runs from its checked archive.
+    local script="$startdir/../../scripts/build-script-fonts.py"
+    PYTHONPATH="$srcdir/$_tool" python3 "$script" fetch "$srcdir/designs"
+    PYTHONPATH="$srcdir/$_tool" python3 "$script" build "$srcdir/designs" "$srcdir/fonts"
+}
+
+package() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/beonux-sans-languages" "$srcdir"/fonts/*.ttf
+    install -Dm644 "$startdir/../../mkosi.extra/usr/share/licenses/beonux-sans-languages/OFL.txt" \
+        "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+}

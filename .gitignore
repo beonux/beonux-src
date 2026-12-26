@@ -23,6 +23,7 @@ packages/dux-greeter/dux-greeter/
 packages/**/*.pkg.tar.zst
 packages/**/*.pkg.tar.zst.sig
 mkosi.localrepo/
+packages/**/*.log
 # Rust build artifacts
 target/
 mkosi.extra/usr/local/bin/beonux-ctl
