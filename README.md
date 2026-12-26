@@ -162,7 +162,7 @@ An editor, a browser and a terminal can change every day. Your system files have
 
 The CachyOS kernel and CPU-specific repositories give you a build for your processor. Compare the same workload on the same hardware before drawing conclusions about speed.
 
-A/B recovery is a design goal for this preview. The boot entry allows three tries. The health service checks that the greeter service is active and that no units have failed before boot approval. A working desktop, two suitable slots and successful fallback still need a test on the target image. Keep a separate backup of your files.
+A/B recovery is a design goal for this preview. The boot entry allows three tries. Before a boot is approved, the health service checks that the login screen has run for ten seconds without a restart and that no units have failed. A working desktop, two suitable slots and successful fallback still need a test on the target image. Keep a separate backup of your files.
 
 ### Give your windows room
 

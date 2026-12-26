@@ -68,7 +68,7 @@ The critical findings of plan version 2 (default root password, default user, au
 | P0.15 Green CI, protected main | Partial | PR #8 green | the ruleset |
 | P0.8 Updates | Partial | transfers now name usr, usr-verity and usr-verity-sig | an update that has been run |
 | P0.7 Signing | Partial | `build-release-image.sh` and `sign-release-bundle.sh` exist, run by hand | a tag-triggered release; Secure Boot enrolment |
-| P0.24 Rust core | Partial | `beonux-decisions` at `66e9335` holds version order, rollback choice and the trial decision; beonux-upgrade `0d32a0d` calls the first two | image match, disk and policy decisions; a caller for the trial decision |
+| P0.24 Rust core | Partial | `beonux-decisions` at `66e9335` holds version order, rollback choice and the trial decision; beonux-upgrade calls all three | image match, disk and policy decisions |
 | P1.31 Anneal | Partial | Anneal reports `CRATE VERIFIED (3/3)` for `beonux-decisions` ([CI run](https://github.com/beonux/beonux-decisions/actions/runs/51966291233), 2026-12-26) | the same for each new decision |
 
 **Next:** two lines of work that do not wait for each other: the rest of the Rust core (P0.24), each decision proved as it is added (P1.31); and the virtual machine (P0.11), then encryption (P0.6), updates (P0.8) and rollback (P0.9). P0.19, P0.21, P0.16, P0.22 and P0.10 are small and run beside it.
@@ -340,7 +340,7 @@ F1 to F63 keep their IDs. "State" is the finding's state on 2026-12-26. Findings
 | F1 | Critical | Security and Supply Chain | No recovery-key handling at install; a TPM fault with a lost key means total data loss | plan 1 review of the early plan | Read | Open | P0.6 |
 | F2 | Critical | Security and Supply Chain | Sealing to raw PCR 11 breaks unlock after every UKI update | plan 1 | Inferred | Open | P0.23 |
 | F3 | Medium | Architecture and Features | 6 GiB slots and a 2 GiB ESP waste about 5 GiB | plan 1; still in the repo plan, lines 28 to 33 | Read | Done | P0.4 |
-| F4 | High | Verification and Reliability | Blessing on graphical.target passes when the greeter or shell crashes | plan 1 | Inferred | Open | P0.9 |
+| F4 | High | Verification and Reliability | Blessing on graphical.target passes when the greeter or shell crashes | reproduced 2026-12-26 in a container with systemd 262: the old service approved a login screen that crashed at once; `beonux-upgrade health` refuses it | Verified | Partial | P0.9 |
 | F5 | Low | Security and Supply Chain | `security=apparmor` is ignored when `lsm=` is set | plan 1 | Inferred | Open | P0.5 |
 | F6 | Medium | Architecture and Features | An EROFS root with an /etc overlay complicates factory reset | plan 1 | Inferred | Open | P0.4 |
 | F7 | Medium | Architecture and Features | systemd 262 renamed the sysupdate units | plan 1 | Read | Open | P0.8 |
@@ -463,7 +463,7 @@ Marks compare with plan version 2. Items that depend on an open decision say so.
 | P0.6 Disk encryption and recovery key | Modified | Next | LUKS2 with a passphrase and a recovery key, made by the installer (D34) | the installed disk opens with either and with nothing else |
 | P0.7 Signing and Secure Boot | Modified | Partial | keys outside CI; enrolment | the released UKI verifies against the release certificate |
 | P0.8 Updates | Modified | Partial | run a real A to B update; settle the host | the new version boots from the idle slot |
-| P0.9 Health check and blessing | Modified | Next | check the greeter's process and the user session's shell | a crashed greeter leaves the slot unblessed |
+| P0.9 Health check and blessing | Modified | Partial | the virtual machine test; report a shell crash loop; name the failed version | a crashed greeter leaves the slot unblessed |
 | P0.10 Session defaults and keyboard | Modified | Partial | the person's own keyboard layout, everywhere; binds per the Workbook | a French layout works at the console, greeter and desktop |
 | P0.11 Virtual machine tests | Modified | Partial | sign-in, shell, update, rollback, tampering | five jobs required on main |
 | P0.12 Hardening | Modified | Partial | drop package front ends; per-profile pacman.conf | the denied-package list is empty |
@@ -727,11 +727,11 @@ systemd-cryptenroll --recovery-key <partition>
 #### P0.9. Health Check and Blessing
 
 - **Problem:** F4, F34: greetd being active does not mean a person can sign in.
-- **Change:** Before sign-in, check that the greeter process has been alive for 10 seconds and no unit failed. The user session reports a shell crash loop separately; it cannot block blessing, because nobody may have signed in yet.
-- **Files:** `beonux-health.service`, beonux-upgrade `health.rs`.
-- **Interface:** `beonux-upgrade health --require greeter,units`.
-- **Test first:** Replace the greeter with `/bin/false` in a virtual machine: the slot is blessed today.
-- **Done when:** That slot is not blessed the machine returns to the old one, and `beonux-ctl update` names the failed version and does not offer it again.
+- **Change:** Done: before a start is approved, `beonux-upgrade health` checks that greetd, which exits when its greeter does, has run for 10 seconds without a restart and that no unit failed. Left: the user session reports a shell crash loop separately; it cannot block blessing, because nobody may have signed in yet.
+- **Files:** `beonux-health.service`, beonux-upgrade `src/trial.rs`.
+- **Interface:** `beonux-upgrade health`, with no options: exit status 0 keeps the system.
+- **Test first:** Replace the greeter with `/bin/false`: the old service approved it in a container; the same test on a beonux image is P0.11's.
+- **Done when:** That slot is not blessed, the machine returns to the old one, and `beonux-ctl update` names the failed version and does not offer it again.
 - **Gate:** the virtual machine job, required.
 - **Breaking:** none.
 - **Rollback:** revert.
@@ -1505,7 +1505,7 @@ The launch date is fixed by `AGENTS.md`; targets after it are proposals. Version
 
 **If a gate is red on 2027-01-01,** launch the source that day and publish the image when the gate is green. Do not weaken a gate to meet the date. None of the six passes today, the core holds three decisions of six and six days remain, so plan for the image to follow the source. Anneal has now verified one real function, but a simple one: choosing a slot and permitting a disk to be erased will take more. No image date is given until those are proved and one update has been undone in a virtual machine. The preview's bundle is signed by hand with the existing script; the signing pipeline and Secure Boot follow in 0.0.4, and the release page says so.
 
-**This week:** version order, rollback choice and the trial decision are done; next in P0.24, the boot check that calls the last one; P0.11, then P0.6, P0.8 and P0.9 on top of it; beside them P0.22, P1.14, P0.10's keyboard fix, P0.21, P0.16, P0.19 and P1.25. No answer is needed from the owner for these.
+**This week:** version order, rollback choice and the trial decision are done and in use; next in P0.24, image match and permission to erase a disk; P0.11, then P0.6, P0.8 and P0.9 on top of it; beside them P0.22, P1.14, P0.10's keyboard fix, P0.21, P0.16, P0.19 and P1.25. No answer is needed from the owner for these.
 
 ## 8. Risks and Trade-offs
 

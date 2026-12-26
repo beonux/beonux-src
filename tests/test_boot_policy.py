@@ -1,9 +1,6 @@
 """Regression checks for update targeting and boot approval."""
 import configparser
-import os
 from pathlib import Path
-import subprocess
-import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,17 +33,10 @@ class BootPolicyTests(unittest.TestCase):
         self.assertEqual(uki["Target"]["PathRelativeTo"], "boot")
         self.assertEqual(uki["Target"]["Path"], "/EFI/Linux")
 
-    def test_failed_unit_probe(self):
-        """Run `test_failed_unit_probe`."""
-        with tempfile.TemporaryDirectory() as directory:
-            systemctl = Path(directory, "systemctl")
-            for probe, expected in [("exit 0", 0), ("echo failed.service", 1), ("exit 7", 7)]:
-                with self.subTest(probe=probe):
-                    systemctl.write_text("#!/bin/sh\n" + probe + "\n")
-                    systemctl.chmod(0o755)
-                    result = subprocess.run(
-                        [ROOT / "mkosi.extra/usr/libexec/beonux-check-failed-units"],
-                        env={**os.environ, "PATH": directory + os.pathsep + os.environ["PATH"]},
-                        capture_output=True,
-                    )
-                    self.assertEqual(result.returncode, expected)
+    def test_boot_approval_waits_for_the_trial(self):
+        """Approve a boot only through `beonux-upgrade health`, which may take a minute."""
+        unit = (ROOT / "mkosi.extra/usr/lib/systemd/system/beonux-health.service").read_text(encoding="utf-8")
+        settings = [line.split("=", 1) for line in unit.splitlines() if "=" in line and line[0] != "#"]
+        self.assertEqual([v for k, v in settings if k == "ExecStart"], ["/usr/bin/beonux-upgrade health"])
+        self.assertGreater(int(dict(settings)["TimeoutStartSec"]), 60)
+        self.assertEqual(dict(settings)["RequiredBy"], "boot-complete.target")
