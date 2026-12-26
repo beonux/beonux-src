@@ -450,6 +450,7 @@ F1 to F63 keep their IDs. "State" is the finding's state on 2026-12-26. Findings
 | F111 | High | Architecture and Features | Update pinning, rollback, status and recovery found no boot entry on a real image: systemd mounts the EFI partition at `/boot`, and the tools look in `/efi`, which was an empty folder | `beonux-upgrade status` said `Boot Slots: 0` in the image of CI run 51982432509; with `/efi` linked to `/boot` it listed the entry | Verified | Partial | P0.11 |
 | F112 | High | Architecture and Features | The first boot entry was named `beonux_<version>.efi`, because mkosi expands `%i` in `mkosi.conf` before a profile sets its own `ImageId`. Updates and rollback only count `beonux-v3_<version>.efi`, so the installed version could never be the one to go back to | the boot partition of the same image; `mkosi summary` before and after | Verified | Partial | P0.11 |
 | F113 | Medium | Architecture and Features | `Profiles=znver4` in `mkosi.conf` is added to every build instead of being a default. The other processor profiles override its repositories; the installer does not, so its packages come from the Zen 4 repositories and may not run on other processors | `mkosi --profile installer summary` lists both profiles, 2026-12-26 | Verified | Open | P0.11 |
+| F114 | High | Security and Supply Chain | llama.cpp's package starts `llama-server` for every account at sign-in. It listens on `127.0.0.1:9931` with no key and accepts requests from any web origin, against the zero-ports rule | `ss -tlnp` and the program's own log in the image of CI run 51982432509, 2026-12-26 | Verified | Partial | P0.11 |
 
 ## 7. The Plan
 
@@ -756,7 +757,7 @@ systemd-cryptenroll --recovery-key <partition>
 
 #### P0.11. Virtual Machine Tests
 
-- **Problem:** F35, F73, F91. The first runs of the harness found F110 to F113. F111 and F112 are fixed in the source and wait for an image that shows it.
+- **Problem:** F35, F73, F91. The first runs of the harness found F110 to F114. F110, F111, F112 and F114 are fixed in the source and wait for the jobs to pass on an image.
 - **Change:** One QEMU harness with OVMF and swtpm, driven over a serial console and QMP instead of OCR. Five independent jobs: sign-in and shell; install; update; rollback; tamper. The sign-in job also locks the screen, quits niri and expects the greeter (F106). Remove `|| true` from `mkosi.postinst`. Delete the container script or run it for real.
 - **Files:** `scripts/test-vm.py`, `.github/workflows/build-release.yml`, `mkosi.postinst`.
 - **Interface:** `make test-vm CASE=<signin|install|update|rollback|tamper>`.
@@ -1645,6 +1646,6 @@ Carried from version 2, not reopened:
 
 | Plan Version | Date | Change |
 | --- | --- | --- |
-| 3 | 2026-12-26 | lead moves to `beonux/beonux-core`; 15 repositories, 13 of them audited; Rust, Lean, ClusterFuzzLite, image contents, family pins and five outside projects reviewed; F64 to F113, P0.19 to P0.24, P1.17 to P1.32, P2.6 to P2.8, D23 to D41; the owner made D23, D24, D28, D29 and D33 to D37, which put encryption, rollback, the Rust core and Anneal into 0.0.1 |
+| 3 | 2026-12-26 | lead moves to `beonux/beonux-core`; 15 repositories, 13 of them audited; Rust, Lean, ClusterFuzzLite, image contents, family pins and five outside projects reviewed; F64 to F114, P0.19 to P0.24, P1.17 to P1.32, P2.6 to P2.8, D23 to D41; the owner made D23, D24, D28, D29 and D33 to D37, which put encryption, rollback, the Rust core and Anneal into 0.0.1 |
 | 2 | 2026-12-19 | first audit of code across four repositories; F16 to F63, P0.13 to P0.18, P1.12 to P1.16, D12 to D22 |
 | 1 | 2026-12-18 | first plan, from designs; no repository |

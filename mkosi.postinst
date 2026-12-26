@@ -67,6 +67,9 @@ for file in usr/bin/beonux-upgrade usr/bin/beonux-recovery usr/bin/dux-greeter u
     test -s "${ROOT}/$file" || { echo "Missing desktop component: $file" >&2; exit 1; }
 done
 systemctl --root="${ROOT}" --global enable beonux-seed-config.service dms.service
+# llama.cpp's package starts a web server for every account, without a key and
+# open to any web page. beonux-ai.service is the one we offer.
+systemctl --root="${ROOT}" --global disable llama-server.service
 
 # 5. Explicitly disable insecure, redundant, or tty1-conflicting services
 systemctl --root="${ROOT}" disable systemd-timesyncd.service sshd.service getty@tty1.service systemd-networkd-wait-online.service 2>/dev/null || true

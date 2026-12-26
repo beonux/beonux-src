@@ -52,6 +52,11 @@ class BootPolicyTests(unittest.TestCase):
         self.assertTrue(links.is_file(), "nothing creates the /efi link")
         self.assertRegex(links.read_text(encoding="utf-8"), r"(?m)^L /efi - - - - boot$")
 
+    def test_no_model_server_starts_by_itself(self):
+        """Its package enables a web server for every account, open to any web page."""
+        script = (ROOT / "mkosi.postinst").read_text(encoding="utf-8")
+        self.assertRegex(script, r'(?m)^systemctl --root="\$\{ROOT\}" --global disable llama-server\.service$')
+
     def test_boot_approval_waits_for_the_trial(self):
         """Approve a boot only through `beonux-upgrade health`, which may take a minute."""
         unit = (ROOT / "mkosi.extra/usr/lib/systemd/system/beonux-health.service").read_text(encoding="utf-8")
