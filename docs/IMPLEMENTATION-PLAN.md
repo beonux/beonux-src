@@ -446,6 +446,7 @@ F1 to F63 keep their IDs. "State" is the finding's state on 2026-12-26. Findings
 | F107 | Medium | Verification and Reliability | The Rust that makes decisions cannot be checked by Anneal as written: it uses `String`, maps, closures and formatted errors, which Anneal's documents do not list as supported | `beonux-upgrade/src/version.rs`, `cli/beonux-ctl/src/lib.rs`; Anneal alpha guide | Read | Open | P1.31 |
 | F108 | Low | Product, DX and Observability | The installer holds six colours typed by hand instead of taken from `tokens.json`, and no glossary fixes the words used across six languages | `beonux-install:29`; repository search | Verified | Open | P1.32 |
 | F109 | High | Verification and Reliability | A second rollback moved forward to the version just left, because beonux-upgrade took any other good copy | `src/slots.rs` at `6f2834f`; four tests failed on that code and pass at `0d32a0d` | Verified | Done | P0.24 |
+| F110 | High | Security and Supply Chain | CachyOS's `dux-greeter` 2.2.1 replaced our pinned one, because every profile listed the local repository last and pacman takes the first match. It has no `dux-greeter` command, so the image also fell back to greetd's text login | `pacman -Q` and a screenshot in the image of CI run 51982432509, 2026-12-26; `tests/test_package_sources.py` failed on all three profiles before the fix | Verified | Partial | P0.3 |
 
 ## 7. The Plan
 
@@ -641,7 +642,7 @@ Screen sharing needs a replacement portal, whose size is not subtracted. Intel g
 
 #### P0.3. Frozen, Reproducible Inputs
 
-- **Problem:** F28 and F69 are fixed; F36 remains. Packages come from rolling mirrors, so two builds a day apart differ.
+- **Problem:** F28 and F69 are fixed; F36 remains, and F110 until an image is seen to hold our greeter. Packages come from rolling mirrors, so two builds a day apart differ.
 - **Change:** Set mkosi's `Snapshot=` for Arch, which its manual documents. CachyOS repositories need their own dated copy or must be dropped for that build: whether they publish snapshots is Unverified. claude-squad is gone (D38). Set `SourceDateEpoch=` from the commit and a fixed `Seed=`.
 - **Files:** `mkosi.conf`, `mkosi.profiles/*/sandbox/etc/pacman.conf`, `packages/*/PKGBUILD`, `scripts/build-local.sh`.
 - **Interface:**
@@ -1641,6 +1642,6 @@ Carried from version 2, not reopened:
 
 | Plan Version | Date | Change |
 | --- | --- | --- |
-| 3 | 2026-12-26 | lead moves to `beonux/beonux-core`; 15 repositories, 13 of them audited; Rust, Lean, ClusterFuzzLite, image contents, family pins and five outside projects reviewed; F64 to F109, P0.19 to P0.24, P1.17 to P1.32, P2.6 to P2.8, D23 to D41; the owner made D23, D24, D28, D29 and D33 to D37, which put encryption, rollback, the Rust core and Anneal into 0.0.1 |
+| 3 | 2026-12-26 | lead moves to `beonux/beonux-core`; 15 repositories, 13 of them audited; Rust, Lean, ClusterFuzzLite, image contents, family pins and five outside projects reviewed; F64 to F110, P0.19 to P0.24, P1.17 to P1.32, P2.6 to P2.8, D23 to D41; the owner made D23, D24, D28, D29 and D33 to D37, which put encryption, rollback, the Rust core and Anneal into 0.0.1 |
 | 2 | 2026-12-19 | first audit of code across four repositories; F16 to F63, P0.13 to P0.18, P1.12 to P1.16, D12 to D22 |
 | 1 | 2026-12-18 | first plan, from designs; no repository |
