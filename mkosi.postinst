@@ -23,7 +23,7 @@ if [ -x "${ROOT}/usr/bin/dux-greeter" ]; then
 vt = 1
 
 [default_session]
-command = "dux-greeter --command niri-session"
+command = "dux-greeter --command niri"
 user = "greeter"
 EOF
 fi
