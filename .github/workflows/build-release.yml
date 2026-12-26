@@ -23,12 +23,18 @@ jobs:
   # Ubuntu runner labelled avx512 (on Zen 4 or newer). That runner never
   # takes pull requests, so code from a fork never reaches it.
   build-images:
+    name: build-images (${{ matrix.profile }}${{ matrix.build == 'next' && ', next version' || '' }})
     needs: check
     runs-on: ${{ matrix.profile == 'x86-64-v3' && 'ubuntu-latest' || fromJSON('["self-hosted", "linux", "x64", "avx512"]') }}
     strategy:
       fail-fast: false
       matrix:
         profile: ${{ fromJSON(github.event_name == 'pull_request' && '["x86-64-v3"]' || '["znver4", "x86-64-v3", "x86-64-v4", "znver4,nvidia"]') }}
+        build: [candidate]
+        # A second, newer version, so the tests below have something to update to.
+        include:
+          - profile: x86-64-v3
+            build: next
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -69,7 +75,7 @@ jobs:
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           fi
           # CI uses disposable trust material and produces development builds only.
-          VERSION="0.0.1-dev.${GITHUB_RUN_NUMBER}"
+          VERSION="0.0.1-dev.$((GITHUB_RUN_NUMBER + ${{ matrix.build == 'next' && 1 || 0 }}))"
           compression=(--compress-level=3)
           bash scripts/build-image-packages.sh
           "$MKOSI" genkey
@@ -115,7 +121,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: boot-${{ matrix.profile }}
+          name: boot-${{ matrix.profile }}${{ matrix.build == 'next' && '-next' || '' }}
           path: build/boot-check/
           if-no-files-found: ignore
           retention-days: 14
@@ -123,7 +129,7 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: beonux-${{ matrix.profile }}
+          name: beonux-${{ matrix.profile }}${{ matrix.build == 'next' && '-next' || '' }}
           path: |
             mkosi.output/*.raw.zst
             mkosi.output/*.efi
@@ -131,4 +137,74 @@ jobs:
             mkosi.output/*.cdx.json
             mkosi.output/*.manifest
             mkosi.output/SHA256SUMS
+          retention-days: ${{ matrix.build == 'next' && 1 || 14 }}
+
+  # Start the finished image and hold it to what it promises. Nothing in it is
+  # changed for the test: see scripts/test-vm.py.
+  test-images:
+    name: test-images (${{ matrix.case }})
+    needs: build-images
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read # to fetch the images that this run built
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [signin, update, rollback, tamper]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install QEMU and its firmware
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 libopengl0 ovmf qemu-system-modules-opengl qemu-system-x86 zstd
+          sudo chmod o+rw /dev/kvm
+
+      - name: Make a graphics device for QEMU to draw with
+        if: matrix.case == 'signin'
+        run: |
+          sudo modprobe vgem
+          sudo udevadm settle
+          sudo chmod o+rw /dev/dri/renderD*
+
+      - name: Fetch the images
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CASE: ${{ matrix.case }}
+        run: |
+          fetch() {
+            gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$1" --dir "$2"
+            (cd "$2" && sha256sum --check --quiet SHA256SUMS)
+          }
+          fetch beonux-x86-64-v3 "$RUNNER_TEMP/image"
+          disk=("$RUNNER_TEMP"/image/beonux-v3_*[0-9].raw.zst)
+          for file in "${disk[@]}"; do
+            [[ $file == *.usr* ]] || zstd -q -d --sparse "$file" -o "$RUNNER_TEMP/disk.raw"
+          done
+          rm -r "$RUNNER_TEMP/image"
+          if [[ $CASE == update || $CASE == rollback ]]; then
+            fetch beonux-x86-64-v3-next "$RUNNER_TEMP/next"
+          fi
+          df -h "$RUNNER_TEMP"
+
+      - name: Test ${{ matrix.case }}
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          next=()
+          [[ ! -d $RUNNER_TEMP/next ]] || next=(--next "$RUNNER_TEMP/next")
+          TMPDIR="$RUNNER_TEMP" python3 scripts/test-vm.py "$CASE" "$RUNNER_TEMP/disk.raw" build/test-vm "${next[@]}"
+
+      - name: Upload the logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-${{ matrix.case }}
+          path: build/test-vm/
+          if-no-files-found: ignore
           retention-days: 14

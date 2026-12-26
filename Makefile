@@ -10,6 +10,7 @@ help:
 	@echo "  make bench              Run performance & generator latency benchmarks"
 	@echo "  make test-container     Run fast OCI container smoke tests (Podman)"
 	@echo "  make test-vm            Boot Beonux in QEMU + OVMF + swtpm (PROFILE=$(PROFILE))"
+	@echo "  make test-vm CASE=...   Test signin, update, rollback or tamper on IMAGE=disk.raw (NEXT=folder)"
 	@echo "  make build              Build mkosi image (PROFILE=$(PROFILE), VERSION=$(VERSION))"
 	@echo "  make iso                Build Beonux Live/Install ISO (archiso, Desktop Edition)"
 	@echo "  make build-dux-greeter  Build pinned-source dux-greeter into mkosi.localrepo/"
@@ -39,8 +40,13 @@ bench:
 test-container:
 	@bash scripts/test-container.sh
 
+# With CASE, test one promise of the disk image IMAGE; NEXT is the folder of a newer build.
 test-vm:
+ifdef CASE
+	@python3 scripts/test-vm.py "$(CASE)" "$(IMAGE)" build/test-vm $(if $(NEXT),--next "$(NEXT)")
+else
 	@bash scripts/test-vm.sh "$(PROFILE)" --gui
+endif
 
 build-dux-greeter:
 	@bash scripts/build-dux-greeter.sh

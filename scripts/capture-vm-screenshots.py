@@ -14,26 +14,25 @@ import struct
 import subprocess
 import sys
 import time
+import zlib
 
 
 def _save_ppm_as_png(ppm_path: str, out_png: str) -> str:
-    try:
-        from PIL import Image
-        with Image.open(ppm_path) as img:
-            img.save(out_png, "PNG")
-        os.remove(ppm_path)
-        return out_png
-    except Exception:
-        for tool in ("magick", "convert"):
-            if shutil.which(tool):
-                subprocess.run([tool, ppm_path, out_png], check=True)
-                os.remove(ppm_path)
-                return out_png
-        if shutil.which("ffmpeg"):
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", ppm_path, out_png], check=True)
-            os.remove(ppm_path)
-            return out_png
-        return ppm_path
+    """Rewrite QEMU's binary PPM picture as a PNG file and remove the original."""
+    with open(ppm_path, "rb") as f:
+        _, size, _, pixels = f.read().split(b"\n", 3)
+    width, height = map(int, size.split())
+    rows = b"".join(b"\0" + pixels[y * width * 3:(y + 1) * width * 3] for y in range(height))
+
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        """Frame one part of a PNG file with its length and checksum."""
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    with open(out_png, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+    os.remove(ppm_path)
+    return out_png
 
 
 class QmpClient:
