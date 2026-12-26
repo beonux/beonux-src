@@ -58,7 +58,7 @@ The critical findings of plan version 2 (default root password, default user, au
 | Rust | 12 tests pass, clippy and rustdoc clean, `cargo audit` clean, 0 dependencies | local runs, section 11 |
 | Python | 40 tests pass | `python3 -m unittest discover -s tests` |
 
-**Hygiene.** Dependabot alerts, secret scanning and push protection were off on beonux-src and were turned on during this audit; both show 0 alerts. They are on for beonux-core and beonux-upgrade too, and still off on the other members (P0.19). No repository except beonux-icons has a ruleset.
+**Hygiene.** Dependabot alerts, secret scanning and push protection were off on beonux-src and were turned on during this audit; both show 0 alerts. Since 2026-12-26 they are on for every member except beonux-iso (P0.19). No repository except beonux-icons has a ruleset.
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
@@ -122,9 +122,9 @@ The critical findings of plan version 2 (default root password, default user, au
 | D35 | First-party Rust is validated in Lean and must be green in [google/anneal](https://github.com/google/anneal) | 2026-12-26 | P1.31; approves `cargo-anneal` as a check tool, not a dependency of any program |
 | D28 | The product name is "beonux", in lower case, everywhere | 2026-12-26 | P1.14, moved into 0.0.1 so that no release carries the other spelling |
 | D24 | The Rust core lives in its own repository, `beonux-core` | 2026-12-26 | P0.24, P0.20, P1.17. Programs pin it by commit, so a change to the core needs one more commit in each repository that uses it (P1.21) |
-| D16 | Security problems are reported through GitHub's private form | 2026-12-26 | P0.16; on for beonux-src, beonux-iso, beonux-core and beonux-upgrade; SECURITY.md here names only the form |
+| D16 | Security problems are reported through GitHub's private form | 2026-12-26 | P0.16; on for all 15 repositories; SECURITY.md here names only the form |
 | D26 | The local model listens on a private Unix socket, never a port | 2026-12-26 | P0.21; whether the packaged `llama-server` supports one is its first test |
-| D38 | claude-squad leaves the image | 2026-12-26 | P0.3, which removes the package and its line in `mkosi.conf` |
+| D38 | claude-squad leaves the image | 2026-12-26 | done under P0.3: the package and its line in `mkosi.conf` are gone |
 | D39 | A rollback never moves to a newer version | 2026-12-26 | P0.24; done in beonux-upgrade `0d32a0d` (F109) |
 | D40 | Each release series is named after a band, in alphabetical order from Prodigy: `beonux-src 0.0.1 (Prodigy)`. No adjective. Tags and branches keep the version number | 2026-12-26 | the rule is in `AGENTS.md`; the name changes with each minor or major version, so 0.0.1 to 0.0.999 are all Prodigy |
 | D37 | Anneal is required for the preview, and the Rust core must exist first | 2026-12-26 | P0.24 and P1.31 move into 0.0.1; the image waits for both |
@@ -158,7 +158,6 @@ The critical findings of plan version 2 (default root password, default user, au
 | THREAT_MODEL.md names five Lean theorems as evidence | none is in this repository; all five are in 10 siblings | P1.18 |
 | README and AGENTS.md: zero listening ports | `beonux-ai.service`, when enabled, listens on 127.0.0.1:11434 | P0.21 |
 | `offline_only: true` in the assistant's policy | the value is never read | P0.21 |
-| `packages/claude-squad/PKGBUILD`: "Pinned-source" | no commit pin, `sha256sums=('SKIP')` | P0.3 |
 | `make iso` builds an ISO | `scripts/buildiso.sh` needs an `archiso/` directory that moved to beonux-iso | P1.25 |
 | CI job "Container Smoke" | no container runs | P0.11 |
 | znver4 is the default | CI has never built it | P0.22 |
@@ -258,8 +257,7 @@ Adoption was not measured.
 
 - F66: a policy file with a syntax error is replaced by permissive defaults.
 - F20, F21: no pipeline-signed release, no encryption.
-- F69: claude-squad is built from an unpinned source.
-- F70, F71: scanners off across the organisation; private reporting off where SECURITY.md relies on it.
+- F70: scanners are off on beonux-iso, and nothing checks that they stay on elsewhere.
 
 **Plan blind spots.** Version 2 did not review the search and assistant programs.
 
@@ -406,9 +404,9 @@ F1 to F63 keep their IDs. "State" is the finding's state on 2026-12-26. Findings
 | F66 | High | Security and Supply Chain | A malformed `ai-policy.json` is ignored and defaults apply, including `allow_file_read: true`. With a policy that said false plus a trailing comma, `beonux-search` still indexed and returned a private file | reproduced 2026-12-26 | Verified | Open | P0.21 |
 | F67 | High | Security and Supply Chain | `offline_only` is never read, and `local_endpoint` may be any URL, so a policy file can send prompts and file content off the machine | `beonux-assist:49,53,103,124` | Read | Open | P0.21 |
 | F68 | Medium | Security and Supply Chain | The search index keeps up to 4,096 bytes of each text file, in a database created with mode 0644 under the usual umask | `beonux-search`; `ls -l search.db` | Verified | Open | P0.21 |
-| F69 | High | Security and Supply Chain | claude-squad is in the image from an unpinned source with `SKIP`, under a "Pinned-source" comment | `packages/claude-squad/PKGBUILD`; `mkosi.conf:191` | Read | Open | P0.3 |
-| F70 | High | Security and Supply Chain | Dependabot alerts and secret scanning were off on 10 of 13 repositories (9 after this audit); 12 have no ruleset | `gh api repos/beonux/<repo>` | Verified | Partial | P0.19 |
-| F71 | High | Security and Supply Chain | Private vulnerability reporting is off on beonux-src and beonux-iso, though their SECURITY.md sends reporters there | `gh api .../private-vulnerability-reporting`; beonux-shell is on, the other 10 not checked | Verified | Open | P0.16 |
+| F69 | High | Security and Supply Chain | claude-squad is in the image from an unpinned source with `SKIP`, under a "Pinned-source" comment | `packages/claude-squad/PKGBUILD` and `mkosi.conf:191` at `546cce3`; removed, and `tests/test_package_sources.py` now rejects a source without a commit | Verified | Done | P0.3 |
+| F70 | High | Security and Supply Chain | Dependabot alerts and secret scanning were off on 10 of 13 repositories (only beonux-iso since 2026-12-26); 12 have no ruleset | `gh api repos/beonux/<repo>` | Verified | Partial | P0.19 |
+| F71 | High | Security and Supply Chain | Private vulnerability reporting is off on beonux-src and beonux-iso, though their SECURITY.md sends reporters there | `gh api .../private-vulnerability-reporting`; on for all 15 repositories since 2026-12-26; some SECURITY.md files still name a mailbox | Verified | Partial | P0.16 |
 | F72 | High | Performance and Resources | The default profile is znver4, which no CI run has built; 0 runners are registered | `gh run list`; runners API | Verified | Open | P0.22 |
 | F73 | High | Verification and Reliability | The boot test ends at the account prompt, read by OCR; no sign-in, shell, update or rollback is tested | `build-release.yml` | Read | Open | P0.11 |
 | F74 | Medium | Verification and Reliability | Lean `BootHealth.isHealthy` requires the shell; the real unit checks greetd and failed units only | `beonux-health.service`; `Security.lean` | Read | Open | P1.18 |
@@ -605,7 +603,7 @@ Installed sizes come from the Arch package databases on 2026-12-26, joined to th
 | --- | --- | --- | --- |
 | GNOME portal and Nautilus out, gtk portal kept | 141 | 516 | D31 |
 | Developer and AI tools to extensions | 23 | 462 | D27 |
-| Package front ends, claude-squad | 5 | not known | D27 |
+| Package front ends | 4 | not known | D27 |
 | `systemd-ukify` and its Python modules | 5 | 10 | none; confirm nothing builds a UKI on the machine |
 | All of the above | 176 | 989 | |
 | Vendored shell copy (files, not packages) | none | 52 | none |
@@ -642,8 +640,8 @@ Screen sharing needs a replacement portal, whose size is not subtracted. Intel g
 
 #### P0.3. Frozen, Reproducible Inputs
 
-- **Problem:** F28 is fixed; F36 and F69 remain. Packages come from rolling mirrors, so two builds a day apart differ.
-- **Change:** Set mkosi's `Snapshot=` for Arch, which its manual documents. CachyOS repositories need their own dated copy or must be dropped for that build: whether they publish snapshots is Unverified. Pin claude-squad by commit or drop it (D27). Set `SourceDateEpoch=` from the commit and a fixed `Seed=`.
+- **Problem:** F28 and F69 are fixed; F36 remains. Packages come from rolling mirrors, so two builds a day apart differ.
+- **Change:** Set mkosi's `Snapshot=` for Arch, which its manual documents. CachyOS repositories need their own dated copy or must be dropped for that build: whether they publish snapshots is Unverified. claude-squad is gone (D38). Set `SourceDateEpoch=` from the commit and a fixed `Seed=`.
 - **Files:** `mkosi.conf`, `mkosi.profiles/*/sandbox/etc/pacman.conf`, `packages/*/PKGBUILD`, `scripts/build-local.sh`.
 - **Interface:**
 
@@ -655,7 +653,7 @@ Snapshot=<YYYY/MM/DD>
 Seed=<uuid>
 ```
 
-- **Test first:** `check-sources.py` rejects any git source without a 40-character commit; it fails on claude-squad today.
+- **Test first:** `check-sources.py` rejects any git source without a 40-character commit; done on 2026-12-26 as `tests/test_package_sources.py`, which failed on claude-squad.
 - **Done when:** Two clean builds of one commit give the same usr root hash.
 - **Gate:** weekly rebuild comparison; `check-sources.py` in `make check`.
 - **Breaking:** none.
@@ -809,8 +807,8 @@ systemd-cryptenroll --recovery-key <partition>
 - **Change:** Turn on private vulnerability reporting in every repository. Use one domain: SECURITY.md here now names the form and no mailbox; other members still need the same edit.
 - **Files:** `SECURITY.md`; repository settings.
 - **Interface:** none.
-- **Test first:** The API returned `false` for beonux-src and beonux-iso until 2026-12-26, and still does for members not yet done.
-- **Done when:** It returns `true` for all 13.
+- **Test first:** The API returned `false` for beonux-src and beonux-iso until 2026-12-26. It now returns `true` for all 15; a SECURITY.md that names a mailbox still fails.
+- **Done when:** It returns `true` for all 15 and no SECURITY.md names a mailbox.
 - **Gate:** P0.19's audit.
 - **Breaking:** none.
 - **Rollback:** revert.
@@ -831,7 +829,7 @@ systemd-cryptenroll --recovery-key <partition>
 
 #### P0.19. Organisation Settings as Code
 
-- **Problem:** F70. beonux-src's scanners were enabled on 2026-12-26; 9 repositories remain.
+- **Problem:** F70. On 2026-12-26 the scanners were enabled everywhere except beonux-iso, by hand. Nothing would notice if one were switched off.
 - **Change:** One file states the wanted settings; one script compares and, when the owner runs it with `--apply`, corrects them.
 - **Files:** `beonux/.github`: `settings.json`, `scripts/audit-org.sh`.
 - **Interface:** `audit-org.sh [--apply]`.
